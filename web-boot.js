@@ -25,11 +25,11 @@
      (index.html opens the tracker half whenever this script is present). */
   try { localStorage.setItem("everbank-po-mode-v1", "tracker"); } catch (e) {}
 
-  /* Look preview: ?look=b turns the new check-in design on for this device, ?look=a turns it off. */
+  /* Check-in look: B+ for everyone (8 Dec); ?look=a brings back the previous screen on this device, ?look=b returns to the new one. */
   try {
     var lk = (location.search.match(/[?&]look=([ab])/) || [])[1];
     if (lk) localStorage.setItem("swd-look", lk);
-    window.__poLookB = (localStorage.getItem("swd-look") || "a") === "b";
+    window.__poLookB = (localStorage.getItem("swd-look") || "b") === "b";
   } catch (e) {}
 
   var resolveReady;
