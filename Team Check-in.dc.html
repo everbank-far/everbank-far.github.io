@@ -108,7 +108,7 @@
         <div style="padding:16px 22px 22px; display:flex; flex-direction:column; gap:15px;">
           <p style="margin:0; font-size:13px; color:#334155; line-height:1.65; text-wrap:pretty;">Your day goes straight into the People Ops › system the Pod Lead shared with you. Pick that folder once — this computer remembers it after that. Until it is connected nothing can be sent, so nothing gets typed and lost.</p>
           <button onClick="{{ onConnect }}" style="align-self:flex-start; border:1px solid #1f5f4f; background:#1f5f4f; height:42px; padding:0 20px; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">Pick the system</button>
-          <div style="border-top:1px solid #cfd9e6; padding-top:14px; font-size:12px; color:#7a8697; line-height:1.6;">Open this file from the OneDrive folder itself, not from a preview window, or Windows will not offer the folder.</div>
+          <div style="border-top:1px solid #cfd9e6; padding-top:14px; font-size:12px; color:#7a8697; line-height:1.6;">Open this file from the system itself, not from a preview window, or Windows will not offer the folder.</div>
         </div>
       </div>
     </sc-if>
@@ -408,7 +408,7 @@
                 <sc-if value="{{ fixOpen }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#f7f7f3; border:1px solid #e2e2d8; border-radius:11px; padding:15px 17px; display:flex; flex-direction:column; gap:12px;">
                     <div style="font-size:13.5px; font-weight:700; color:#16202e;">What time did you actually start?</div>
-                    <div style="font-size:12.5px; color:#4a5568; line-height:1.6; max-width:560px; text-wrap:pretty;">Use this when your morning login did not survive — the folder had to be picked again, the window was closed, or the file was reopened. The time you put here goes to the Pod Lead marked as told, not stamped, and he accepts it before it counts. It does not change your alerts.</div>
+                    <div style="font-size:12.5px; color:#4a5568; line-height:1.6; max-width:560px; text-wrap:pretty;">Use this when your morning login did not get through — the window was closed or the connection dropped. The time you put here goes to the Pod Lead marked as told, not stamped, and he accepts it before it counts. It does not change your alerts.</div>
                     <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
                       <label style="display:flex; flex-direction:column; gap:6px;">
                         <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Start time · 24-hour</span>
@@ -416,7 +416,7 @@
                       </label>
                       <label style="display:flex; flex-direction:column; gap:6px; flex:1 1 260px;">
                         <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Why it is different</span>
-                        <input value="{{ fixWhy }}" onChange="{{ onFixWhy }}" placeholder="Logged in at 5:58, the folder had to be picked again in the afternoon" style="height:42px; border:1px solid #d5dde7; border-radius:9px; background:#fff; font-size:13.5px; padding:0 12px; color:#16202e;" />
+                        <input value="{{ fixWhy }}" onChange="{{ onFixWhy }}" placeholder="Logged in at 5:58, the login did not get through" style="height:42px; border:1px solid #d5dde7; border-radius:9px; background:#fff; font-size:13.5px; padding:0 12px; color:#16202e;" />
                       </label>
                     </div>
                     <sc-if value="{{ fixErrShow }}" hint-placeholder-val="{{ false }}">
@@ -946,7 +946,7 @@
             <span style="font-family:'IBM Plex Mono', monospace; font-size:11px; color:#94a3b8;">{{ folderLine }}</span>
             <div style="display:flex; gap:9px; flex-wrap:wrap;">
               <button onClick="{{ onRefreshProd }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Look again</button>
-              <button onClick="{{ onReconnect }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155;" style-hover="border-color:#1e293b;">Pick the folder again</button>
+              <button onClick="{{ onReconnect }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155;" style-hover="border-color:#1e293b;">{{ reconnectLabel }}</button>
             </div>
           </div>
         </sc-if>
@@ -1306,7 +1306,7 @@
                 <span style="font-size:12.5px; color:#4a5568; line-height:1.6;">{{ schedWhyText }}</span>
                 <div style="display:flex; gap:9px; flex-wrap:wrap;">
                   <button onClick="{{ onSchedRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Look again</button>
-                  <button onClick="{{ onReconnect }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155;" style-hover="border-color:#1e293b;">Pick the folder again</button>
+                  <button onClick="{{ onReconnect }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155;" style-hover="border-color:#1e293b;">{{ reconnectLabel }}</button>
                 </div>
               </div>
             </sc-if>
@@ -1403,7 +1403,7 @@
                 <span style="font-size:12.5px; color:#4a5568; line-height:1.6;">{{ schedWhyText }}</span>
                 <div style="display:flex; gap:9px; flex-wrap:wrap;">
                   <button onClick="{{ onSchedRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Look again</button>
-                  <button onClick="{{ onReconnect }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155;" style-hover="border-color:#1e293b;">Pick the folder again</button>
+                  <button onClick="{{ onReconnect }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155;" style-hover="border-color:#1e293b;">{{ reconnectLabel }}</button>
                 </div>
               </div>
             </sc-if>
@@ -1805,7 +1805,7 @@
         </div>
         <div style="width:100%; display:flex; flex-direction:column; gap:12px; border-top:1px solid #2b3f54; padding-top:20px;">
           <button onClick="{{ onGrantPerm }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:46px; padding:0 20px; border-radius:9px; cursor:pointer; font-size:14px; font-weight:700; color:#ffffff;" style-hover="background:#25725e;">Give permission to the system</button>
-          <button onClick="{{ onRepickFolder }}" style="border:1px solid #3d5470; background:transparent; height:40px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#cfe0ee;" style-hover="border-color:#7fd0b8; color:#ffffff;">Pick the folder again</button>
+          <button onClick="{{ onRepickFolder }}" style="border:1px solid #3d5470; background:transparent; height:40px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#cfe0ee;" style-hover="border-color:#7fd0b8; color:#ffffff;">{{ reconnectLabel }}</button>
           <sc-if value="{{ hasPermErr }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:12.5px; color:#f4b8b8; line-height:1.55; text-align:left; text-wrap:pretty;">{{ permErrText }}</span>
           </sc-if>
@@ -2187,7 +2187,7 @@ class Component extends DCLogic {
       this.setState({ connected: true, folderName: dir.name, noteBar: "Connected to " + dir.name + ". From now on your check-ins go across on their own." });
       this.readStatuses();
     } catch (e) {
-      this.setState({ noteBar: "Nothing was picked. Open this file from OneDrive (not from a preview window) and try again — or just carry on: your check-in will download instead." });
+      this.setState({ noteBar: "Nothing was picked. Open this file from the system (not from a preview window) and try again — or just carry on: your check-in will download instead." });
     }
   }
 
@@ -2485,7 +2485,7 @@ class Component extends DCLogic {
         prodWhy: keep ? "" : "nofile",
         fromCache: !!keep,
         reading: false,
-        readFail: "OneDrive did not hand the file over just now."
+        readFail: "the system did not hand the file over just now."
       });
     }
   }
@@ -2795,7 +2795,7 @@ class Component extends DCLogic {
     else { this.holdLogin(slip); this.armOutbox(); }
     this.setState({ noteBar: delivered
       ? "You are logged in at " + nice12(t) + " on " + shift + ", and your login is in the system — the Pod Lead sees it within seconds. Come back this evening with your numbers."
-      : "You are logged in at " + nice12(t) + " on " + shift + ". The shared folder is slow right now, so your login is held on this computer and goes across by itself \u2014 the time stays " + nice12(t) + ". Carry on working; do NOT press Log in again or type the time in by hand." });
+      : "You are logged in at " + nice12(t) + " on " + shift + ". The connection is slow right now, so your login is held on this computer and goes across by itself \u2014 the time stays " + nice12(t) + ". Carry on working; do NOT press Log in again or type the time in by hand." });
     if (delivered) this.readStatuses();
     this.askOwedAfterLogin(t);
   }
@@ -2884,7 +2884,7 @@ class Component extends DCLogic {
     if (n) this.setState(s => ({ myRedeems: (s.myRedeems || []).map(x => lost.some(y => y.id === x.id) ? Object.assign({}, x, { resentAt: new Date().toISOString() }) : x) }));
     if (byHand || n) this.setState({ noteBar: n
       ? "Your comp-off cash request is in the system now (" + n + "). It shows in the tracker once somebody presses Bring in new check-ins there (Approvals). The Project Director then approves it."
-      : "The shared folder would not take it. Check OneDrive says Up to date, then press Send it again." });
+      : "It did not go through. Check your internet connection, then press Send it again." });
   }
 
   /* Build 67 — a held login is retried every 30 s by itself until it lands. */
@@ -2914,7 +2914,7 @@ class Component extends DCLogic {
     this.flushing = false;
     if (!sent.length && (this.state.outbox || []).length) this.armOutbox();
     if (!sent.length) {
-      if (byHand) this.setState({ noteBar: "The shared folder still will not take it. Check OneDrive says Up to date, then press Send it now again — your login is not lost, it is still held here." });
+      if (byHand) this.setState({ noteBar: "It still did not go through. Check your internet connection, then press Send it now again — your login is not lost, it is still held here." });
       return;
     }
     this.setState(s => ({
@@ -2959,7 +2959,7 @@ class Component extends DCLogic {
     if (!ok) this.holdLogin(slip);
     this.setState({ noteBar: ok
       ? "Sent — you started at " + nice12(fixed) + ", not " + nice12(stamped) + ". It sits on the Pod Lead's screen for him to accept; nothing is counted against you until he does."
-      : "Your corrected start time of " + nice12(fixed) + " is held on this computer and goes across as soon as the folder comes back." });
+      : "Your corrected start time of " + nice12(fixed) + " is held on this computer and goes across as soon as the connection is back." });
   }
 
   /* ── The logout time is a stamp, not a request ──────────────────────────
@@ -3433,7 +3433,7 @@ class Component extends DCLogic {
       open: null, mode: "done", alerts: "", note: "", q: {}, qc: "", oAsg: "", oInt: "", oMgmt: "", dq: [], sy: [], draftAt: "", trLearn: "", trNotes: "", trChall: "", hlAsk: false, hlPick: "", hpPick: "", soErr: "", outHeld: null, owedAsk: false, owedStash: null,
       noteBar: stamped
         ? "Logged out at " + nice12(outT) + ". Your times \u2014 " + nice12(st.open.login) + " to " + nice12(outT) + " \u2014 are already on the Pod Lead\u2019s screen; times do not wait for approval. The alerts you sent are with him to approve."
-        : "Logged out at " + nice12(outT) + ". Your numbers were sent, but the system did not take the logout time \u2014 check the OneDrive icon says Up to date. The Pod Lead can enter the time by hand if it does not appear."
+        : "Logged out at " + nice12(outT) + ". Your numbers were sent, but the system did not take the logout time \u2014 check the the system icon says Up to date. The Pod Lead can enter the time by hand if it does not appear."
     });
   }
 
@@ -3948,8 +3948,8 @@ class Component extends DCLogic {
     const st = this.state;
     const sc = st.sched;
     const why = st.schedWhy === "notconnected"
-      ? "The roster comes from the shared People Ops folder. Click Connect once at the bottom of this page and pick the system the Pod Lead shared."
-      : "No schedule has come across yet" + (st.folderName ? " (" + st.folderName + ")" : "") + ". Ask the Pod Lead to click Publish to team in the tracker \u2014 that writes schedule-status.json.";
+      ? "The roster comes from the system. Click Connect once at the bottom of this page and pick the system the Pod Lead shared."
+      : "No schedule has come across yet" + (st.folderName && !window.__poSupa ? " (" + st.folderName + ")" : "") + ". Ask the Pod Lead to click Publish to team in the tracker.";
     if (!sc || !sc.months || !Object.keys(sc.months).length) {
       return { schedHas: false, schedNone: true, schedWhyText: why, schedCols: [], schedRows: [], schedLegend: [], schedTally: { PL: 0, SL: 0, UPL: 0 } };
     }
@@ -4144,7 +4144,7 @@ class Component extends DCLogic {
     const ok = await this.putLogin(dir, slip);
     if (!ok) this.holdLogin(slip);
     const g = shiftGapH(c, open.login);
-    this.setState({ noteBar: (ok ? "Changed to " + c + " \u2014 your login time stays " + nice12(open.login) + ". The Pod Lead sees that you changed it from " + (open.shiftWas || cur) + "." : "Your change to " + c + " is held on this computer and goes across when the folder comes back.")
+    this.setState({ noteBar: (ok ? "Changed to " + c + " \u2014 your login time stays " + nice12(open.login) + ". The Pod Lead sees that you changed it from " + (open.shiftWas || cur) + "." : "Your change to " + c + " is held on this computer and goes across when the connection is back.")
       + (g !== null && g > SHIFT_TOL_H ? " " + nice12(open.login) + " is still " + gapText(g) + " from when " + c + " starts, so the day will wait for the Project Director." : "") });
   }
 
@@ -4802,7 +4802,7 @@ class Component extends DCLogic {
       return {
         what: r.days + " day(s) \u00b7 \u20b9" + (r.amount || 0).toLocaleString("en-IN"),
         when: r.at ? prettyDate(String(r.at).slice(0, 10)) : "",
-        status: inFolder ? "In Submissions \u00b7 not brought into the tracker yet" : lost ? "Not in the tracker yet" : (r.status === "Pending" ? "Waiting" : r.status) + (r.status === "Approved" ? (r.paid ? " \u00b7 paid" : winTxt(r)) : ""),
+        status: inFolder ? "Sent \u00b7 not brought into the tracker yet" : lost ? "Not in the tracker yet" : (r.status === "Pending" ? "Waiting" : r.status) + (r.status === "Approved" ? (r.paid ? " \u00b7 paid" : winTxt(r)) : ""),
         lost, resend: () => this.resendRedeems(true),
         badgeBg: b.bg, badgeFg: b.fg
       };
@@ -4941,7 +4941,7 @@ class Component extends DCLogic {
       lvTeamNone: teamList.length === 0,
       lvTeamNoneText: (st.sched && st.sched.leave)
         ? "Nobody has leave planned at the moment."
-        : "The team's leave list comes across with the schedule from the system. Connect the folder below, or ask the Pod Lead to publish once.",
+        : "The team's leave list comes across with the schedule. Ask the Pod Lead to publish once from the tracker.",
       onLvRefresh: () => { this.readLeaveStatuses(); this.readSchedule(); }
     };
   }
@@ -5370,11 +5370,11 @@ class Component extends DCLogic {
          was sitting on top of the Allow button (z-index 95), so the person saw
          a spinner counting attempts forever with no way to answer. */
       gateRoster: (st.connected || !this.supported()) && !this.rosterReady() && !st.permGate && !(!signedIn && this.staffMachine()),
-      rosterStage: (st.reading ? "Reading schedule-status.json \u2026" : (st.readFail ? "OneDrive has not handed the file over yet \u2014 asking again \u2026" : "Waiting for the system \u2026"))
+      rosterStage: (st.reading ? "Reading schedule-status.json \u2026" : (st.readFail ? "the system has not handed the file over yet \u2014 asking again \u2026" : "Waiting for the system \u2026"))
         + (st.rosterTries ? "  \u00b7  attempt " + st.rosterTries + " \u00b7 " + (st.rosterSecs || 0) + "s" : ""),
       rosterWhy: this.supported()
-        ? "Everything on this screen \u2014 your name, your shift, your figures \u2014 comes out of the file the Pod Lead publishes into People Ops \u203a Submissions. Nothing is stored in this page, so until that file has been read there is nothing real to show. It is being asked for again every second; leave it open."
-        : "This browser cannot open the system by itself, so the team file cannot be read. Open this file in Edge or Chrome from the OneDrive folder.",
+        ? "Everything on this screen \u2014 your name, your shift, your figures \u2014 comes from what the Pod Lead publishes in the tracker. Until it has been read there is nothing real to show. It is being asked for again every second; leave it open."
+        : "This browser cannot open the system by itself, so the team file cannot be read. Open this file in Edge or Chrome from the system.",
       onRosterRetry: () => { this.askDirPerm(); this.readSchedule(); this.readStatuses(); },
       working: signedIn && this.rosterReady(),
       who: me ? me.name : "",
@@ -5786,8 +5786,9 @@ class Component extends DCLogic {
       showConnect: !st.connected,
       connectText: "One-time step: click Connect once and pick the People Ops › system that the Pod Lead shared. Until you do, each check-in downloads as a file instead.",
       onRefreshProd: () => this.readStatuses(),
-      onReconnect: () => this.connect(),
-      folderLine: st.folderName ? "Folder: " + st.folderName + (st.prodAt ? " \u00b7 figures published " + new Date(st.prodAt).toLocaleDateString() + " " + new Date(st.prodAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }) : "") : "No folder connected on this computer yet.",
+      onReconnect: () => window.__poSupa ? this.readStatuses() : this.connect(),
+      reconnectLabel: window.__poSupa ? "Check again" : "Pick the folder again",
+      folderLine: ((s) => window.__poSupa ? s.replace(/^Folder: [^\u00b7]*(\u00b7 )?/, "").replace(/^f/, "F").replace(/^No folder.*$/, "") : s)(st.folderName ? "Folder: " + st.folderName + (st.prodAt ? " \u00b7 figures published " + new Date(st.prodAt).toLocaleDateString() + " " + new Date(st.prodAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }) : "") : "No folder connected on this computer yet."),
       onConnect: () => this.connect()
     });
   }
@@ -5799,8 +5800,8 @@ class Component extends DCLogic {
     if (!me) return off;
     if (!ps || !ps.months) {
       off.noProdText = st.prodWhy === "notconnected"
-        ? "Your production figures live in the shared People Ops folder. Click Connect once below and pick the system the Pod Lead shared \u2014 then they show up here."
-        : "No production figures have come across yet" + (st.folderName ? " (" + st.folderName + ")" : "") + ". It has to be the same system the tracker publishes into \u2014 reconnect below if that is the wrong one, or ask the Pod Lead to click Publish to team.";
+        ? "Your production figures live in the system. Click Connect once below and pick the system the Pod Lead shared \u2014 then they show up here."
+        : "No production figures have come across yet" + (st.folderName && !window.__poSupa ? " (" + st.folderName + ")" : "") + ". It has to be the same system the tracker publishes into \u2014 reconnect below if that is the wrong one, or ask the Pod Lead to click Publish to team.";
       return off;
     }
     const keys = Object.keys(ps.months).filter(k => (ps.months[k].people || {})[me.empId]).sort();

@@ -425,14 +425,21 @@
      read once every 1.5 s at most; a file's text is fetched only when it
      changed, and a write that would not change anything is skipped. */
   var dmeta = null, dmetaAt = 0, dmetaP = null, dtext = {}, dlast = {};
+  /* Writes and deletes made from this page while a listing was on its way
+     are laid over that listing, so a file just written is never "missing"
+     when it is read straight back (Log in reads its slip back at once). */
+  var dlocal = {}, dgone = {};
   function listMeta(force) {
     if (!force && dmeta && Date.now() - dmetaAt < 1500) return Promise.resolve(dmeta);
-    if (dmetaP) return dmetaP;
+    if (dmetaP) return force ? dmetaP.then(function () { return listMeta(true); }) : dmetaP;
+    var started = Date.now();
     dmetaP = sb.from("drop_files").select("name,size_bytes,updated_at").then(function (r) {
       dmetaP = null;
       if (r.error) throw new Error(r.error.message);
       var m = {};
       (r.data || []).forEach(function (x) { m[x.name] = x; });
+      Object.keys(dlocal).forEach(function (k) { if (dlocal[k].at >= started - 2000 && !m[k]) m[k] = dlocal[k].meta; });
+      Object.keys(dgone).forEach(function (k) { if (dgone[k] >= started - 2000) delete m[k]; });
       dmeta = m; dmetaAt = Date.now();
       return m;
     }, function (e) { dmetaP = null; throw e; });
@@ -455,7 +462,11 @@
     }).then(function (r) {
       if (r.error) throw new Error(r.error.message);
       dlast[full] = text;
-      if (r.data) { dtext[full] = { at: r.data.updated_at, text: text }; if (dmeta) dmeta[full] = { name: full, size_bytes: text.length, updated_at: r.data.updated_at }; }
+      var at = (r.data && r.data.updated_at) || new Date().toISOString();
+      var mm = { name: full, size_bytes: text.length, updated_at: at };
+      dtext[full] = { at: at, text: text };
+      dlocal[full] = { meta: mm, at: Date.now() }; delete dgone[full];
+      if (dmeta) dmeta[full] = mm;
     });
   }
   function dropFile(full, short) {
@@ -521,7 +532,7 @@
         return sb.from("drop_files").delete().eq("name", full).then(function (r) {
           if (r.error) throw new Error(r.error.message);
           if (dmeta) delete dmeta[full];
-          delete dtext[full]; delete dlast[full];
+          delete dtext[full]; delete dlast[full]; delete dlocal[full]; dgone[full] = Date.now();
         });
       },
       entries: function () {

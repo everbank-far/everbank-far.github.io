@@ -114,7 +114,7 @@
           <sc-if value="{{ installShow }}" hint-placeholder-val="{{ false }}">
             <button onClick="{{ onInstallBuild }}" title="Project Director only. Pick the tracker file you downloaded: it is copied into the system, checked, removed from Downloads, and everyone gets the Update box." style="width:100%; padding:7px 10px; border-radius:7px; border:1px solid rgba(201,161,90,0.45); background:transparent; text-align:left; cursor:pointer; font-size:11.5px; font-weight:600; color:#d9b877;" style-hover="background:rgba(201,161,90,0.12);">Install New Build</button>
           </sc-if>
-          <button onClick="{{ onSnapshot }}" title="Project Director only. Saves one file into Downloads with the tracker's figures (codes removed) and every file in Submissions, to send for testing. Nothing in the system changes." style="width:100%; padding:7px 10px; border-radius:7px; border:1px solid rgba(255,255,255,0.14); background:transparent; text-align:left; cursor:pointer; font-size:11.5px; font-weight:600; color:#b4c3d3;" style-hover="background:rgba(255,255,255,0.06);">Save Test Snapshot</button>
+          <button onClick="{{ onSnapshot }}" title="Project Director only. Saves one file into Downloads with the tracker's figures (codes removed) and everything waiting to be brought in, to send for testing. Nothing in the system changes." style="width:100%; padding:7px 10px; border-radius:7px; border:1px solid rgba(255,255,255,0.14); background:transparent; text-align:left; cursor:pointer; font-size:11.5px; font-weight:600; color:#b4c3d3;" style-hover="background:rgba(255,255,255,0.06);">Save Test Snapshot</button>
           <sc-if value="{{ footNoteShow }}" hint-placeholder-val="{{ false }}">
             <div style="font-size:11px; line-height:1.5; color:#e6edf5; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:7px; padding:8px 10px; text-wrap:pretty;">{{ footNote }}</div>
           </sc-if>
@@ -211,7 +211,7 @@
             <button onClick="{{ onExportCsv }}" style="border:1px solid #d5dde7; background:#fff; height:32px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155; white-space:nowrap; flex:0 0 auto;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Export to Excel</button>
           </sc-if>
           <sc-if value="{{ canDirect }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ onOpenShared }}" title="Attach a different data file" style="border:1px solid #d5dde7; background:#fff; height:32px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155; white-space:nowrap; flex:0 0 auto;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Change data file</button>
+            <button onClick="{{ onOpenShared }}" title="Attach a different data" style="border:1px solid #d5dde7; background:#fff; height:32px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155; white-space:nowrap; flex:0 0 auto;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Change data</button>
           </sc-if>
           <sc-if value="{{ notDirect }}" hint-placeholder-val="{{ true }}">
             <label style="display:inline-flex; align-items:center; border:1px solid #d5dde7; background:#fff; height:32px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155; white-space:nowrap; flex:0 0 auto;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">
@@ -235,14 +235,14 @@
     </sc-if>
     <sc-if value="{{ manualMode }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding:11px 32px; background:#fdf3e6; border-bottom:1px solid #f0d9b8; font-size:13px; color:#8a5a24;">
-        <span style="line-height:1.5;"><strong style="font-weight:700;">This browser cannot save into the shared file by itself.</strong> Your changes are only in this window. Click Save data when you finish, then drag the download into your People Ops folder and choose Replace — or open this tracker in Microsoft Edge, where it saves on its own.</span>
+        <span style="line-height:1.5;"><strong style="font-weight:700;">This browser cannot save into the shared file by itself.</strong> Your changes are only in this window. Click Save data when you finish, then drag the download into the system and choose Replace — or open this tracker in Microsoft Edge, where it saves on its own.</span>
         <button onClick="{{ onExportJson }}" style="border:1px solid #8a5a24; background:#8a5a24; height:30px; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#fff; white-space:nowrap; flex:0 0 auto;" style-hover="background:#6f4719;">Save data</button>
       </div>
     </sc-if>
     <sc-if value="{{ wbMissing }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; align-items:center; gap:10px; padding:9px 32px; background:#f7e4e4; border-bottom:1px solid #e0bcbc; font-size:12.5px; color:#8a2424;">
         <span style="width:7px; height:7px; border-radius:50%; background:#a03a3a;"></span>
-        <span>The alert history file has not loaded on this machine, so every production figure on screen is only what has been typed into the system. Close the tab and open the tracker again from the OneDrive folder.</span>
+        <span>The alert history has not loaded in this browser, so every production figure on screen is only what has been typed in. Close the tab and open the site again.</span>
       </div>
     </sc-if>
     <sc-if value="{{ saveHeld }}" hint-placeholder-val="{{ false }}">
@@ -254,7 +254,7 @@
     <sc-if value="{{ autoSaved }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; align-items:center; gap:10px; padding:9px 32px; background:#e9f2ee; border-bottom:1px solid #cfe2da; font-size:12.5px; color:#1f5f4f;">
         <span style="width:7px; height:7px; border-radius:50%; background:#1f5f4f;"></span>
-        <span>{{ autoSavedLine }} — nothing to remember, nothing to drag.</span>
+        <span>{{ autoSavedLine }}</span>
         <sc-if value="{{ hasFileFresh }}" hint-placeholder-val="{{ false }}">
           <span style="color:#5e8273;">· {{ fileFresh }}</span>
         </sc-if>
@@ -296,7 +296,7 @@
         </div>
         <button onClick="{{ onDupMergeNow }}" style="border:1px solid #8a5a24; background:#8a5a24; height:32px; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#fff; white-space:nowrap;" style-hover="background:#6f4719;">Merge them now</button>
         <sc-if value="{{ dupRepick }}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{ onDupRepick }}" style="border:1px solid #c9a15a; background:#d9b877; height:32px; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:700; color:#16202e; white-space:nowrap;">Pick the People Ops folder</button>
+          <button onClick="{{ onDupRepick }}" style="border:1px solid #c9a15a; background:#d9b877; height:32px; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:700; color:#16202e; white-space:nowrap;">Pick the system</button>
         </sc-if>
         <button onClick="{{ onDupNotNow }}" style="border:1px solid #e2d3bb; background:#fff; height:32px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#8a5a24; white-space:nowrap;">Not now</button>
       </div>
@@ -319,7 +319,7 @@
     <sc-if value="{{ notLinked }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex; align-items:center; gap:12px; padding:11px 32px; background:#f1f5f9; border-bottom:1px solid #dbe4ee; font-size:13px; color:#334e68;">
         <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; background:#1e293b; color:#fff; padding:3px 8px; border-radius:4px;">Start here</span>
-        <span><strong style="font-weight:700;">First time?</strong> There is no data file yet — click <strong style="font-weight:700;">Save data</strong> above and save it into your People Ops folder as <em>EverBank-People-Ops-data.json</em>. After that once, this tracker opens it and saves into it by itself.</span>
+        <span><strong style="font-weight:700;">First time?</strong> There is no data yet — click <strong style="font-weight:700;">Save data</strong> above and save it into the system as <em>the People Ops data</em>. After that once, this tracker opens it and saves into it by itself.</span>
       </div>
     </sc-if>
     <sc-if value="{{ slipAlert }}" hint-placeholder-val="{{ false }}">
@@ -604,7 +604,7 @@
                   <div style="font-size:12px; color:#a03a3a; margin-top:3px; line-height:1.55;">{{ b.why }}</div>
                 </div>
               </sc-for>
-              <div style="padding:12px 18px; font-size:12px; color:#4a5568; line-height:1.65; text-wrap:pretty;">Somebody has pressed Log in, but their file is not readable on this computer yet, so their time cannot show anywhere. Open File Explorer, right-click the <strong style="font-weight:600;">People Ops</strong> folder, choose <strong style="font-weight:600;">Always keep on this device</strong>, wait for the green tick, then press Check for new logins. If it still will not open, pick the file by hand below.</div>
+              <sc-if value="{{ notWeb }}" hint-placeholder-val="{{ true }}"><div style="padding:12px 18px; font-size:12px; color:#4a5568; line-height:1.65; text-wrap:pretty;">Somebody has pressed Log in, but their file is not readable on this computer yet, so their time cannot show anywhere. Open File Explorer, right-click the <strong style="font-weight:600;">People Ops</strong> folder, choose <strong style="font-weight:600;">Always keep on this device</strong>, wait for the green tick, then press Check for new logins. If it still will not open, pick the file by hand below.</div></sc-if>
               <div style="padding:0 18px 14px;">
                 <input type="file" accept=".json" multiple="multiple" onChange="{{ onLoginFiles }}" style="font-size:12px; color:#334155;" />
               </div>
@@ -2297,7 +2297,7 @@
                 <div style="font-family:'IBM Plex Mono', monospace; font-size:11px; color:#94a3b8;">{{ subsFolderLine }}</div>
                 <div style="display:flex; gap:9px; flex-wrap:wrap;">
                   <button onClick="{{ onPublishProd }}" style="border:1px solid #1e293b; background:#fff; height:34px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:#1e293b; white-space:nowrap;" style-hover="background:#1e293b; color:#fff;">Publish to team</button>
-                  <button onClick="{{ onPickSubs }}" style="border:1px solid #d5dde7; background:#fff; height:34px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155; white-space:nowrap;" style-hover="border-color:#1e293b;">Change folder</button>
+                  <button onClick="{{ onPickSubs }}" style="{{ webHide }}" data-x="border:1px solid #d5dde7; background:#fff; height:34px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155; white-space:nowrap;" style-hover="border-color:#1e293b;">Change folder</button>
                 </div>
               </div>
             </div>
@@ -3192,7 +3192,7 @@
 
       <sc-if value="{{ isForecast }}" hint-placeholder-val="{{ true }}">
         <sc-if value="{{ fcNoData }}" hint-placeholder-val="{{ false }}">
-          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px; font-size:13px; color:#4a5568; line-height:1.65; max-width:760px; text-wrap:pretty;">There is no production history in the file yet, so there is nothing to project from. Once a few weeks of alerts have been entered on the Production screen this fills itself in.</div>
+          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px; font-size:13px; color:#4a5568; line-height:1.65; max-width:760px; text-wrap:pretty;">There is no production history yet, so there is nothing to project from. Once a few weeks of alerts have been entered on the Production screen this fills itself in.</div>
         </sc-if>
         <sc-if value="{{ fcHasData }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex; flex-direction:column; gap:18px;">
@@ -3665,7 +3665,7 @@
                 <div style="font-size:14px; font-weight:600;">Where the data lives</div>
               </div>
               <div style="padding:16px 22px 20px; font-size:13px; color:#334155; line-height:1.7; display:flex; flex-direction:column; gap:10px;">
-                <div><strong style="font-weight:600;">Saved in the cloud, automatically.</strong> Grids, check-ins, logins, leave, comp-off and production are kept in the People Ops cloud database and saved a few seconds after every change. There is no data file or shared folder to look after any more.</div>
+                <div><strong style="font-weight:600;">Saved in the cloud, automatically.</strong> Grids, check-ins, logins, leave, comp-off and production are kept in the People Ops cloud database and saved a few seconds after every change. Nothing needs to be kept on any computer.</div>
                 <div><strong style="font-weight:600;">Two people at once.</strong> If two people save at the same moment, the second save picks up the first one's changes and saves again, so nothing is overwritten.</div>
                 <div><strong style="font-weight:600;">History.</strong> An hourly copy of everything is kept for the last 400 hours of changes. If something needs to be put back to an earlier point, the Project Director can have that copy restored.</div>
                 <div><strong style="font-weight:600;">Your own copy.</strong> Download a copy below whenever you want one for your records. It is a snapshot only; changes are never made to it.</div>
@@ -3679,12 +3679,12 @@
             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
               <div style="padding:14px 18px; border-bottom:1px solid #d0dae7;">
                 <div style="font-size:14px; font-weight:600;">If somebody deletes a file</div>
-                <div style="font-size:12px; color:#64748b; margin-top:3px; line-height:1.6; text-wrap:pretty;">Anybody who can open the People Ops folder can delete what is in it — that is how a shared OneDrive folder works, and no button in here can stop it. What this does instead is make it recoverable.</div>
+                <div style="font-size:12px; color:#64748b; margin-top:3px; line-height:1.6; text-wrap:pretty;">Anybody who can open the system can delete what is in it — that is how a shared the system folder works, and no button in here can stop it. What this does instead is make it recoverable.</div>
               </div>
               <div style="padding:13px 18px; font-size:12.5px; color:#4a5568; line-height:1.7;">
-                <div style="margin-bottom:8px;"><strong style="color:#334155; font-weight:600;">1. A dated copy every day.</strong> Each day the tracker saves, it also writes a full copy into the backup folder below and keeps the last 21. To go back: copy one out of that folder into People Ops, rename it <strong style="color:#334155; font-weight:600;">EverBank-People-Ops-data.json</strong>, then click Change data file in the header and pick it.</div>
-                <div style="margin-bottom:8px;"><strong style="color:#334155; font-weight:600;">2. OneDrive keeps deleted files.</strong> Right-click the People Ops folder in File Explorer and choose View online, then open the <strong style="color:#334155; font-weight:600;">Recycle bin</strong> on the left — anything deleted in the last 30 days is sitting there and can be restored. Right-clicking the system online and choosing <strong style="color:#334155; font-weight:600;">Version history</strong> brings back an earlier version of the same file, even if it was emptied rather than deleted.</div>
-                <div><strong style="color:#334155; font-weight:600;">3. Submission slips are already safe.</strong> Once you bring in check-ins, logins, leave or comp-off requests, they live inside the system. Deleting anything in Submissions after that loses nothing.</div>
+                <div style="margin-bottom:8px;"><strong style="color:#334155; font-weight:600;">1. A dated copy every day.</strong> Each day the tracker saves, it also writes a full copy into the backup folder below and keeps the last 21. To go back: copy one out of that folder into People Ops, rename it <strong style="color:#334155; font-weight:600;">the People Ops data</strong>, then click Change data in the header and pick it.</div>
+                <div style="margin-bottom:8px;"><strong style="color:#334155; font-weight:600;">2. the system keeps deleted files.</strong> Right-click the system in File Explorer and choose View online, then open the <strong style="color:#334155; font-weight:600;">Recycle bin</strong> on the left — anything deleted in the last 30 days is sitting there and can be restored. Right-clicking the system online and choosing <strong style="color:#334155; font-weight:600;">Version history</strong> brings back an earlier version of the same file, even if it was emptied rather than deleted.</div>
+                <div><strong style="color:#334155; font-weight:600;">3. Submission slips are already safe.</strong> Once you bring in check-ins, logins, leave or comp-off requests, they live inside the system.</div>
               </div>
               <div style="margin:0 18px 16px; border:1px solid {{ vaultBr }}; background:{{ vaultBg }}; border-radius:11px; padding:13px 15px;">
                 <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">
@@ -3718,7 +3718,7 @@
                   </sc-if>
                   <button onClick="{{ onMergeByHand }}" style="border:1px solid #d5dde7; background:#fff; height:34px; padding:0 14px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;">Merge one copy by hand</button>
                   <sc-if value="{{ rootOff }}" hint-placeholder-val="{{ true }}">
-                    <button onClick="{{ onPickRoot }}" style="border:1px solid #1e293b; background:#1e293b; height:34px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:#fff;">Pick the People Ops folder</button>
+                    <button onClick="{{ onPickRoot }}" style="border:1px solid #1e293b; background:#1e293b; height:34px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:#fff;">Pick the system</button>
                   </sc-if>
                 </div>
               </div>
@@ -3730,7 +3730,7 @@
             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
               <div style="padding:14px 18px; border-bottom:1px solid #d0dae7;">
                 <div style="font-size:14px; font-weight:600;">Restore points</div>
-                <div style="font-size:12px; color:#64748b; margin-top:3px; line-height:1.6; max-width:92ch; text-wrap:pretty;">A restore point is a copy of everything typed — grids, production, quality, team, rates, payout windows — kept inside the same data file. If an afternoon goes wrong, roll back to one instead of retyping. One is taken automatically every time a payout window is closed. Ten are kept; the oldest drops off. Rolling back takes a restore point first, so a roll-back can itself be undone.</div>
+                <div style="font-size:12px; color:#64748b; margin-top:3px; line-height:1.6; max-width:92ch; text-wrap:pretty;">A restore point is a copy of everything typed — grids, production, quality, team, rates, payout windows — kept inside the system. If an afternoon goes wrong, roll back to one instead of retyping. One is taken automatically every time a payout window is closed. Ten are kept; the oldest drops off. Rolling back takes a restore point first, so a roll-back can itself be undone.</div>
               </div>
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:13px 18px; border-bottom:1px solid #d5dfea;">
                 <input value="{{ restoreLabelVal }}" onChange="{{ onRestoreLabel }}" readOnly="{{ roAdmin }}" placeholder="what this point is — e.g. before reworking August overtime" style="flex:1; min-width:240px; height:31px; border:1px solid #d0dae7; border-radius:8px; background:#ffffff; font-size:12.5px; padding:0 10px; outline:none;" />
@@ -3765,7 +3765,7 @@
                 </div>
                 <button onClick="{{ onSnapshot }}" style="border:1px solid #1b2a3a; background:#1b2a3a; color:#fff; height:34px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; white-space:nowrap;" style-hover="background:#0f172a;">Save a snapshot for support</button>
               </div>
-              <div style="padding:13px 18px 15px; font-size:12.5px; color:#4a5568; line-height:1.65; text-wrap:pretty;">The button saves one file into your Downloads folder. It holds the tracker's figures exactly as this computer sees them, every status file and slip in Submissions, and the build number. Sign-in codes are left out. Send it to me with a line on what looked wrong, and I can see what you saw. It holds everybody's figures, so do not send it to anyone else.</div>
+              <div style="padding:13px 18px 15px; font-size:12.5px; color:#4a5568; line-height:1.65; text-wrap:pretty;">The button saves one file into your Downloads folder. It holds the tracker's figures exactly as this computer sees them, everything published to the team and waiting to be brought in, and the build number. Sign-in codes are left out. Send it to me with a line on what looked wrong, and I can see what you saw. It holds everybody's figures, so do not send it to anyone else.</div>
             </div>
             <div style="background:#fff; border:1px dashed #cbd5e1; border-radius:14px; overflow:hidden;" data-hook="ai-summary">
               <div style="padding:14px 18px; border-bottom:1px dashed #e2e8f0; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
@@ -3778,7 +3778,7 @@
               <div style="padding:15px 18px; display:flex; flex-direction:column; gap:12px;">
                 <div style="font-size:12.5px; color:#4a5568; line-height:1.65; text-wrap:pretty;">The report mails, Patterns and Cost insights already write their own summaries from your figures, here on this computer. An AI service would write them in fuller English — but to do that the figures have to be sent out to that service over the internet, which is why it is off.</div>
                 <div style="font-size:12.5px; color:#4a5568; line-height:1.65; text-wrap:pretty;">Three things have to be in place first: clearance from Protiviti to send EverBank figures to an outside service, an account that pays for it (it is charged per summary), and your decision on how much may go — numbers only, short names, or full names and employee IDs. Tell me the first one is in hand and I will build the other two around it.</div>
-                <div style="background:#f7f7f4; border:1px solid #e6e6dc; border-radius:9px; padding:11px 14px; font-size:12px; color:#7a8697; line-height:1.6; text-wrap:pretty;">There is deliberately no key box on this screen. Until you say clearance is in hand, this tracker makes no connection to the internet at all, beyond the OneDrive folder Windows already syncs for you.</div>
+                <div style="background:#f7f7f4; border:1px solid #e6e6dc; border-radius:9px; padding:11px 14px; font-size:12px; color:#7a8697; line-height:1.6; text-wrap:pretty;">There is deliberately no key box on this screen. Until you say clearance is in hand, this tracker makes no connection to the internet at all, beyond the system Windows already syncs for you.</div>
               </div>
             </div>
           </div>
@@ -4235,7 +4235,7 @@
           <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
             <div style="min-width:0;">
               <div style="font-size:13.5px; font-weight:600;">Leave requests from the team</div>
-              <div style="font-size:12.5px; color:#64748b; margin-top:3px;">They come across in the same folder as the check-ins.</div>
+              <div style="font-size:12.5px; color:#64748b; margin-top:3px;">They come in with the check-ins.</div>
             </div>
             <button onClick="{{ onImportLeaves }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:34px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">Bring in new requests</button>
           </div>
@@ -4586,7 +4586,7 @@
               <sc-if value="{{ canFolderApi }}" hint-placeholder-val="{{ true }}">
                 <div style="display:flex; align-items:center; gap:9px;">
                   <button onClick="{{ onImportCheckins }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:34px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">Bring in new check-ins</button>
-                  <button onClick="{{ onPickSubsFolder }}" style="border:1px solid #d5dde7; background:#fff; height:34px; padding:0 14px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155; white-space:nowrap;" style-hover="border-color:#1e293b;">Choose folder</button>
+                  <button onClick="{{ onPickSubsFolder }}" style="{{ webHide }}" data-x="border:1px solid #d5dde7; background:#fff; height:34px; padding:0 14px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155; white-space:nowrap;" style-hover="border-color:#1e293b;">Choose folder</button>
                 </div>
               </sc-if>
               <sc-if value="{{ noFolderApi }}" hint-placeholder-val="{{ false }}">
@@ -4908,7 +4908,7 @@
           </div>
           <div style="padding:20px 24px 24px; display:flex; flex-direction:column; gap:14px;">
             <sc-if value="{{ claimFirstRun }}" hint-placeholder-val="{{ false }}">
-              <div style="background:#fdf3e6; border:1px solid #f0d9b8; border-radius:9px; padding:12px 13px; font-size:12.5px; color:#8a5a24; line-height:1.6;">Nobody has access to this data file yet. Sign in with your own employee ID and you are recorded as Project Director.</div>
+              <div style="background:#fdf3e6; border:1px solid #f0d9b8; border-radius:9px; padding:12px 13px; font-size:12.5px; color:#8a5a24; line-height:1.6;">Nobody has access yet. Sign in with your own employee ID and you are recorded as Project Director.</div>
             </sc-if>
             <label style="display:flex; flex-direction:column; gap:6px;">
               <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Employee ID</span>
@@ -6988,14 +6988,14 @@ class Component extends DCLogic {
     const gen = (this.bootGen = (this.bootGen || 0) + 1);
     this.setState({
       booting: true, permGate: false, permErr: "", needPerm: false, bootWarn: "", bootFail: "",
-      linked: handle.name, bootStage: "Reading " + handle.name + " from OneDrive \u2026"
+      linked: handle.name, bootStage: "Reading " + handle.name + " from the system \u2026"
     });
     try {
       const got = await this.readJsonTwice(handle);
       /* A read that lands after a newer read has started is dropped, so a slow
          retry can never paint over fresher figures. */
       if (gen !== this.bootGen) return false;
-      this.setState({ bootStage: "Loading every figure out of the file \u2026" });
+      this.setState({ bootStage: "Loading every figure \u2026" });
       this.applySaved(got.data, handle.name, got.ms, true);
       this.bootVerified = true;
       if (window.__poSupa && window.__poSupa.member && !this.state.user) {
@@ -7019,9 +7019,9 @@ class Component extends DCLogic {
       const hung = /did not answer/.test(String(e && e.message));
       this.setState({
         booting: true, bootTries: tries, bootWarn: "",
-        bootStage: (hung ? "OneDrive is not answering" : "OneDrive has not handed it over yet") + " \u2014 attempt " + tries + ", trying again \u2026",
+        bootStage: (hung ? "the system is not answering" : "the system has not handed it over yet") + " \u2014 attempt " + tries + ", trying again \u2026",
         bootFail: (hung
-          ? "OneDrive is not handing over " + handle.name + ". Usually one of three things: (1) the OneDrive cloud icon by the clock is paused, signed out or still syncing \u2014 open it and resume; (2) the file is online-only \u2014 in File Explorer right-click " + handle.name + " \u203a Always keep on this device; (3) the file is open somewhere else (Excel, another tab). Then press Read the file again now. If it still will not open, press Pick the file from the folder instead."
+          ? "the system is not handing over " + handle.name + ". Usually one of three things: (1) the the system cloud icon by the clock is paused, signed out or still syncing \u2014 open it and resume; (2) the file is online-only \u2014 in File Explorer right-click " + handle.name + " \u203a Always keep on this device; (3) the file is open somewhere else (Excel, another tab). Then press Read the file again now. If it still will not open, press Pick the file from the folder instead."
           : "Nothing is on screen because " + handle.name + " has not been read yet. The tracker keeps trying by itself and opens the moment the real file comes across.") + " There are no stand-in figures, so nothing wrong will be shown."
       });
       return false;
@@ -7213,7 +7213,7 @@ class Component extends DCLogic {
         /* Build 60 — OneDrive can leave getFile()/text() hanging (file still
            cloud-only, OneDrive paused or signed out). Each try gives up after
            5 s so the screen moves on to the retry / pick-again buttons. */
-        const cap = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("OneDrive did not answer in 5 seconds")), 5000))]);
+        const cap = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("the system did not answer in 5 seconds")), 5000))]);
         const f = await cap(handle.getFile());
         const txt = await cap(f.text());
         if (txt && txt.trim().length > 2) return { data: JSON.parse(txt), ms: f.lastModified };
@@ -7420,14 +7420,14 @@ class Component extends DCLogic {
     if (!this.fileHandle) { this.setState({ note: "Attach the system first." }); return; }
     let h = null;
     try {
-      const picked = await window.showOpenFilePicker({ multiple: false, types: [{ description: "Duplicate data file", accept: { "application/json": [".json"] } }] });
+      const picked = await window.showOpenFilePicker({ multiple: false, types: [{ description: "Duplicate data", accept: { "application/json": [".json"] } }] });
       h = picked[0];
     } catch (e) { return; }
-    try { if (await h.isSameEntry(this.fileHandle)) { this.setState({ note: "That is the main data file itself, not a copy. Pick the one with the computer name, (1) or Copy in its name." }); return; } } catch (e) {}
+    try { if (await h.isSameEntry(this.fileHandle)) { this.setState({ note: "That is the main data itself, not a copy. Pick the one with the computer name, (1) or Copy in its name." }); return; } } catch (e) {}
     let got = null;
     try { got = await this.readJsonTwice(h); } catch (e) {}
     const d = got && got.data;
-    if (!d || typeof d !== "object" || !(d.edits || d.team || d.subs)) { this.setState({ note: h.name + " is not a tracker data file (or OneDrive has not finished downloading it). Nothing was changed." }); return; }
+    if (!d || typeof d !== "object" || !(d.edits || d.team || d.subs)) { this.setState({ note: h.name + " is not a tracker data (or the system has not finished downloading it). Nothing was changed." }); return; }
     try {
       const vault = await this.ensureVaultDir();
       const sd = vault ? null : await this.ensureSubsDir();
@@ -7439,7 +7439,7 @@ class Component extends DCLogic {
     } catch (e) {}
     const own = Object.keys(d.edits || {}).filter(k => !Object.prototype.hasOwnProperty.call(this.state.edits || {}, k)).length;
     this.absorbDisk(d, false, false);
-    this.setState(s => ({ dirty: (s.dirty || 0) + 1, audit: this.audited(s, "Folded in a duplicate data file", h.name + " (" + own + " entries only it had) · merged by hand") }));
+    this.setState(s => ({ dirty: (s.dirty || 0) + 1, audit: this.audited(s, "Folded in a duplicate data", h.name + " (" + own + " entries only it had) · merged by hand") }));
     await this.saveShared(true);
     let gone = false;
     try {
@@ -7470,9 +7470,9 @@ class Component extends DCLogic {
        step is capped, and a press always ends with a message. */
     const say = m => { if (byHand) this.setState({ dupNote: m, dupFlash: "", dupPressed: true }); };
     if (this.folding && this.foldStart && Date.now() - this.foldStart > 60000) this.folding = false;
-    if (this.folding) { say("Already checking the folder \u2014 give it a few seconds and press again."); return; }
+    if (this.folding) { say("Already checking \u2014 give it a few seconds and press again."); return; }
     if (!this.fileHandle || this.state.permGate) { say("Open the system first."); return; }
-    if (!this.rootDir) { say("The People Ops folder is not picked on this computer, so the copies cannot be reached. Setup \u203a Files & backups \u203a pick the People Ops folder, then press again."); return; }
+    if (!this.rootDir) { say("The People Ops folder is not picked on this computer, so the copies cannot be reached. Setup \u203a Files & backups \u203a pick the system, then press again."); return; }
     if (!byHand && this.lastFold && Date.now() - this.lastFold < 120000) return;
     this.lastFold = Date.now();
     this.folding = true; this.foldStart = Date.now();
@@ -7481,7 +7481,7 @@ class Component extends DCLogic {
     say("Checking " + this.rootDir.name + " for copies \u2026");
     try {
       let q = await cap(this.rootDir.queryPermission({ mode: "readwrite" }), 6, "Permission for People Ops").catch(() => "prompt");
-      if (q !== "granted") { this.folding = false; if (byHand) this.setState({ dupRepick: true }); say("No permission to change the People Ops folder. Press \u201cPick the People Ops folder\u201d and choose People Ops \u2014 the merge then runs by itself."); return; }
+      if (q !== "granted") { this.folding = false; if (byHand) this.setState({ dupRepick: true }); say("No permission to change the system. Press \u201cPick the system\u201d and choose People Ops \u2014 the merge then runs by itself."); return; }
       const base = this.fileHandle.name.replace(/\.json$/i, "");
       let mine = false;
       const dups = [];
@@ -7491,7 +7491,7 @@ class Component extends DCLogic {
           if (name === this.fileHandle.name) { try { mine = await h.isSameEntry(this.fileHandle); } catch (e) {} continue; }
           if (this.isDupName(name, base)) dups.push([name, h]);
         }
-      })(), 20, "Listing the People Ops folder");
+      })(), 20, "Listing the system");
       if (!mine) {
         this.folding = false;
         this.setState({ dupFlash: "", dupNote: "The folder " + this.rootDir.name + " is not the one the system sits in, so nothing was touched. Pick the People Ops folder that holds " + this.fileHandle.name + "." });
@@ -7510,7 +7510,7 @@ class Component extends DCLogic {
         let got = null;
         try { got = await cap((async () => { const f = await h.getFile(); return { data: JSON.parse(await f.text()) }; })(), 30, "Reading " + name); } catch (e) { why[name] = String(e && e.message || e); }
         const d = got && got.data;
-        if (!d || typeof d !== "object" || !(d.edits || d.team || d.subs)) { skipped.push(name); why[name] = why[name] || "not a tracker data file"; continue; }
+        if (!d || typeof d !== "object" || !(d.edits || d.team || d.subs)) { skipped.push(name); why[name] = why[name] || "not a tracker data"; continue; }
         const txt = JSON.stringify(d, null, 2);
         let kept = false;
         const bname = "duplicate-" + new Date().toISOString().slice(0, 10) + "-" + name;
@@ -7530,7 +7530,7 @@ class Component extends DCLogic {
         done.push({ name, own });
       }
       if (done.length) {
-        this.setState(s => ({ audit: this.audited(s, "Folded in a duplicate data file",
+        this.setState(s => ({ audit: this.audited(s, "Folded in a duplicate data",
           done.map(x => x.name + " (" + x.own + " entr" + (x.own === 1 ? "y" : "ies") + " only it had)").join("; ") + " \u00b7 copy kept in Backups, then removed"),
           dirty: (s.dirty || 0) + 1 }));
         this.folding = false;
@@ -7549,13 +7549,13 @@ class Component extends DCLogic {
       this.setState({
         dupAt: at,
         dupNote: done.length
-          ? done.length + " duplicate data file" + (done.length === 1 ? "" : "s") + " folded in at " + at + ": " + done.map(x => x.name + " \u2014 " + (x.own ? x.own + " entr" + (x.own === 1 ? "y" : "ies") + " brought across" : "nothing new in it")).join("; ") + ". Where both files had a figure, this one's was kept. Each copy is saved in Backups before it was deleted."
+          ? done.length + " duplicate data" + (done.length === 1 ? "" : "s") + " folded in at " + at + ": " + done.map(x => x.name + " \u2014 " + (x.own ? x.own + " entr" + (x.own === 1 ? "y" : "ies") + " brought across" : "nothing new in it")).join("; ") + ". Where both files had a figure, this one's was kept. Each copy is saved in Backups before it was deleted."
           : skipped.length ? "Could not merge " + skipped.map(n => n + " (" + (why[n] || "unreadable") + ")").join("; ") + ". Nothing was changed. Press again in a minute; if it keeps failing, send a Test Snapshot." : (byHand ? "No duplicate data files in " + this.rootDir.name + ". Checked " + at + "." : this.state.dupNote || ""),
         dupSkipped: skipped,
         dupFound: skipped.slice().sort(),
-        dupFlash: done.length ? done.length + " duplicate data file" + (done.length === 1 ? "" : "s") + " merged" + (done.some(x => x.left) ? " (" + done.filter(x => x.left).map(x => x.name).join(", ") + " could not be deleted \u2014 delete by hand, it is already merged)" : " and deleted") + ": " + done.map(x => x.name + " (" + (x.own ? x.own + " new entr" + (x.own === 1 ? "y" : "ies") : "nothing new") + ")").join(", ") + ". A copy of each was kept first." : (this.state.dupFlash || "")
+        dupFlash: done.length ? done.length + " duplicate data" + (done.length === 1 ? "" : "s") + " merged" + (done.some(x => x.left) ? " (" + done.filter(x => x.left).map(x => x.name).join(", ") + " could not be deleted \u2014 delete by hand, it is already merged)" : " and deleted") + ": " + done.map(x => x.name + " (" + (x.own ? x.own + " new entr" + (x.own === 1 ? "y" : "ies") : "nothing new") + ")").join(", ") + ". A copy of each was kept first." : (this.state.dupFlash || "")
       });
-    } catch (e) { if (byHand) this.setState({ dupRepick: true }); say("Stopped: " + (e && e.message || e) + ". Nothing was deleted. Press \u201cPick the People Ops folder\u201d and choose People Ops \u2014 the merge then runs by itself."); }
+    } catch (e) { if (byHand) this.setState({ dupRepick: true }); say("Stopped: " + (e && e.message || e) + ". Nothing was deleted. Press \u201cPick the system\u201d and choose People Ops \u2014 the merge then runs by itself."); }
     this.folding = false;
   }
 
@@ -7686,7 +7686,7 @@ class Component extends DCLogic {
         leaveRequests: mergeById(disk.leaveRequests, s.leaveRequests),
         audit,
         note: quiet
-          ? "The other machine had entries in the file that you did not have \u2014 they have been kept alongside yours."
+          ? "Someone else had saved entries you did not have \u2014 they have been kept alongside yours."
           : "Someone else saved the shared file just now \u2014 their entries have been brought in alongside yours. Nothing of yours was lost."
       };
     });
@@ -7742,7 +7742,7 @@ class Component extends DCLogic {
   exportJson() {
     const s = this.state;
     this.download("EverBank-People-Ops-data.json", JSON.stringify(this.payload(), null, 2), "application/json");
-    this.setState({ dirty: 0, hasFile: true, note: "Saved. Now drag EverBank-People-Ops-data.json from Downloads into your People Ops folder and choose Replace." });
+    this.setState({ dirty: 0, hasFile: true, note: "Saved. Now drag the People Ops data from Downloads into the system and choose Replace." });
   }
 
   payload() {
@@ -7817,11 +7817,11 @@ class Component extends DCLogic {
       dirty: 0,
       hasFile: true,
       note: silent
-        ? "Opened " + fileName + " by itself" + (when ? " \u00b7 saved " + fmt(when) : "") + ". Everything you do from here saves into it on its own."
+        ? (window.__poSupa ? "Opened the People Ops data" : "Opened " + fileName + " by itself") + (when ? " \u00b7 saved " + fmt(when) : "") + ". Everything you do from here saves on its own."
         : "Loaded " + fileName + (when ? " \u00b7 the file was saved " + fmt(when) : "") + ". If that time is older than you expect, wait a few seconds for OneDrive and click Reload from file."
     });
     if (!saved.team || !saved.team.length) {
-      this.setState({ note: "This data file has no roster in it \u2014 add the team on Setup. Nothing is pre-filled in this build: the file is the only place the roster lives." });
+      this.setState({ note: "This data has no roster in it \u2014 add the team on Setup. Nothing is pre-filled in this build: the file is the only place the roster lives." });
     }
     /* A fresh user list has just landed: this is the moment the kept session
        token can finally be matched. */
@@ -7856,7 +7856,7 @@ class Component extends DCLogic {
       });
       const h = picked[0];
       if (!/\.json$/i.test(String(h.name || ""))) {
-        this.setState({ note: h.name + " is not the system. Pick EverBank-People-Ops-data.json in the People Ops folder \u2014 never the tracker .html.", bootFail: this.state.booting ? (h.name + " is not the system. Pick EverBank-People-Ops-data.json in the People Ops folder.") : this.state.bootFail });
+        this.setState({ note: h.name + " is not the system. Pick the People Ops data in the system \u2014 never the tracker .html.", bootFail: this.state.booting ? (h.name + " is not the system. Pick the People Ops data in the system.") : this.state.bootFail });
         return;
       }
       this.fileHandle = h;
@@ -7937,7 +7937,7 @@ class Component extends DCLogic {
       const hm = String(stamp.getHours()).padStart(2, "0") + ":" + String(stamp.getMinutes()).padStart(2, "0");
       this.setState({
         dirty: 0, hasFile: true, needPerm: false, autoAt: hm, saveHold: "",
-        note: auto ? "" : ("Saved into " + this.fileHandle.name + " at " + hm + "." + (fromOthers ? " " + fromOthers + " entr(y/ies) already in the file from the other machine were kept." : " Everything already in the file was kept and your changes merged on top."))
+        note: auto ? "" : ("Saved into " + this.fileHandle.name + " at " + hm + "." + (fromOthers ? " " + fromOthers + " entr(y/ies) already in the file from the other machine were kept." : " Everything already saved was kept and your changes merged on top."))
       });
       this.publishTeamFiles(!auto);
       if (window.__poSupa && window.__poSupa.syncAccess) window.__poSupa.syncAccess(this.users(), this.people(), this.state.codes, this.state.logins);
@@ -7977,7 +7977,7 @@ class Component extends DCLogic {
       this.setState({ vaultFolder: dir.name });
       const ok = await this.backupData(JSON.stringify(this.payload(), null, 2), true);
       this.setState({ note: ok
-        ? "Backups now go into " + dir.name + " \u2014 a copy has been written there already. Keep this folder OUTSIDE the shared People Ops folder and the team can never see or delete it."
+        ? "Backups now go into " + dir.name + " \u2014 a copy has been written there already. Keep this folder OUTSIDE the system and the team can never see or delete it."
         : "Folder picked, but the copy could not be written. Try Make a copy now on Setup." });
     } catch (e) {}
   }
@@ -8043,8 +8043,8 @@ class Component extends DCLogic {
     this.setState({ note: ok
       ? (priv
         ? "Backup copy written into your private folder (" + this.vaultDir.name + ")."
-        : "Backup copy written into People Ops \u203a Submissions \u203a Backups \u2014 the team can reach that folder. Pick a private folder on Setup to move the copies out of their reach.")
-      : "No backup written \u2014 no folder is picked on this computer. Pick a private backup folder on Setup, or pick People Ops \u203a Submissions with Change folder on the Production screen." });
+        : "Backup copy written into the system's backups \u2014 the team can reach that folder. Pick a private folder on Setup to move the copies out of their reach.")
+      : "No backup written \u2014 no folder is picked on this computer. Pick a private backup folder on Setup, or pick the system with Change folder on the Production screen." });
   }
 
   publishTeamFiles(force) {
@@ -10711,7 +10711,7 @@ class Component extends DCLogic {
   async amToggle(kind) {
     if (!this.isDirector()) return;
     try {
-      if (this.subsDir) { const q = await this.subsDir.requestPermission({ mode: "readwrite" }); if (q !== "granted") throw new Error("No permission to write in Submissions"); }
+      if (this.subsDir) { const q = await this.subsDir.requestPermission({ mode: "readwrite" }); if (q !== "granted") throw new Error("No permission to write in the system"); }
       const dirs = await this.amDirs(true);
       if (!dirs) throw new Error("The system is not picked on this computer");
       const cur = (await this.amReadCfg(dirs)) || {};
@@ -11110,7 +11110,7 @@ class Component extends DCLogic {
     if (!this.subsDir) { say("Pick the system first (Approvals \u2192 Bring in new check-ins), then try again."); return; }
     /* Build 63 — every file step gives up after 8 s with a message, instead of
        the button seeming to do nothing when Edge / OneDrive stops answering. */
-    const cap = (p, what) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(what + " did not answer in 8 seconds \u2014 Edge or OneDrive is stuck. Close every Edge window (and Edge in the tray by the clock), check OneDrive is running, open the tracker again")), 8000))]);
+    const cap = (p, what) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(what + " did not answer in 8 seconds \u2014 Edge or the system is stuck. Close every Edge window (and Edge in the tray by the clock), check the system is running, open the tracker again")), 8000))]);
     if (!window.showOpenFilePicker) { say("This browser cannot pick files. Open the tracker in Microsoft Edge or Chrome."); return; }
     let fh;
     say("Choose the new build in the box that opens \u2026");
@@ -11130,17 +11130,17 @@ class Component extends DCLogic {
         say("That file is build " + num(b) + ". It is not newer than the one already in use (build " + num(cur && this.buildNewer(cur, mine) ? cur : mine) + "), so nothing changed.");
         return;
       }
-      say("Copying build " + num(b) + " into Submissions \u2026");
+      say("Copying build " + num(b) + " into the system \u2026");
       const dq = await cap(this.subsDir.requestPermission({ mode: "readwrite" }), "Permission for Submissions").catch(e => { throw e; });
       if (dq !== "granted") { say("Windows did not allow writing to the system, so nothing changed. Press the button again and choose Allow."); return; }
       const data = await f.arrayBuffer();
       const th = await cap(this.subsDir.getFileHandle(TARGET, { create: true }), "Submissions");
-      const w = await cap(th.createWritable(), "Writing into Submissions");
-      await cap(w.write(data), "Writing into Submissions");
-      await cap(w.close(), "Writing into Submissions");
+      const w = await cap(th.createWritable(), "Writing into the system");
+      await cap(w.write(data), "Writing into the system");
+      await cap(w.close(), "Writing into the system");
       const back = await cap(th.getFile(), "Reading it back");
       const bm = (await cap(back.text(), "Reading it back")).match(rx);
-      if (back.size !== data.byteLength || !bm || bm[1] !== b) { say("Build " + num(b) + " did not copy cleanly into Submissions. The file in Downloads is untouched \u2014 try again."); return; }
+      if (back.size !== data.byteLength || !bm || bm[1] !== b) { say("Build " + num(b) + " did not copy cleanly into the system. The file in Downloads is untouched \u2014 try again."); return; }
       let gone = false;
       try {
         if (fh.remove) {
@@ -11152,12 +11152,12 @@ class Component extends DCLogic {
         dirty: (s.dirty || 0) + 1,
         audit: this.audited(s, "New build installed", "Build " + num(b) + " from " + f.name, { before: "build " + num(cur || mine), after: "build " + num(b) })
       }));
-      say("Build " + num(b) + " is now in Submissions as \u201c" + TARGET + "\u201d." + (gone ? " It was removed from Downloads." : " The copy in Downloads could not be removed \u2014 delete it yourself in File Explorer so nobody opens it by mistake.") + " The Update box will appear here in a few seconds.");
+      say("Build " + num(b) + " is now in the system as \u201c" + TARGET + "\u201d." + (gone ? " It was removed from Downloads." : " The copy in Downloads could not be removed \u2014 delete it yourself in File Explorer so nobody opens it by mistake.") + " The Update box will appear here in a few seconds.");
       this.checkBuild();
     } catch (e) {
       const stuck = /Submissions|did not answer/.test(String(e && e.message));
       if (stuck) this.setState({ subsStuck: true });
-      say("Could not install that file: " + (e && e.message || e) + ". Nothing in Submissions was changed." + (stuck ? " This computer's link to the system is not answering \u2014 press \u201cPick the system again\u201d below, choose People Ops \u203a Submissions, then Install New Build again." : ""));
+      say("Could not install that file: " + (e && e.message || e) + ". Nothing in the system was changed." + (stuck ? " This computer's link to the system is not answering \u2014 press \u201cPick the system again\u201d below, choose the system, then Install New Build again." : ""));
     }
   }
 
@@ -11167,13 +11167,13 @@ class Component extends DCLogic {
     const files = {};
     const dir = this.subsDir;
     let scanNote = dir ? "" : "system not picked on this computer";
-    this.setState({ note: "Saving the test snapshot \u2026 reading Submissions" });
+    this.setState({ note: "Saving the test snapshot \u2026" });
     if (dir) {
       const t4 = (p, d) => Promise.race([p, new Promise(r => setTimeout(() => r(d), 4000))]);
       const scan = (async () => {
         const q = await t4(dir.queryPermission({ mode: "read" }), "timeout");
         if (q === "timeout") { scanNote = "Submissions did not answer"; this.setState({ subsStuck: true }); return; }
-        if (q !== "granted") { scanNote = "no permission to Submissions"; return; }
+        if (q !== "granted") { scanNote = "no permission to the system"; return; }
         for await (const [name, h] of dir.entries()) {
           if (!h || h.kind !== "file" || !/\.json$/i.test(name)) continue;
           const txt = await t4((async () => (await h.getFile()).text())().catch(() => null), null);
@@ -11195,8 +11195,8 @@ class Component extends DCLogic {
     };
     const day = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
     this.download("People Ops Test Snapshot - " + day + " - " + buildStamp().toLowerCase().replace(/ \u00b7 .*/, "") + ".json", JSON.stringify(snap), "application/json");
-    const snapLine = "Test snapshot saved to Downloads (" + Object.keys(files).length + " files from Submissions" + (scanNote ? " \u2014 " + scanNote + (this.state.subsStuck ? ". Press \u201cPick the system again\u201d below" : "") : "") + ").";
-    this.setState({ footNote: snapLine, note: "Test snapshot saved to your Downloads folder (" + Object.keys(files).length + " files from Submissions inside" + (scanNote ? " \u2014 " + scanNote : "") + "). Drag it into the chat when you want the next build tested against it \u2014 send it to nobody else, it holds everybody's figures." });
+    const snapLine = "Test snapshot saved to Downloads (" + Object.keys(files).length + " files from the system" + (scanNote ? " \u2014 " + scanNote + (this.state.subsStuck ? ". Press \u201cPick the system again\u201d below" : "") : "") + ").";
+    this.setState({ footNote: snapLine, note: "Test snapshot saved to your Downloads folder (" + Object.keys(files).length + " files from the system inside" + (scanNote ? " \u2014 " + scanNote : "") + "). Drag it into the chat when you want the next build tested against it \u2014 send it to nobody else, it holds everybody's figures." });
   }
 
   esRateNiceRaw() { return "\u20b9" + (Number(this.esRate()) || 0).toLocaleString("en-IN"); }
@@ -13615,7 +13615,7 @@ class Component extends DCLogic {
       return {
         dayLogins: dl, cleared, edits, prod, dirty: (s.dirty || 0) + 1,
         mlRow: "", rowIn: "", rowOut: "",
-        note: (p.short || p.name) + " \u00b7 " + prettyDate(dateIso) + " \u00b7 in " + t12(a) + (b ? ", out " + t12(b) : ", still in") + (bits.length ? " \u00b7 " + bits.join(" \u00b7 ") : "") + ". Typed in by hand \u2014 the folder scan will not overwrite it.",
+        note: (p.short || p.name) + " \u00b7 " + prettyDate(dateIso) + " \u00b7 in " + t12(a) + (b ? ", out " + t12(b) : ", still in") + (bits.length ? " \u00b7 " + bits.join(" \u00b7 ") : "") + ". Typed in by hand \u2014 the next check-in scan will not overwrite it.",
         audit: this.audited(s, "Login times entered by hand", (p.short || p.name) + " (" + p.empId + ") \u00b7 " + prettyDate(dateIso) + " \u00b7 " + t12(a) + (b ? " \u2013 " + t12(b) : "") + (hrs ? " \u00b7 " + hrs + " h" : "") + (who ? " \u00b7 by " + who : ""),
           { before: prev ? "in " + (prev.login || "?") + (prev.logout ? " \u2013 " + prev.logout : "") : "no login on file", after: "in " + a + (b ? " \u2013 " + b : "") })
       };
@@ -13694,7 +13694,7 @@ class Component extends DCLogic {
      the reason is kept so the screen can say which it was. */
   async readSlipWhy(handle) {
     const waits = [0, 300, 700, 1200, 2000, 3000, 3000, 3500];
-    let why = "OneDrive has not handed the file over yet";
+    let why = "the system has not handed the file over yet";
     for (let i = 0; i < waits.length; i++) {
       if (waits[i]) await new Promise(r => setTimeout(r, waits[i]));
       try {
@@ -13741,7 +13741,7 @@ class Component extends DCLogic {
     } catch (e) { return 0; }
     let n = 0;
     for (const name of gone) { try { await dir.removeEntry(name); n++; } catch (e) {} }
-    if (n) this.setState(s => ({ audit: this.audited(s, "Tidied the system", n + " duplicate copy(ies) OneDrive made of the tracker's own files: " + gone.join(", ")) }));
+    if (n) this.setState(s => ({ audit: this.audited(s, "Tidied the system", n + " duplicate copy(ies) the system made of the tracker's own files: " + gone.join(", ")) }));
     return n;
   }
 
@@ -15969,7 +15969,7 @@ class Component extends DCLogic {
       buildStamp: buildStamp(),
       onSnapshot: () => this.supportSnapshot(),
       adminFootShow: this.isDirector(),
-      installShow: this.isDirector() && !!this.subsDir && typeof window.showOpenFilePicker === "function",
+      installShow: !window.__poSupa && this.isDirector() && !!this.subsDir && typeof window.showOpenFilePicker === "function",
       onInstallBuild: () => this.installBuild(),
       footNoteShow: this.isDirector() && !!this.state.footNote,
       footNote: this.state.footNote || "",
@@ -15986,17 +15986,19 @@ class Component extends DCLogic {
       canDirect: typeof window !== "undefined" && !window.__poSupa && !!window.showOpenFilePicker,
       notDirect: !(typeof window !== "undefined" && (window.__poSupa || window.showOpenFilePicker)),
       isLinked: !!st.linked,
-      fileFresh: st.lastReadAt ? "File read " + st.lastReadAt + (st.syncAt ? " \u00b7 checked for other machines " + st.syncAt : "") + " \u00b7 click the green chip to read it again" : "",
-      hasFileFresh: !!st.lastReadAt && !!st.linked,
+      fileFresh: window.__poSupa ? "" : st.lastReadAt ? "File read " + st.lastReadAt + (st.syncAt ? " \u00b7 checked for other machines " + st.syncAt : "") + " \u00b7 click the green chip to read it again" : "",
+      hasFileFresh: !window.__poSupa && !!st.lastReadAt && !!st.linked,
       notLinked: !st.hasFile,
-      linkedName: st.linked || "",
+      notWeb: !window.__poSupa,
+      webHide: window.__poSupa ? "display:none" : "border:1px solid #d5dde7; background:#fff; height:34px; padding:0 14px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155; white-space:nowrap;",
+      linkedName: st.linked ? (window.__poSupa ? "Cloud data \u00b7 saved" : st.linked) : "",
       onOpenShared: () => this.openShared(),
       onReload: () => this.reloadShared(),
       onSaveShared: () => this.saveShared(),
       saveLabel: this.fileHandle ? "Save" : "Save data",
       dirtyHint: this.fileHandle
         ? "Saving into the shared file by itself — this clears in a second or two."
-        : "Click Save data, then drag the download into your People Ops folder and choose Replace.",
+        : "Click Save data, then drag the download into the system and choose Replace.",
       dirtyCount: String(st.dirty || 0),
       isDirty: (st.dirty || 0) > 0,
       note: st.note || "",
@@ -16029,7 +16031,7 @@ class Component extends DCLogic {
       isApprovals: screen === "approvals",
       pendingAlert: (pendingList.length + rdWait.length) > 0 && screen !== "approvals",
       slipAlert: ((st.waitSlips || {}).n || 0) > 0,
-      slipAlertText: (() => { const w = st.waitSlips || {}; if (!w.n) return ""; return w.n + " new file(s) from the team are sitting in Submissions" + (w.rd ? ", including " + w.rd + " comp-off cash request(s)" : "") + " \u2014 not brought in yet."; })(),
+      slipAlertText: (() => { const w = st.waitSlips || {}; if (!w.n) return ""; return w.n + " new check-in(s) from the team are waiting" + (w.rd ? ", including " + w.rd + " comp-off cash request(s)" : "") + " \u2014 not brought in yet."; })(),
       onSlipBring: () => this.importCheckins().then(() => this.presenceTick()),
       pendingAlertText: (pendingList.length ? (pendingList.length === 1 ? "1 check-in is waiting for approval." : pendingList.length + " check-ins are waiting for approval.") : "")
         + (rdWait.length ? (pendingList.length ? " " : "") + (rdWait.length === 1 ? "1 comp-off encashment request" : rdWait.length + " comp-off encashment requests") + " waiting for the Project Director." : "")
@@ -16049,10 +16051,10 @@ class Component extends DCLogic {
       onPickSubsFolder: () => this.pickSubsFolder(),
       onImportFiles: e => this.importCheckinFiles(e),
       importHint: !(typeof window !== "undefined" && window.showDirectoryPicker)
-        ? "This browser cannot read the folder on its own — pick the check-in files from People Ops › Submissions."
+        ? "This browser cannot read the folder on its own — pick the check-in files from the system."
         : st.subsFolder
-          ? "Reading from “" + st.subsFolder + "”. Files are cleared out once they are brought in."
-          : "Point this at People Ops › Submissions once — after that it is one click.",
+          ? (window.__poSupa ? "Check-ins arrive here as the team sends them; bring them in to review." : "Reading from “" + st.subsFolder + "”. Files are cleared out once they are brought in.")
+          : "Point this at the system once — after that it is one click.",
       /* Never a sign-in box while the mask is up. A slow OneDrive read holds
          “Opening …” instead of dropping the session on screen.
          Nor before the system is attached: every sign-in code lives INSIDE
@@ -16103,7 +16105,7 @@ class Component extends DCLogic {
       onLoginName: e => this.setState({ loginName: e.target.value, loginErr: "" }),
       loginTitle: this.firstRun() ? "Set up the tracker" : "People Ops Tracker",
       loginBlurb: this.firstRun()
-        ? "This data file has nobody in it yet. Whoever signs in first becomes the Project Director and adds everybody else from Users & access — no names are built into this file."
+        ? "This data has nobody in it yet. Whoever signs in first becomes the Project Director and adds everybody else from Users & access — no names are built into this file."
         : "Employee IDs and roles come out of the system. The Project Director adds and removes people on Users & access.",
       loginErr: st.loginErr || "",
       hasLoginErr: !!st.loginErr,
@@ -16344,8 +16346,8 @@ class Component extends DCLogic {
       rootOff: !st.rootFolder,
       rootHead: st.rootFolder ? "Duplicate data files are watched for" : "Duplicate data files are not being watched for",
       rootBody: st.rootFolder
-        ? "When both computers save at the same moment, OneDrive keeps both and names one EverBank-People-Ops-data-<computer name>.json. Every two minutes the tracker looks in " + st.rootFolder + " for those (and for \u201c(1)\u201d / \u201cCopy\u201d files) and lists them in an amber bar \u2014 it changes nothing by itself. Press Merge them now and it brings in anything only the copy has, keeps a copy in Backups, and deletes it. Where both files hold a figure, the main file's stays."
-        : "When both computers save at the same moment, OneDrive keeps both files and renames one. To have the tracker spot those and offer to fold them back in, pick the People Ops folder once \u2014 the one the system sits in. This is per computer; Vikash picks it on his too.",
+        ? "When both computers save at the same moment, the system keeps both and names one EverBank-People-Ops-data-<computer name>.json. Every two minutes the tracker looks in " + st.rootFolder + " for those (and for \u201c(1)\u201d / \u201cCopy\u201d files) and lists them in an amber bar \u2014 it changes nothing by itself. Press Merge them now and it brings in anything only the copy has, keeps a copy in Backups, and deletes it. Where both files hold a figure, the main file's stays."
+        : "When both computers save at the same moment, the system keeps both files and renames one. To have the tracker spot those and offer to fold them back in, pick the system once \u2014 the one the system sits in. This is per computer; Vikash picks it on his too.",
       rootBg: st.rootFolder ? "#f2f7f4" : "#fdf9f2",
       rootBr: st.rootFolder ? "#bcd5c8" : "#ecd3ad",
       rootFg: st.rootFolder ? "#1f5f4f" : "#8a5a24",
@@ -16366,8 +16368,8 @@ class Component extends DCLogic {
       vaultFg: st.vaultFolder ? "#1f5f4f" : "#8a5a24",
       vaultBtn: st.vaultFolder ? "Pick a different folder" : "Pick a private backup folder",
       vaultBody: st.vaultFolder
-        ? "Only this computer has a way into that folder \u2014 the check-in file the team runs cannot reach it, and nothing in there is listed anywhere in the system. One thing to check once: the folder must sit OUTSIDE the shared People Ops folder. OneDrive shares a whole folder and everything under it, so a backup folder inside People Ops would be shared with the team no matter what it is called. Somewhere like Documents \\ People Ops backups is right."
-        : "Right now the daily copies land in People Ops \u203a Submissions \u203a Backups. Everybody who runs the check-in file has that folder open, so they can see the copies and delete them. Pick a folder outside the shared People Ops folder \u2014 Documents \\ People Ops backups, for instance \u2014 and the copies go there instead, where nobody else can see or touch them. Do this on each computer that runs the tracker; the choice is remembered on that computer, not in the system.",
+        ? "Only this computer has a way into that folder \u2014 the check-in file the team runs cannot reach it, and nothing in there is listed anywhere in the system. One thing to check once: the folder must sit OUTSIDE the system. the system shares a whole folder and everything under it, so a backup folder inside People Ops would be shared with the team no matter what it is called. Somewhere like Documents \\ People Ops backups is right."
+        : "Right now the daily copies land in the system's backups. Everybody who runs the check-in file has that folder open, so they can see the copies and delete them. Pick a folder outside the system \u2014 Documents \\ People Ops backups, for instance \u2014 and the copies go there instead, where nobody else can see or touch them. Do this on each computer that runs the tracker; the choice is remembered on that computer, not in the system.",
       backupLine: st.backupName
         ? "Last copy: " + st.backupName + (st.backupAt ? " at " + st.backupAt : "") + " \u00b7 " + (st.backupCount || 1) + " kept \u00b7 in " + (st.backupWhere || "Submissions \u203a Backups")
         : "No copy made in this session yet \u2014 one is written the first time the tracker saves today.",
@@ -16640,7 +16642,7 @@ class Component extends DCLogic {
         out.rmStatus = "Reminders on since " + prettyDate(String(c.remindSince || "").slice(0, 10)) + ". Each person with anything pending gets one mail from EverBank FAR People Ops an hour after they log in and an hour before their shift ends, until it is cleared." + (st.rmLast ? " Last queued: " + st.rmLast + "." : "");
         const on = !!(c.daily || c.weekly);
         out.amStatus = !this.subsDir ? "The system is not picked on this computer, so this window cannot queue reports."
-          : on ? "On since " + prettyDate(String(c.since || "").slice(0, 10)) + (c.by ? " (switched on by " + c.by + ")" : "") + ". Each report is queued in Submissions \u203a Outbox \u203a Ready and sent from EverBank FAR Reports within a few minutes, then moved to Sent."
+          : on ? "On since " + prettyDate(String(c.since || "").slice(0, 10)) + (c.by ? " (switched on by " + c.by + ")" : "") + ". Each report is queued and sent from EverBank FAR Reports within about 15 minutes, then shows as Sent in the mail log."
           : "Off. Nothing is queued until you switch a report on.";
         out.amLast = st.amLastSent ? "Last sent: " + st.amLastSent : "";
         out.amLastShow = !!st.amLastSent;
@@ -16944,7 +16946,7 @@ class Component extends DCLogic {
       out.prodNext = () => this.prodStep(1);
       out.onPublishProd = () => this.publishProduction();
       out.onPickSubs = () => this.pickSubsFolder();
-      out.subsFolderLine = st.subsFolder ? "Publishing into: " + st.subsFolder : "No shared folder picked on this computer yet \u2014 click Change folder and pick People Ops \u203a Submissions.";
+      out.subsFolderLine = window.__poSupa ? "" : st.subsFolder ? "Publishing into: " + st.subsFolder : "No shared folder picked on this computer yet \u2014 click Change folder and pick the system.";
       out.prodDayTarget = cap ? String(cap) : "—";
       out.prodDayGap = cap ? (tAlerts >= cap ? "+" + (tAlerts - cap) + " over" : (cap - tAlerts) + " short") : "—";
       out.prodDayGapFg = tAlerts >= cap ? "#1f5f4f" : "#8a5a24";
@@ -17424,7 +17426,7 @@ class Component extends DCLogic {
       out.sumDayDow = DOW[dow(mo.y, mo.m, +sumDay.slice(8, 10))];
       const badL = st.loginBadList || [];
       out.loginBadShow = badL.length > 0;
-      out.loginBadTitle = badL.length === 1 ? "A login file in the folder will not open" : badL.length + " login files in the folder will not open";
+      out.loginBadTitle = window.__poSupa ? (badL.length === 1 ? "A login record will not open" : badL.length + " login records will not open") : badL.length === 1 ? "A login file in the folder will not open" : badL.length + " login files in the folder will not open";
       out.loginBadRows = badL.map(b => ({ name: b.name, why: b.why }));
       out.onLoginFiles = e => {
         const files = Array.from((e.target && e.target.files) || []);
@@ -17490,7 +17492,7 @@ class Component extends DCLogic {
           onOut: e => this.setState({ rowOut: e.target.value.replace(/[^0-9: apmAPM]/g, "").slice(0, 8) }),
           saveTimes: () => this.setTimesByHand(r.pi, sumDay, this.state.rowIn, this.state.rowOut),
           cancelTimes: () => this.setState({ mlRow: "", rowIn: "", rowOut: "" }),
-          timesHint: "Either way round \u2014 5:35 PM or 17:35. Leave the logout empty if they are still working. Hours worked and utilisation move the moment you save, and the folder scan will not undo it."
+          timesHint: "Either way round \u2014 5:35 PM or 17:35. Leave the logout empty if they are still working. Hours worked and utilisation move the moment you save, and the next check-in scan will not undo it."
         });
       });
       out.mlPeople = this.people().map((p, pi) => ({ v: String(pi), label: (p.short || p.name) }))
@@ -17636,18 +17638,18 @@ class Component extends DCLogic {
     out.connectLabel = this.fileHandle ? "Reconnect to the shared file" : "Pick the system";
     out.connectText = this.fileHandle
       ? "This tracker knows which file it belongs to, but Windows needs one click to let it back in. Nothing is being saved until you do."
-      : "This tracker is not attached to a data file yet. Pick EverBank-People-Ops-data.json once \u2014 after that it opens and saves by itself every time.";
+      : "This tracker is not attached to a data yet. Pick the People Ops data once \u2014 after that it opens and saves by itself every time.";
     out.onConnectFile = () => this.connectFile();
     out.gateFile = !st.booting && out.notConnected && !st.manualFile;
     out.booting = !!st.booting;
-    out.bootStage = st.bootStage || "Reading the file \u2026";
+    out.bootStage = st.bootStage || "Reading the data \u2026";
     out.bootWarn = st.booting ? "" : (st.bootWarn || "");
     out.readingFile = !!st.readingFile;
     out.manualMode = !!st.manualFile && !this.fileHandle;
     out.gateCanCreate = !this.fileHandle && (typeof window !== "undefined" && !!window.showSaveFilePicker);
     out.gateText = this.fileHandle
       ? "This tracker knows which file it belongs to \u2014 " + (st.linked || "EverBank-People-Ops-data.json") + " \u2014 but Windows needs one click to let it back in. Until you click, nothing you type is saved and nobody else sees it, so the tracker stays shut."
-      : "Everything the tracker holds lives in EverBank-People-Ops-data.json in your People Ops folder. Attach it once and it opens and saves by itself from then on \u2014 there is no Open a saved file to remember any more. Until it is attached, the tracker stays shut so nothing can be typed and lost.";
+      : "Everything the tracker holds lives in the People Ops data in the system. Attach it once and it opens and saves by itself from then on \u2014 there is no Open a saved file to remember any more. Until it is attached, the tracker stays shut so nothing can be typed and lost.";
     out.gateAfter = this.currentUser()
       ? ""
       : "Sign-in comes after this. Everybody's code is kept inside the system, so the tracker has to read the file before it can check a code \u2014 attach it first and sign in with the code you already use.";
@@ -17655,11 +17657,11 @@ class Component extends DCLogic {
     out.gateHasUser = !!this.currentUser();
     out.gateWho = "Signed in as " + ((this.currentUser() || {}).name || "");
     out.dupBarShow = !window.__poSupa && !!st.user && !!this.fileHandle && !st.rootFolder && !st.dupBarHidden;
-    out.dupBarLine = "When both computers save at once, OneDrive leaves a second data file (…data-<computer name>.json). Pick the People Ops folder once on this computer and the tracker watches for those copies and asks you before merging one in.";
+    out.dupBarLine = "When both computers save at once, the system leaves a second data (…data-<computer name>.json). Pick the system once on this computer and the tracker watches for those copies and asks you before merging one in.";
     {
       const found = (st.dupFound || []);
       out.dupFoundShow = !!st.user && !!this.fileHandle && found.length > 0 && st.dupNotNow !== found.join("|");
-      out.dupFoundLine = "OneDrive has left " + (found.length === 1 ? "an extra copy of the system" : found.length + " extra copies of the system") + " in People Ops: " + found.join(", ") + ". Nothing has been changed. Merge brings in anything only the copy has (where both hold a figure, the main file's stays), keeps the copy in Backups, then deletes it.";
+      out.dupFoundLine = "the system has left " + (found.length === 1 ? "an extra copy of the system" : found.length + " extra copies of the system") + " in People Ops: " + found.join(", ") + ". Nothing has been changed. Merge brings in anything only the copy has (where both hold a figure, the main file's stays), keeps the copy in Backups, then deletes it.";
       out.onDupMergeNow = () => {
         /* Build 66 — permission is asked FIRST, inside the click. Asked after other
            awaits, the browser treats it as not coming from a click and refuses
@@ -17668,8 +17670,8 @@ class Component extends DCLogic {
         try { if (this.rootDir) p = this.rootDir.requestPermission({ mode: "readwrite" }); } catch (e) { p = null; }
         this.setState({ dupPressed: true, dupNote: "Checking \u2026 if the browser asks, choose Allow.", dupRepick: false });
         Promise.race([p || Promise.resolve("prompt"), new Promise(r => setTimeout(() => r("timeout"), 20000))])
-          .then(r => { if (r === "granted") this.foldInDuplicates(true); else this.setState({ dupRepick: true, dupNote: "The browser did not give permission to the People Ops folder" + (r === "timeout" ? " (it did not answer)" : "") + ". Press \u201cPick the People Ops folder\u201d, choose People Ops (the folder holding EverBank-People-Ops-data.json), press Allow \u2014 the merge then runs by itself." }); })
-          .catch(() => this.setState({ dupRepick: true, dupNote: "The browser refused permission to the People Ops folder. Press \u201cPick the People Ops folder\u201d and choose People Ops \u2014 the merge then runs by itself." }));
+          .then(r => { if (r === "granted") this.foldInDuplicates(true); else this.setState({ dupRepick: true, dupNote: "The browser did not give permission to the system" + (r === "timeout" ? " (it did not answer)" : "") + ". Press \u201cPick the People Ops folder\u201d, choose People Ops (the folder holding EverBank-People-Ops-data.json), press Allow \u2014 the merge then runs by itself." }); })
+          .catch(() => this.setState({ dupRepick: true, dupNote: "The browser refused permission to the system. Press \u201cPick the system\u201d and choose People Ops \u2014 the merge then runs by itself." }));
       };
       out.dupRepick = !!st.dupRepick;
       out.onDupRepick = async () => {
