@@ -23,7 +23,6 @@
 
   /* Stage 1 is the tracker only; the team keeps the check-in file for now
      (index.html opens the tracker half whenever this script is present). */
-  try { localStorage.setItem("everbank-po-mode-v1", "tracker"); } catch (e) {}
 
   /* Check-in look: B+ for everyone (8 Dec); ?look=a brings back the previous screen on this device, ?look=b returns to the new one. */
   try {
