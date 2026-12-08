@@ -10,7 +10,7 @@ The tracker is being rebuilt as a hosted web app. Its earlier history and all bu
   - Publishable key: `sb_publishable_CCygZAVGepB4G0BFVP9sbg_d2AcfaDv`. This key is meant to be public.
   - RLS is on by default for new tables.
   - Never ask for, store or use the secret key or the DB password. Admin SQL is run in the Supabase SQL editor.
-- **Sign-in:** email one-time code (Supabase Auth). There are no passwords.
+- **Sign-in (stage 2):** employee ID + code for everyone. The browser holds an anonymous Supabase session; `code_sign_in` binds it to the employee (`code_sessions`). Team codes are 4 digits, set on first sign-in; tracker users use their tracker PIN, which arrives only through the tracker's `sync_access` (otherwise `no_pin`). Tracker users without a synced PIN can sign in by e-mail (members table) as a fallback. The shared Submissions folder is the `drop_files` table (sql/002).
 
 ## Plan (agreed 8 Dec 2026)
 1. **Foundation.** Schema + RLS, sign-in, migrate the current EverBank-People-Ops-data.json. The tracker reads and writes Supabase. Run it side by side with the file version for a few days.
