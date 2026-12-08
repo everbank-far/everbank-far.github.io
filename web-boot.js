@@ -198,6 +198,14 @@
     inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
   }
 
+  /* The mail robot (a scheduled headless browser) signs in with its key. */
+  po.robotSignIn = function (key) {
+    return ensureAnon().then(function () { return sb.rpc("robot_sign_in", { p_key: key }); }).then(function (r) {
+      if (r.error || !r.data || !r.data.ok) { po.robotState = "denied"; return false; }
+      afterSignIn(); return true;
+    });
+  };
+
   function signOut() {
     if (po.signingOut) return po.signingOut;
     /* Drop the stored session at once: the app may reload the page right
@@ -323,6 +331,7 @@
       try { po.code = localStorage.getItem("swd-code-" + m.emp_id) || ""; } catch (e) { po.code = ""; }
       var director = m.role === "Project Director" || m.role === "Project MD";
       po.subsDir = makeDir("", "Submissions");
+      po.robot = m.role === "Robot";
       if (!m.tracker) { po.startMode = "team"; return start2(); }
       var stored = ""; try { stored = localStorage.getItem("everbank-po-mode-v1") || ""; } catch (e) {}
       po.startMode = stored === "team" ? "team" : "tracker";
@@ -330,6 +339,7 @@
         var byName = {};
         (res[0].data || []).forEach(function (a) { byName[a.name] = a.content; });
         po.testMode = String(byName["mode"] || "test").trim() !== "live";
+        if (po.robot && po.testMode) { po.robotState = "test"; busy("Mail robot: the web version is a test copy, nothing to send."); return; }
         var empty = !res[1].version;
         var missing = !byName["production-data.js"];
         if (/#setup/i.test(location.hash) && director) return setup(byName, empty);
@@ -349,55 +359,6 @@
     });
   }
 
-  /* ── Mail folder (stage 3) ─────────────────────────────────────────────
-     Reports and reminders still go out through the Power Automate flows,
-     which watch the OneDrive Outbox folder. On the web, a tracker user
-     connects that real folder once; the handle is kept in this browser
-     (IndexedDB) and the virtual Submissions folder hands it out as
-     "Outbox". Only in live mode, so the test copy never sends mail. */
-  function idb() {
-    return new Promise(function (res, rej) {
-      var q = indexedDB.open("swd-everbank", 1);
-      q.onupgradeneeded = function () { q.result.createObjectStore("handles"); };
-      q.onsuccess = function () { res(q.result); }; q.onerror = function () { rej(q.error); };
-    });
-  }
-  function hGet(k) { return idb().then(function (db) { return new Promise(function (res) { var t = db.transaction("handles").objectStore("handles").get(k); t.onsuccess = function () { res(t.result || null); }; t.onerror = function () { res(null); }; }); }).catch(function () { return null; }); }
-  function hPut(k, v) { return idb().then(function (db) { return new Promise(function (res) { var t = db.transaction("handles", "readwrite"); t.objectStore("handles").put(v, k); t.oncomplete = function () { res(); }; t.onerror = function () { res(); }; }); }).catch(function () {}); }
-  function mailBar(text, label, act) {
-    var bar = document.getElementById("swd-mailbar");
-    if (!text) { if (bar) bar.remove(); return; }
-    if (!bar) { bar = document.createElement("div"); bar.id = "swd-mailbar"; document.body.appendChild(bar); }
-    bar.innerHTML = '<span></span><button></button><button class="x" title="Later">&times;</button>';
-    bar.children[0].textContent = text; bar.children[1].textContent = label;
-    bar.children[1].onclick = act; bar.children[2].onclick = function () { bar.remove(); };
-  }
-  function useOutbox(h) {
-    po.outboxDir = h;
-    mailBar(null);
-    try { window.dispatchEvent(new Event("swd-outbox")); } catch (e) {}
-  }
-  function pickOutbox() {
-    if (!realDirPicker) { mailBar("This browser cannot reach OneDrive folders. Use Edge or Chrome on the laptop.", "OK", function () { mailBar(null); }); return; }
-    realDirPicker({ id: "swd-outbox", mode: "readwrite" }).then(function (h) {
-      if (h.name !== "Outbox") { mailBar("That folder is \u201c" + h.name + "\u201d. Pick the Outbox folder inside the shared Submissions folder.", "Pick again", pickOutbox); return; }
-      return hPut("outbox", h).then(function () { useOutbox(h); });
-    }, function () {});
-  }
-  function setupOutbox() {
-    if (po.testMode || !po.member || !po.member.tracker) return;
-    hGet("outbox").then(function (h) {
-      if (!h) { mailBar("Mails are off on this laptop until the mail folder is connected.", "Connect mail folder", pickOutbox); return; }
-      h.queryPermission({ mode: "readwrite" }).then(function (p) {
-        if (p === "granted") return useOutbox(h);
-        mailBar("Mail folder needs one click to reconnect.", "Reconnect", function () {
-          h.requestPermission({ mode: "readwrite" }).then(function (p2) { if (p2 === "granted") useOutbox(h); else pickOutbox(); }, pickOutbox);
-        });
-      }, function () { mailBar("Mails are off on this laptop until the mail folder is connected.", "Connect mail folder", pickOutbox); });
-    });
-  }
-  po.connectOutbox = pickOutbox;
-
   /* Starts the app itself (the runtime is loaded only now, so it never
      renders for someone who is not signed in). */
   function start2(metaNow) {
@@ -410,7 +371,6 @@
       tag.title = "The Director switches this live when the team moves over.";
       document.body.appendChild(tag);
     }
-    setupOutbox();
     resolveReady(po);
     var sc = document.createElement("script");
     sc.src = "./support.js" + ((document.currentScript && 0) || (location.search.indexOf("nocache") >= 0 ? "?" + Date.now() : "?v=" + BOOT_V));
@@ -540,11 +500,6 @@
         });
       },
       getDirectoryHandle: function (n) {
-        if (!prefix && n === "Outbox") {
-          /* Mail lives in the real OneDrive Outbox only; never in the database. */
-          if (po.outboxDir) return Promise.resolve(po.outboxDir);
-          return Promise.reject(new DOMException("The mail folder is not connected on this laptop", "NotFoundError"));
-        }
         return Promise.resolve(makeDir(prefix + n + "/", n));
       },
       removeEntry: function (n) {
