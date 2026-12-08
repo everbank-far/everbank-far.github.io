@@ -15960,8 +15960,8 @@ class Component extends DCLogic {
       showMonthPicker: ["summary", "attendance", "shift", "overtime", "roster", "client", "production", "proddash", "insights", "forecast"].indexOf(screen) >= 0,
       prevMonth: () => this.setState(s => ({ monthIdx: Math.max(0, s.monthIdx - 1) })),
       nextMonth: () => this.setState(s => ({ monthIdx: Math.min(11, s.monthIdx + 1) })),
-      canDirect: typeof window !== "undefined" && !!window.showOpenFilePicker,
-      notDirect: !(typeof window !== "undefined" && window.showOpenFilePicker),
+      canDirect: typeof window !== "undefined" && !window.__poSupa && !!window.showOpenFilePicker,
+      notDirect: !(typeof window !== "undefined" && (window.__poSupa || window.showOpenFilePicker)),
       isLinked: !!st.linked,
       fileFresh: st.lastReadAt ? "File read " + st.lastReadAt + (st.syncAt ? " \u00b7 checked for other machines " + st.syncAt : "") + " \u00b7 click the green chip to read it again" : "",
       hasFileFresh: !!st.lastReadAt && !!st.linked,
@@ -17630,7 +17630,7 @@ class Component extends DCLogic {
     out.gateAfterShow = !this.currentUser();
     out.gateHasUser = !!this.currentUser();
     out.gateWho = "Signed in as " + ((this.currentUser() || {}).name || "");
-    out.dupBarShow = !!st.user && !!this.fileHandle && !st.rootFolder && !st.dupBarHidden;
+    out.dupBarShow = !window.__poSupa && !!st.user && !!this.fileHandle && !st.rootFolder && !st.dupBarHidden;
     out.dupBarLine = "When both computers save at once, OneDrive leaves a second data file (…data-<computer name>.json). Pick the People Ops folder once on this computer and the tracker watches for those copies and asks you before merging one in.";
     {
       const found = (st.dupFound || []);
