@@ -13,20 +13,20 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="./holidays-2026.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f4f'/%3E%3Cpath d='M18 33 L28 43 L46 22' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#000E24"/><rect x="30" y="30" width="40" height="40" rx="6" fill="#0072CE"/><text x="50" y="57" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">CI</text></svg></template>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0f172a"/><rect x="30" y="30" width="40" height="40" rx="6" fill="#e2663c"/><text x="50" y="57" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">CI</text></svg></template>
 <style>
-  html, body { margin:0; padding:0; background:#F6F8FB; }
+  html, body { margin:0; padding:0; background:#f2f5f8; }
   * { box-sizing:border-box; }
-  a { color:#0072CE; text-decoration:none; }
-  a:hover { color:#005EA8; text-decoration:underline; }
+  a { color:#1f5f4f; text-decoration:none; }
+  a:hover { color:#123b31; text-decoration:underline; }
   input, button, select { font-family:inherit; }
   button, input, select, a { transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .18s ease; }
-  input:focus, select:focus, textarea:focus { border-color:#0072CE; box-shadow:0 0 0 3px rgba(0,114,206,0.11); }
-  ::selection { background:#CFE3F7; }
+  input:focus, select:focus, textarea:focus { border-color:#1f5f4f; box-shadow:0 0 0 3px rgba(31,95,79,0.11); }
+  ::selection { background:#d6e5df; }
   ::-webkit-scrollbar { height:10px; width:10px; }
   ::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:8px; }
   ::-webkit-scrollbar-track { background:transparent; }
-  body { background:#F6F8FB; }
+  body { background:#f2f5f8; }
   div[style*="border: 1px solid rgb(226, 232, 240)"], div[style*="border:1px solid #e2e8f0"],
   div[style*="border: 1px dashed rgb(203, 213, 225)"], div[style*="border:1px dashed #cbd5e1"] {
     box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 6px 18px -10px rgba(15,23,42,0.13) !important;
@@ -40,15 +40,14 @@
   }
   button:hover { box-shadow: 0 1px 3px rgba(15,23,42,0.09); }
   @keyframes ci-spin { to { transform: rotate(360deg); } }
-  button { border-radius: 8px; }
 </style>
 </helmet>
-<div style="min-height:100vh; font-family:'Segoe UI', Calibri, Arial, sans-serif; color:#0B1B2E; background:#F6F8FB;">
+<div style="min-height:100vh; font-family:'Public Sans', Helvetica, Arial, sans-serif; color:#16202e; background:#f2f5f8;">
 
-  <header style="background:#000E24; color:#fff; padding:22px 32px 24px; border-bottom:4px solid #0072CE;">
+  <header style="background:#0f172a; color:#fff; padding:20px 32px 22px;">
     <div style="max-width:1000px; margin:0 auto;">
       <div style="display:flex; align-items:center; gap:9px;">
-        <span style="width:5px; height:18px; border-radius:2px; background:#0072CE;"></span>
+        <span style="width:5px; height:18px; border-radius:2px; background:#e2663c;"></span>
         <span style="font-size:14.5px; font-weight:700; letter-spacing:0.02em;">Protiviti</span>
       </div>
       <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:14px;">
@@ -90,10 +89,10 @@
     </div>
   </sc-if>
   <sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}">
-    <div style="background:#E6F1FB; border-bottom:1px solid #cfe2da; padding:11px 32px;">
-      <div style="max-width:1000px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; font-size:13px; color:#0072CE;">
+    <div style="background:#e9f2ee; border-bottom:1px solid #cfe2da; padding:11px 32px;">
+      <div style="max-width:1000px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; font-size:13px; color:#1f5f4f;">
         <span>{{ note }}</span>
-        <button onClick="{{ dismissNote }}" style="border:0; background:transparent; cursor:pointer; font-size:16px; color:#0072CE; line-height:1;">×</button>
+        <button onClick="{{ dismissNote }}" style="border:0; background:transparent; cursor:pointer; font-size:16px; color:#1f5f4f; line-height:1;">×</button>
       </div>
     </div>
   </sc-if>
@@ -108,7 +107,7 @@
         </div>
         <div style="padding:16px 22px 22px; display:flex; flex-direction:column; gap:15px;">
           <p style="margin:0; font-size:13px; color:#334155; line-height:1.65; text-wrap:pretty;">Your day goes straight into the People Ops › Submissions folder the Pod Lead shared with you. Pick that folder once — this computer remembers it after that. Until it is connected nothing can be sent, so nothing gets typed and lost.</p>
-          <button onClick="{{ onConnect }}" style="align-self:flex-start; border:1px solid #0072CE; background:#0072CE; height:42px; padding:0 20px; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#005EA8;">Pick the shared folder</button>
+          <button onClick="{{ onConnect }}" style="align-self:flex-start; border:1px solid #1f5f4f; background:#1f5f4f; height:42px; padding:0 20px; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">Pick the shared folder</button>
           <div style="border-top:1px solid #cfd9e6; padding-top:14px; font-size:12px; color:#7a8697; line-height:1.6;">Open this file from the OneDrive folder itself, not from a preview window, or Windows will not offer the folder.</div>
         </div>
       </div>
@@ -123,7 +122,7 @@
             <input value="{{ idValue }}" onChange="{{ onId }}" onKeyDown="{{ onKey }}" placeholder="e.g. 12345" style="height:42px; border:1px solid #d5dde7; border-radius:9px; background:#ffffff; font-family:'IBM Plex Mono', monospace; font-size:15px; padding:0 12px; outline:none;" />
           </label>
           <sc-if value="{{ greetShow }}" hint-placeholder-val="{{ false }}">
-            <div style="background:#E6F1FB; border:1px solid #bcd6cd; border-radius:9px; padding:11px 13px; font-size:13.5px; font-weight:600; color:#0072CE;">{{ greetLine }}</div>
+            <div style="background:#e9f2ee; border:1px solid #bcd6cd; border-radius:9px; padding:11px 13px; font-size:13.5px; font-weight:600; color:#1f5f4f;">{{ greetLine }}</div>
           </sc-if>
           <label style="display:flex; flex-direction:column; gap:6px;">
             <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Your code</span>
@@ -138,7 +137,7 @@
           <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
             <div style="font-size:12.5px; color:#a03a3a;">{{ error }}</div>
           </sc-if>
-          <button onClick="{{ onSignIn }}" style="align-self:flex-start; white-space:nowrap; border:1px solid #0072CE; background:#0072CE; height:40px; padding:0 22px; border-radius:9px; cursor:pointer; font-size:13.5px; font-weight:600; color:#fff;" style-hover="background:#005EA8;">Sign in</button>
+          <button onClick="{{ onSignIn }}" style="align-self:flex-start; white-space:nowrap; border:1px solid #1f5f4f; background:#1f5f4f; height:40px; padding:0 22px; border-radius:9px; cursor:pointer; font-size:13.5px; font-weight:600; color:#fff;" style-hover="background:#17493d;">Sign in</button>
           <sc-if value="{{ inAppLink }}" hint-placeholder-val="{{ false }}">
             <div style="border-top:1px solid #d5dde7; padding-top:13px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
               <span style="font-size:12.5px; color:#4a5568;">Project Director, Project Manager or Pod Lead?</span>
@@ -206,8 +205,8 @@
             <span style="font-size:12px; color:#7a8697;">Everything you still have to do, wherever it lives.</span>
           </div>
           <sc-if value="{{ oiNone }}" hint-placeholder-val="{{ true }}">
-            <div style="display:flex; align-items:center; gap:10px; padding:16px 20px; font-size:13px; color:#0072CE;">
-              <span style="width:8px; height:8px; border-radius:50%; background:#0072CE;"></span>
+            <div style="display:flex; align-items:center; gap:10px; padding:16px 20px; font-size:13px; color:#1f5f4f;">
+              <span style="width:8px; height:8px; border-radius:50%; background:#1f5f4f;"></span>
               <span>Nothing is waiting on you — today is sent, no day is missing, and nothing has come back for correcting.</span>
             </div>
           </sc-if>
@@ -219,7 +218,7 @@
                   <span style="display:flex; flex-direction:column; gap:5px; min-width:0; flex:1;">
                     <span style="font-size:13.5px; font-weight:600; color:{{ o.fg }};">{{ o.label }}</span>
                     <span style="font-size:12px; color:#4a5568; line-height:1.55; text-wrap:pretty;">{{ o.why }}</span>
-                    <button onClick="{{ o.go }}" style="align-self:flex-start; margin-top:3px; border:1px solid #cfd9e6; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; color:#334155; white-space:nowrap;" style-hover="border-color:#0072CE; color:#0072CE;">{{ o.cta }}</button>
+                    <button onClick="{{ o.go }}" style="align-self:flex-start; margin-top:3px; border:1px solid #cfd9e6; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; color:#334155; white-space:nowrap;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">{{ o.cta }}</button>
                   </span>
                 </div>
               </sc-for>
@@ -230,7 +229,7 @@
           <div style="background:#fdf3e6; border:1px solid #e2a44c; border-left:5px solid #c98a2e; border-radius:14px; padding:16px 20px; display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap;">
             <div style="flex:1 1 380px; min-width:0;">
               <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:#8a5a24;">Action required</div>
-              <div style="font-size:15.5px; font-weight:700; color:#0B1B2E; margin-top:6px; line-height:1.45; text-wrap:pretty;">Please check your Attendance, Shift codes, Leave and Alert entries — {{ cfRange }}.</div>
+              <div style="font-size:15.5px; font-weight:700; color:#16202e; margin-top:6px; line-height:1.45; text-wrap:pretty;">Please check your Attendance, Shift codes, Leave and Alert entries — {{ cfRange }}.</div>
               <div style="font-size:12.5px; color:#8a5a24; margin-top:7px; line-height:1.6;">{{ vcBannerSub }}</div>
               <sc-if value="{{ cfHasDue }}" hint-placeholder-val="{{ false }}">
                 <div style="font-size:12.5px; font-weight:700; color:#8a5a24; margin-top:5px;">{{ cfDueLine }}</div>
@@ -249,8 +248,8 @@
         </sc-if>
         <sc-if value="{{ vcConfirmed }}" hint-placeholder-val="{{ false }}">
           <div style="background:#f6f8f6; border:1px solid #cfe2da; border-radius:14px; padding:14px 20px; display:flex; align-items:flex-start; gap:12px;">
-            <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; background:#0072CE; color:#fff; padding:3px 8px; border-radius:4px; white-space:nowrap;">Confirmed</span>
-            <span style="font-size:12.5px; color:#0072CE; line-height:1.6;">{{ vcConfirmedLine }}</span>
+            <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; background:#1f5f4f; color:#fff; padding:3px 8px; border-radius:4px; white-space:nowrap;">Confirmed</span>
+            <span style="font-size:12.5px; color:#1f5f4f; line-height:1.6;">{{ vcConfirmedLine }}</span>
           </div>
         </sc-if>
 
@@ -263,13 +262,13 @@
         <sc-if value="{{ hlHas }}" hint-placeholder-val="{{ false }}">
           <div style="background:#fff; border:2px solid #e2a44c; border-radius:14px; overflow:hidden;">
             <div style="padding:14px 20px; background:#fdf3e6; border-bottom:1px solid #f0d9b8;">
-              <div style="font-size:14.5px; font-weight:700; color:#0B1B2E;">{{ hlTitleBar }}</div>
+              <div style="font-size:14.5px; font-weight:700; color:#16202e;">{{ hlTitleBar }}</div>
               <div style="font-size:12.5px; color:#8a5a24; margin-top:4px; line-height:1.6; text-wrap:pretty;">Half the day was worked. The other four hours have to come off one of your balances — say which, and the Pod Lead approves it. Until then it is sitting against nobody.</div>
             </div>
             <sc-for list="{{ hlGapRows }}" as="g" hint-placeholder-count="2">
               <div style="display:flex; align-items:center; gap:14px; padding:13px 20px; border-bottom:1px solid #d5dfea; flex-wrap:wrap;">
                 <div style="flex:1 1 200px; min-width:0;">
-                  <div style="font-size:13.5px; font-weight:600; color:#0B1B2E;">{{ g.date }}</div>
+                  <div style="font-size:13.5px; font-weight:600; color:#16202e;">{{ g.date }}</div>
                   <div style="font-size:12px; color:#64748b; margin-top:3px;">{{ g.meta }}</div>
                 </div>
                 <sc-if value="{{ g.canPick }}" hint-placeholder-val="{{ true }}">
@@ -286,7 +285,7 @@
                       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <span style="font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:#8a5a24; font-weight:700;">Other 4 hours</span>
                         <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4">
-                          <button onClick="{{ o.pick }}" disabled="{{ o.busy }}" style="border:1px solid {{ o.br }}; background:{{ o.bg }}; height:34px; padding:0 14px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:{{ o.fg }}; white-space:nowrap;" style-hover="border-color:#0072CE;">{{ o.label }}</button>
+                          <button onClick="{{ o.pick }}" disabled="{{ o.busy }}" style="border:1px solid {{ o.br }}; background:{{ o.bg }}; height:34px; padding:0 14px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:{{ o.fg }}; white-space:nowrap;" style-hover="border-color:#1f5f4f;">{{ o.label }}</button>
                         </sc-for>
                       </div>
                     </sc-if>
@@ -341,14 +340,14 @@
                     </sc-if>
                     <span style="font-size:12px; color:#94a3b8;">{{ shiftGuess }}</span>
                   </div>
-                  <button onClick="{{ onLogin }}" title="Pick a shift to switch this on" style="border:1px solid #0072CE; background:#0072CE; height:54px; padding:0 34px; border-radius:12px; cursor:pointer; font-size:16px; font-weight:700; color:#fff; white-space:nowrap; opacity:{{ loginOpacity }}; pointer-events:{{ loginPointer }};" style-hover="background:#005EA8;">Log in</button>
+                  <button onClick="{{ onLogin }}" title="Pick a shift to switch this on" style="border:1px solid #1f5f4f; background:#1f5f4f; height:54px; padding:0 34px; border-radius:12px; cursor:pointer; font-size:16px; font-weight:700; color:#fff; white-space:nowrap; opacity:{{ loginOpacity }}; pointer-events:{{ loginPointer }};" style-hover="background:#17493d;">Log in</button>
                   <sc-if value="{{ shiftAskShow }}" hint-placeholder-val="{{ false }}">
                     <div style="border:2px solid #c98a2e; background:#fdf3e6; border-radius:11px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; max-width:560px;">
                       <div style="font-size:14px; font-weight:700; color:#8a5a24;">{{ shiftAskTitle }}</div>
                       <div style="font-size:12.5px; color:#5c4220; line-height:1.6; text-wrap:pretty;">{{ shiftAskLine }}</div>
                       <div style="display:flex; flex-wrap:wrap; gap:8px;">
                         <sc-if value="{{ shiftAskHasSug }}" hint-placeholder-val="{{ true }}">
-                          <button onClick="{{ onShiftAskSug }}" style="border:1px solid #0072CE; background:#0072CE; height:40px; padding:0 18px; border-radius:9px; cursor:pointer; font-size:13.5px; font-weight:700; color:#fff;" style-hover="background:#005EA8;">{{ shiftAskSug }}</button>
+                          <button onClick="{{ onShiftAskSug }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:40px; padding:0 18px; border-radius:9px; cursor:pointer; font-size:13.5px; font-weight:700; color:#fff;" style-hover="background:#17493d;">{{ shiftAskSug }}</button>
                         </sc-if>
                         <button onClick="{{ onShiftAskKeep }}" style="border:1px solid #c98a2e; background:#fff; height:40px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#8a5a24;" style-hover="background:#fdf6ec;">{{ shiftAskKeep }}</button>
                         <button onClick="{{ onShiftAskBack }}" style="border:0; background:transparent; height:40px; padding:0 8px; cursor:pointer; font-size:13px; color:#4a5568; text-decoration:underline;">Pick again</button>
@@ -377,20 +376,20 @@
             <div style="padding:22px; display:flex; flex-direction:column; gap:20px;">
               <sc-if value="{{ isLive }}" hint-placeholder-val="{{ true }}">
                 <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-                  <span style="display:inline-flex; align-items:center; gap:9px; background:#E6F1FB; border:1px solid #cfe2da; border-radius:20px; padding:7px 15px; font-size:13px; font-weight:600; color:#0072CE;">
-                    <span style="width:8px; height:8px; border-radius:50%; background:#0072CE;"></span>Logged in at {{ loginAt }}
+                  <span style="display:inline-flex; align-items:center; gap:9px; background:#e9f2ee; border:1px solid #cfe2da; border-radius:20px; padding:7px 15px; font-size:13px; font-weight:600; color:#1f5f4f;">
+                    <span style="width:8px; height:8px; border-radius:50%; background:#1f5f4f;"></span>Logged in at {{ loginAt }}
                   </span>
                   <sc-if value="{{ fixShut }}" hint-placeholder-val="{{ true }}">
-                    <button onClick="{{ onFixOpen }}" title="Use this if your morning login was lost and you had to press Log in again later" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; color:#334155;" style-hover="border-color:#0B1B2E;">I started earlier than this</button>
+                    <button onClick="{{ onFixOpen }}" title="Use this if your morning login was lost and you had to press Log in again later" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; color:#334155;" style-hover="border-color:#16202e;">I started earlier than this</button>
                   </sc-if>
                   <sc-if value="{{ sfShut }}" hint-placeholder-val="{{ true }}">
-                    <button onClick="{{ onSfOpen }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; color:#334155;" style-hover="border-color:#0B1B2E;">I picked the wrong shift</button>
+                    <button onClick="{{ onSfOpen }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; color:#334155;" style-hover="border-color:#16202e;">I picked the wrong shift</button>
                   </sc-if>
                   <span style="font-size:13px; color:#4a5568;">{{ elapsed }}</span>
                 </div>
                 <sc-if value="{{ sfOpen }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#f7f7f3; border:1px solid #e2e2d8; border-radius:11px; padding:15px 17px; display:flex; flex-direction:column; gap:11px;">
-                    <div style="font-size:13.5px; font-weight:700; color:#0B1B2E;">Which shift are you on?</div>
+                    <div style="font-size:13.5px; font-weight:700; color:#16202e;">Which shift are you on?</div>
                     <div style="font-size:12.5px; color:#4a5568; line-height:1.6; text-wrap:pretty;">{{ sfLine }}</div>
                     <div style="display:flex; flex-wrap:wrap; gap:8px;">
                       <sc-for list="{{ sfOpts }}" as="o" hint-placeholder-count="4">
@@ -408,23 +407,23 @@
                 </sc-if>
                 <sc-if value="{{ fixOpen }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#f7f7f3; border:1px solid #e2e2d8; border-radius:11px; padding:15px 17px; display:flex; flex-direction:column; gap:12px;">
-                    <div style="font-size:13.5px; font-weight:700; color:#0B1B2E;">What time did you actually start?</div>
+                    <div style="font-size:13.5px; font-weight:700; color:#16202e;">What time did you actually start?</div>
                     <div style="font-size:12.5px; color:#4a5568; line-height:1.6; max-width:560px; text-wrap:pretty;">Use this when your morning login did not survive — the folder had to be picked again, the window was closed, or the file was reopened. The time you put here goes to the Pod Lead marked as told, not stamped, and he accepts it before it counts. It does not change your alerts.</div>
                     <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
                       <label style="display:flex; flex-direction:column; gap:6px;">
                         <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Start time · 24-hour</span>
-                        <input value="{{ fixIn }}" onChange="{{ onFixIn }}" placeholder="05:58" style="width:120px; height:42px; border:1px solid #d5dde7; border-radius:9px; background:#fff; font-family:'IBM Plex Mono', monospace; font-size:15px; padding:0 12px; color:#0B1B2E;" />
+                        <input value="{{ fixIn }}" onChange="{{ onFixIn }}" placeholder="05:58" style="width:120px; height:42px; border:1px solid #d5dde7; border-radius:9px; background:#fff; font-family:'IBM Plex Mono', monospace; font-size:15px; padding:0 12px; color:#16202e;" />
                       </label>
                       <label style="display:flex; flex-direction:column; gap:6px; flex:1 1 260px;">
                         <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Why it is different</span>
-                        <input value="{{ fixWhy }}" onChange="{{ onFixWhy }}" placeholder="Logged in at 5:58, the folder had to be picked again in the afternoon" style="height:42px; border:1px solid #d5dde7; border-radius:9px; background:#fff; font-size:13.5px; padding:0 12px; color:#0B1B2E;" />
+                        <input value="{{ fixWhy }}" onChange="{{ onFixWhy }}" placeholder="Logged in at 5:58, the folder had to be picked again in the afternoon" style="height:42px; border:1px solid #d5dde7; border-radius:9px; background:#fff; font-size:13.5px; padding:0 12px; color:#16202e;" />
                       </label>
                     </div>
                     <sc-if value="{{ fixErrShow }}" hint-placeholder-val="{{ false }}">
                       <div style="font-size:12.5px; color:#8c2f2f; line-height:1.55;">{{ fixErr }}</div>
                     </sc-if>
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                      <button onClick="{{ onFixSave }}" style="border:1px solid #0072CE; background:#0072CE; height:40px; padding:0 20px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#fff;" style-hover="background:#005EA8;">Send this to the Pod Lead</button>
+                      <button onClick="{{ onFixSave }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:40px; padding:0 20px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#fff;" style-hover="background:#17493d;">Send this to the Pod Lead</button>
                       <button onClick="{{ onFixCancel }}" style="border:1px solid #d5dde7; background:#fff; height:40px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#334155;">Leave it as it is</button>
                     </div>
                   </div>
@@ -444,7 +443,7 @@
                   <div style="display:flex; flex-direction:column; gap:10px; border-top:1px solid #cfd9e6; padding-top:14px;">
                     <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">What was {{ blDayLabel }}?</span>
                     <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                      <button onClick="{{ onPathWork }}" style="flex:1 1 210px; text-align:left; border:1px solid {{ blWorkBr }}; background:{{ blWorkBg }}; color:{{ blWorkFg }}; padding:13px 16px; border-radius:10px; cursor:pointer;" style-hover="border-color:#0072CE;">
+                      <button onClick="{{ onPathWork }}" style="flex:1 1 210px; text-align:left; border:1px solid {{ blWorkBr }}; background:{{ blWorkBg }}; color:{{ blWorkFg }}; padding:13px 16px; border-radius:10px; cursor:pointer;" style-hover="border-color:#1f5f4f;">
                         <div style="font-size:14px; font-weight:700;">I worked this day</div>
                         <div style="font-size:12px; color:{{ blWorkSub }}; margin-top:3px; line-height:1.5;">Your own login and logout times, then the alerts you cleared.</div>
                       </button>
@@ -461,7 +460,7 @@
                     <div style="display:flex; flex-direction:column; gap:13px; background:#fdf9f2; border:1px solid #f0d9b8; border-radius:10px; padding:15px 16px;">
                       <label style="display:flex; flex-direction:column; gap:6px; max-width:340px;">
                         <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#8a5a24; font-weight:700;">Absence code · required</span>
-                        <select value="{{ offSelectVal }}" onChange="{{ onOffSelect }}" style="height:42px; border:1px solid #e2cfae; border-radius:9px; background:#ffffff; font-size:13.5px; padding:0 10px; outline:none; color:#0B1B2E;">
+                        <select value="{{ offSelectVal }}" onChange="{{ onOffSelect }}" style="height:42px; border:1px solid #e2cfae; border-radius:9px; background:#ffffff; font-size:13.5px; padding:0 10px; outline:none; color:#16202e;">
                           <sc-for list="{{ offOptions }}" as="oo" hint-placeholder-count="6">
                             <option value="{{ oo.v }}">{{ oo.label }}</option>
                           </sc-for>
@@ -476,7 +475,7 @@
                         <div style="font-size:12.5px; color:#a03a3a;">{{ error }}</div>
                       </sc-if>
                       <div style="display:flex; align-items:center; gap:11px; flex-wrap:wrap;">
-                        <button onClick="{{ onSendOffDay }}" style="border:1px solid #0072CE; background:#0072CE; height:44px; padding:0 22px; border-radius:9px; cursor:pointer; font-size:14px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#005EA8;">Submit this day off</button>
+                        <button onClick="{{ onSendOffDay }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:44px; padding:0 22px; border-radius:9px; cursor:pointer; font-size:14px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">Submit this day off</button>
                         <button onClick="{{ onPathBack }}" style="border:1px solid #d5dde7; background:#fff; height:44px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:500; color:#334155;" style-hover="border-color:#7a8697;">Back</button>
                       </div>
                     </div>
@@ -540,15 +539,15 @@
                   </div>
                   <label style="display:flex; flex-direction:column; gap:6px;">
                     <span style="font-size:11.5px; font-weight:600; color:#334155;">What did you learn today</span>
-                    <textarea value="{{ trLearn }}" onChange="{{ onTrLearn }}" rows="3" placeholder="e.g. How Zelle alerts are triaged and which code applies when the payee is new" style="border:1px solid #d5dde7; border-radius:9px; background:#ffffff; font-size:13px; padding:10px 12px; outline:none; resize:vertical; font-family:'Segoe UI', Calibri, Arial, sans-serif; line-height:1.55;"></textarea>
+                    <textarea value="{{ trLearn }}" onChange="{{ onTrLearn }}" rows="3" placeholder="e.g. How Zelle alerts are triaged and which code applies when the payee is new" style="border:1px solid #d5dde7; border-radius:9px; background:#ffffff; font-size:13px; padding:10px 12px; outline:none; resize:vertical; font-family:'Public Sans', Helvetica, Arial, sans-serif; line-height:1.55;"></textarea>
                   </label>
                   <label style="display:flex; flex-direction:column; gap:6px;">
                     <span style="font-size:11.5px; font-weight:600; color:#334155;">Notes — what you covered, who took you through it</span>
-                    <textarea value="{{ trNotes }}" onChange="{{ onTrNotes }}" rows="3" placeholder="e.g. Shadowed Vikash on FALCON for two hours, then worked through the SOP" style="border:1px solid #d5dde7; border-radius:9px; background:#ffffff; font-size:13px; padding:10px 12px; outline:none; resize:vertical; font-family:'Segoe UI', Calibri, Arial, sans-serif; line-height:1.55;"></textarea>
+                    <textarea value="{{ trNotes }}" onChange="{{ onTrNotes }}" rows="3" placeholder="e.g. Shadowed Vikash on FALCON for two hours, then worked through the SOP" style="border:1px solid #d5dde7; border-radius:9px; background:#ffffff; font-size:13px; padding:10px 12px; outline:none; resize:vertical; font-family:'Public Sans', Helvetica, Arial, sans-serif; line-height:1.55;"></textarea>
                   </label>
                   <label style="display:flex; flex-direction:column; gap:6px;">
                     <span style="font-size:11.5px; font-weight:600; color:#8a5a24;">Anything that got in the way</span>
-                    <textarea value="{{ trChall }}" onChange="{{ onTrChall }}" rows="3" placeholder="e.g. No access to the DDP queue yet — raised with IT. Say it here rather than waiting." style="border:1px solid #f0d9b8; border-radius:9px; background:#fffdf9; font-size:13px; padding:10px 12px; outline:none; resize:vertical; font-family:'Segoe UI', Calibri, Arial, sans-serif; line-height:1.55;"></textarea>
+                    <textarea value="{{ trChall }}" onChange="{{ onTrChall }}" rows="3" placeholder="e.g. No access to the DDP queue yet — raised with IT. Say it here rather than waiting." style="border:1px solid #f0d9b8; border-radius:9px; background:#fffdf9; font-size:13px; padding:10px 12px; outline:none; resize:vertical; font-family:'Public Sans', Helvetica, Arial, sans-serif; line-height:1.55;"></textarea>
                   </label>
                 </div>
               </sc-if>
@@ -576,10 +575,10 @@
                   </sc-if>
                 </div>
                 <sc-if value="{{ prodHasTotal }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:18px; background:#E6F1FB; border:1px solid #cfe2da; border-radius:8px; padding:12px 15px;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:18px; background:#e9f2ee; border:1px solid #cfe2da; border-radius:8px; padding:12px 15px;">
                     <span style="display:flex; align-items:baseline; gap:8px;">
-                      <span style="font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:600; color:#0072CE;">{{ prodTotal }}</span>
-                      <span style="font-size:12.5px; color:#0072CE;">alerts</span>
+                      <span style="font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:600; color:#1f5f4f;">{{ prodTotal }}</span>
+                      <span style="font-size:12.5px; color:#1f5f4f;">alerts</span>
                     </span>
                     <span style="font-size:12.5px; color:#3d5b52;">{{ prodHours }}</span>
                     <span style="font-size:12.5px; color:#3d5b52;">{{ prodUtil }}</span>
@@ -624,13 +623,13 @@
                   <sc-if value="{{ dutyQry }}" hint-placeholder-val="{{ false }}">
                     <div style="background:#f8fafc; border:1px solid #dbe4ee; border-radius:11px; overflow:hidden;">
                       <div style="padding:12px 15px; border-bottom:1px solid #dbe4ee;">
-                        <div style="font-size:13px; font-weight:600; color:#0B1B2E;">Queries you answered — one at a time</div>
+                        <div style="font-size:13px; font-weight:600; color:#16202e;">Queries you answered — one at a time</div>
                         <div style="font-size:12px; color:#64748b; margin-top:3px; line-height:1.55; text-wrap:pretty;">Name the person who asked and the queue it was about. Each entry goes to that person to confirm, so it cannot be a lump of minutes with nobody's name on it.</div>
                       </div>
                       <div style="padding:12px 15px; display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap;">
                         <label style="display:flex; flex-direction:column; gap:5px;">
                           <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Who asked</span>
-                          <select value="{{ dqWho }}" onChange="{{ onDqWho }}" style="border:1px solid #cfd9e6; background:#fff; height:38px; border-radius:9px; padding:0 9px; font-size:13px; color:#0B1B2E; min-width:150px;">
+                          <select value="{{ dqWho }}" onChange="{{ onDqWho }}" style="border:1px solid #cfd9e6; background:#fff; height:38px; border-radius:9px; padding:0 9px; font-size:13px; color:#16202e; min-width:150px;">
                             <sc-for list="{{ dqPeopleOpts }}" as="o" hint-placeholder-count="0">
                               <option value="{{ o.v }}">{{ o.label }}</option>
                             </sc-for>
@@ -638,7 +637,7 @@
                         </label>
                         <label style="display:flex; flex-direction:column; gap:5px;">
                           <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Which queue</span>
-                          <select value="{{ dqQueue }}" onChange="{{ onDqQueue }}" style="border:1px solid #cfd9e6; background:#fff; height:38px; border-radius:9px; padding:0 9px; font-size:13px; color:#0B1B2E; min-width:150px;">
+                          <select value="{{ dqQueue }}" onChange="{{ onDqQueue }}" style="border:1px solid #cfd9e6; background:#fff; height:38px; border-radius:9px; padding:0 9px; font-size:13px; color:#16202e; min-width:150px;">
                             <sc-for list="{{ dqQueueOpts }}" as="o" hint-placeholder-count="0">
                               <option value="{{ o.v }}">{{ o.label }}</option>
                             </sc-for>
@@ -652,7 +651,7 @@
                           <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">What it was about</span>
                           <input value="{{ dqTopic }}" onChange="{{ onDqTopic }}" placeholder="e.g. Zelle alert — which code to use" style="height:38px; border:1px solid #cfd9e6; border-radius:9px; background:#fff; font-size:13px; padding:0 11px; outline:none; width:100%;" />
                         </label>
-                        <button onClick="{{ onAddDq }}" style="border:1px solid #0072CE; background:#0072CE; height:38px; padding:0 18px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#005EA8;">Add it</button>
+                        <button onClick="{{ onAddDq }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:38px; padding:0 18px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">Add it</button>
                       </div>
                       <sc-if value="{{ dqHasErr }}" hint-placeholder-val="{{ false }}">
                         <div style="padding:10px 15px; background:#fdeeee; border-top:1px solid #efc9c9; font-size:12.5px; color:#7d2b2b;">{{ dqErr }}</div>
@@ -660,7 +659,7 @@
                       <sc-for list="{{ dqRows }}" as="d" hint-placeholder-count="0">
                         <div style="padding:11px 15px; border-top:1px solid #dbe4ee; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                           <span style="font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600; color:#334155; min-width:56px;">{{ d.mins }}</span>
-                          <span style="font-size:13px; font-weight:600; color:#0B1B2E; min-width:110px;">{{ d.name }}</span>
+                          <span style="font-size:13px; font-weight:600; color:#16202e; min-width:110px;">{{ d.name }}</span>
                           <span style="font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#4a5568; background:#eef2f7; border-radius:20px; padding:3px 10px;">{{ d.queue }}</span>
                           <span style="font-size:12.5px; color:#4a5568; flex:1 1 160px; line-height:1.5;">{{ d.topic }}</span>
                           <button onClick="{{ d.onDel }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:500; color:#7a8697;" style-hover="border-color:#a03a3a; color:#a03a3a;">Remove</button>
@@ -671,18 +670,18 @@
                       </sc-if>
                     </div>
                   </sc-if>
-                  <div style="font-size:12.5px; color:#3d5b52; background:#E6F1FB; border:1px solid #cfe2da; border-radius:9px; padding:11px 14px; line-height:1.55;">{{ dutyMinsLine }}</div>
+                  <div style="font-size:12.5px; color:#3d5b52; background:#e9f2ee; border:1px solid #cfe2da; border-radius:9px; padding:11px 14px; line-height:1.55;">{{ dutyMinsLine }}</div>
                 </div>
               </sc-if>
               <div style="background:#fffaf2; border:1px solid #f0d9b8; border-radius:11px; overflow:hidden;">
                 <div style="padding:12px 15px; border-bottom:1px solid #f0d9b8;">
-                  <div style="font-size:13px; font-weight:600; color:#0B1B2E;">System issues — time you lost</div>
+                  <div style="font-size:13px; font-weight:600; color:#16202e;">System issues — time you lost</div>
                   <div style="font-size:12px; color:#7a6a55; margin-top:3px; line-height:1.55; text-wrap:pretty;">If VDI or a tool was down or too slow to work, add it here — one entry per problem. Pick the queue if it only hit one kind of alert. These minutes count as worked time, so your utilisation is not marked down for it. Leave it empty if nothing went wrong.</div>
                 </div>
                 <div style="padding:12px 15px; display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap;">
                   <label style="display:flex; flex-direction:column; gap:5px;">
                     <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">System</span>
-                    <select value="{{ syTool }}" onChange="{{ onSyTool }}" style="border:1px solid #e2d3bb; background:#fff; height:38px; border-radius:9px; padding:0 9px; font-size:13px; color:#0B1B2E; min-width:140px;">
+                    <select value="{{ syTool }}" onChange="{{ onSyTool }}" style="border:1px solid #e2d3bb; background:#fff; height:38px; border-radius:9px; padding:0 9px; font-size:13px; color:#16202e; min-width:140px;">
                       <sc-for list="{{ syToolOpts }}" as="o" hint-placeholder-count="0">
                         <option value="{{ o.v }}">{{ o.label }}</option>
                       </sc-for>
@@ -690,7 +689,7 @@
                   </label>
                   <label style="display:flex; flex-direction:column; gap:5px;">
                     <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Queue</span>
-                    <select value="{{ syQueue }}" onChange="{{ onSyQueue }}" style="border:1px solid #e2d3bb; background:#fff; height:38px; border-radius:9px; padding:0 9px; font-size:13px; color:#0B1B2E; min-width:140px;">
+                    <select value="{{ syQueue }}" onChange="{{ onSyQueue }}" style="border:1px solid #e2d3bb; background:#fff; height:38px; border-radius:9px; padding:0 9px; font-size:13px; color:#16202e; min-width:140px;">
                       <sc-for list="{{ syQueueOpts }}" as="o" hint-placeholder-count="0">
                         <option value="{{ o.v }}">{{ o.label }}</option>
                       </sc-for>
@@ -732,13 +731,13 @@
                 <div style="background:{{ owedBg }}; border:1px solid {{ owedBr }}; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:11px;">
                   <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                     <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; background:{{ owedTagBg }}; color:#fff; padding:3px 8px; border-radius:4px; white-space:nowrap;">{{ owedTag }}</span>
-                    <span style="font-size:13.5px; font-weight:700; color:#0B1B2E;">{{ owedTitle }}</span>
+                    <span style="font-size:13.5px; font-weight:700; color:#16202e;">{{ owedTitle }}</span>
                   </div>
                   <div style="font-size:12.5px; color:#5a4220; line-height:1.55; text-wrap:pretty;">{{ owedLine }}</div>
                   <div style="display:flex; flex-direction:column; gap:7px;">
                     <sc-for list="{{ owedRows }}" as="o" hint-placeholder-count="2">
                       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:#fff; border:1px solid #eadfcd; border-radius:9px; padding:9px 12px;">
-                        <span style="font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:#0B1B2E; min-width:120px;">{{ o.when }}</span>
+                        <span style="font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:#16202e; min-width:120px;">{{ o.when }}</span>
                         <span style="flex:1 1 180px; min-width:0; font-size:12.5px; color:#4a5568;">{{ o.what }}</span>
                         <button onClick="{{ o.pick }}" style="border:1px solid #1e293b; background:#1e293b; color:#fff; height:36px; padding:0 16px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; white-space:nowrap;" style-hover="background:#334155;">Fill it in</button>
                       </div>
@@ -750,14 +749,14 @@
                       <sc-for list="{{ owedPaidRows }}" as="pw" hint-placeholder-count="1">
                         <div style="display:flex; flex-direction:column; gap:8px; background:#fff; border:1px solid #eadfcd; border-radius:9px; padding:10px 12px;">
                           <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
-                            <span style="font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:#0B1B2E;">{{ pw.when }}</span>
+                            <span style="font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:#16202e;">{{ pw.when }}</span>
                             <span style="flex:1 1 180px; min-width:0; font-size:12.5px; color:#4a5568;">{{ pw.what }}</span>
                           </div>
                           <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
                             <input type="date" value="{{ pw.val }}" onChange="{{ pw.onDate }}" style="height:36px; border:1px solid #d5dde7; border-radius:8px; background:#fff; font-family:'IBM Plex Mono', monospace; font-size:13px; padding:0 10px; outline:none;" />
                             <button onClick="{{ pw.send }}" style="border:1px solid #1e293b; background:#1e293b; color:#fff; height:36px; padding:0 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; white-space:nowrap;" style-hover="background:#334155;">Send this date</button>
                             <sc-if value="{{ pw.hasLead }}" hint-placeholder-val="{{ false }}">
-                              <button onClick="{{ pw.useLead }}" style="border:1px solid #0072CE; background:#fff; color:#0072CE; height:36px; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; white-space:nowrap;" style-hover="background:#E6F1FB;">{{ pw.leadLbl }}</button>
+                              <button onClick="{{ pw.useLead }}" style="border:1px solid #1f5f4f; background:#fff; color:#1f5f4f; height:36px; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; white-space:nowrap;" style-hover="background:#e9f2ee;">{{ pw.leadLbl }}</button>
                             </sc-if>
                             <button onClick="{{ pw.notYet }}" style="border:1px solid #d5dde7; background:#fff; color:#4a5568; height:36px; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; white-space:nowrap;" style-hover="border-color:#7a8697;">Not received yet</button>
                           </div>
@@ -802,7 +801,7 @@
               </sc-if>
               <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                 <button onClick="{{ onSaveDraft }}" style="border:1px solid #1e293b; background:#fff; height:48px; padding:0 22px; border-radius:12px; cursor:pointer; font-size:14px; font-weight:600; color:#1e293b; white-space:nowrap;" style-hover="background:#f1f5f9;">Save draft</button>
-                <button onClick="{{ onLogout }}" style="border:1px solid #0072CE; background:#0072CE; height:48px; padding:0 28px; border-radius:12px; cursor:pointer; font-size:15px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#005EA8;">{{ submitLabel }}</button>
+                <button onClick="{{ onLogout }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:48px; padding:0 28px; border-radius:12px; cursor:pointer; font-size:15px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">{{ submitLabel }}</button>
                 <sc-if value="{{ canCancelForm }}" hint-placeholder-val="{{ false }}">
                   <button onClick="{{ onCancelForm }}" style="border:1px solid #d5dde7; background:#fff; height:48px; padding:0 18px; border-radius:12px; cursor:pointer; font-size:13.5px; font-weight:500; color:#334155; white-space:nowrap;" style-hover="border-color:#7a8697;">Back</button>
                 </sc-if>
@@ -811,7 +810,7 @@
               <button onClick="{{ onHalfDay }}" style="align-self:flex-start; border:0; background:transparent; padding:0; cursor:pointer; font-size:13px; font-weight:600; color:#334e68; text-decoration:underline;">Send it as a half day instead</button>
               <sc-if value="{{ hlAsk }}" hint-placeholder-val="{{ false }}">
                 <div style="background:#fdf3e6; border:1px solid #f0d9b8; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:11px;">
-                  <div style="font-size:13.5px; font-weight:700; color:#0B1B2E;">{{ hlTitle }}</div>
+                  <div style="font-size:13.5px; font-weight:700; color:#16202e;">{{ hlTitle }}</div>
                   <div style="font-size:12.5px; color:#8a5a24; line-height:1.55; text-wrap:pretty;">{{ hlLine }}</div>
                   <sc-if value="{{ hpShow }}" hint-placeholder-val="{{ true }}">
                     <div style="display:flex; flex-direction:column; gap:9px; padding-bottom:4px; border-bottom:1px solid #f0d9b8;">
@@ -873,12 +872,12 @@
                 <div style="font-size:12.5px; color:#a03a3a;">{{ error }}</div>
               </sc-if>
               <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                <button onClick="{{ onSendOff }}" style="border:1px solid #0072CE; background:#0072CE; height:44px; padding:0 24px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#005EA8;">Send</button>
+                <button onClick="{{ onSendOff }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:44px; padding:0 24px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">Send</button>
                 <button onClick="{{ onCancelOff }}" style="border:1px solid #d5dde7; background:#fff; height:44px; padding:0 18px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:500; color:#334155;" style-hover="border-color:#7a8697;">Back</button>
               </div>
               <div style="border-top:1px solid #cfd9e6; padding-top:14px; display:flex; flex-direction:column; gap:11px;">
                 <div style="display:flex; gap:11px;">
-                  <span style="flex:0 0 34px; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#0072CE;">PL</span>
+                  <span style="flex:0 0 34px; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#1f5f4f;">PL</span>
                   <span style="flex:1; font-size:12.5px; color:#334155; line-height:1.55;"><strong style="font-weight:700;">Planned leave.</strong> Approved in advance.</span>
                 </div>
                 <div style="display:flex; gap:11px;">
@@ -906,7 +905,7 @@
           <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; border-bottom:1px solid #d0dae7;">
               <span style="font-size:14px; font-weight:600;">What you have sent</span>
-              <button onClick="{{ onRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:28px; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:500; color:#334155;" style-hover="border-color:#0072CE; color:#0072CE;">Check status</button>
+              <button onClick="{{ onRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:28px; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:500; color:#334155;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Check status</button>
             </div>
             <sc-for list="{{ mine }}" as="m" hint-placeholder-count="3">
               <div onClick="{{ m.view }}" title="Click to see exactly what was recorded for this day" style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:11px 22px; border-bottom:1px solid #d5dfea; background:{{ m.rowBg }}; cursor:pointer;">
@@ -946,7 +945,7 @@
             <span style="font-size:12.5px; color:#4a5568; line-height:1.6;">{{ noProdText }}</span>
             <span style="font-family:'IBM Plex Mono', monospace; font-size:11px; color:#94a3b8;">{{ folderLine }}</span>
             <div style="display:flex; gap:9px; flex-wrap:wrap;">
-              <button onClick="{{ onRefreshProd }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#0072CE; color:#0072CE;">Look again</button>
+              <button onClick="{{ onRefreshProd }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Look again</button>
               <button onClick="{{ onReconnect }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155;" style-hover="border-color:#1e293b;">Pick the folder again</button>
             </div>
           </div>
@@ -959,9 +958,9 @@
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <span style="font-size:11.5px; font-weight:700; padding:4px 11px; border-radius:20px; background:{{ pVerdictBg }}; border:1px solid {{ pVerdictBr }}; color:{{ pVerdictFg }};">{{ pVerdict }}</span>
                 <div style="display:flex; align-items:center; gap:8px;">
-                <button onClick="{{ onProdPrev }}" title="Month before" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#0072CE; color:#0072CE;">‹</button>
-                <span style="font-size:13px; font-weight:600; color:#0072CE; min-width:120px; text-align:center;">{{ prodMonthLabel }}</span>
-                <button onClick="{{ onProdNext }}" title="Month after" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#0072CE; color:#0072CE;">›</button>
+                <button onClick="{{ onProdPrev }}" title="Month before" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">‹</button>
+                <span style="font-size:13px; font-weight:600; color:#1f5f4f; min-width:120px; text-align:center;">{{ prodMonthLabel }}</span>
+                <button onClick="{{ onProdNext }}" title="Month after" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">›</button>
                 </div>
               </div>
             </div>
@@ -971,12 +970,12 @@
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:1px; background:#eaeff5; border-bottom:1px solid #d0dae7;">
               <div style="background:#fff; padding:15px 22px;">
                 <div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Alerts this month</div>
-                <div style="font-family:'IBM Plex Mono', monospace; font-size:26px; font-weight:600; color:#0072CE; margin-top:6px;">{{ pTotal }}</div>
+                <div style="font-family:'IBM Plex Mono', monospace; font-size:26px; font-weight:600; color:#1f5f4f; margin-top:6px;">{{ pTotal }}</div>
                 <div style="font-size:12px; color:#7a8697; margin-top:3px;">{{ pDaysWorked }}</div>
               </div>
               <div style="background:#fff; padding:15px 22px;">
                 <div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Your average a day</div>
-                <div style="font-family:'IBM Plex Mono', monospace; font-size:26px; font-weight:600; color:#0B1B2E; margin-top:6px;">{{ pAvg }}</div>
+                <div style="font-family:'IBM Plex Mono', monospace; font-size:26px; font-weight:600; color:#16202e; margin-top:6px;">{{ pAvg }}</div>
                 <div style="font-size:12px; color:{{ pAvgFg }}; margin-top:3px;">{{ pAvgNote }}</div>
               </div>
               <div style="background:#fff; padding:15px 22px;">
@@ -986,7 +985,7 @@
               </div>
               <div style="background:#fff; padding:15px 22px;">
                 <div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Where you sit</div>
-                <div style="font-family:'IBM Plex Mono', monospace; font-size:26px; font-weight:600; color:#0B1B2E; margin-top:6px;">{{ pRank }}</div>
+                <div style="font-family:'IBM Plex Mono', monospace; font-size:26px; font-weight:600; color:#16202e; margin-top:6px;">{{ pRank }}</div>
                 <div style="font-size:12px; color:#7a8697; margin-top:3px;">{{ pRankNote }}</div>
               </div>
             </div>
@@ -1015,7 +1014,7 @@
                 </div>
                 <div style="background:#f8fafc; border:1px solid #d0dae7; border-radius:8px; padding:12px 14px;">
                   <div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Your best day</div>
-                  <div style="font-family:'IBM Plex Mono', monospace; font-size:18px; font-weight:600; color:#0072CE; margin-top:5px;">{{ pBest }}</div>
+                  <div style="font-family:'IBM Plex Mono', monospace; font-size:18px; font-weight:600; color:#1f5f4f; margin-top:5px;">{{ pBest }}</div>
                   <div style="font-size:11.5px; color:#7a8697; margin-top:2px;">this month</div>
                 </div>
                 <div style="background:#f8fafc; border:1px solid #d0dae7; border-radius:8px; padding:12px 14px;">
@@ -1034,7 +1033,7 @@
                       <span style="flex:1; height:12px; background:#eef2f7; border-radius:3px; overflow:hidden; min-width:0;">
                         <span style="display:block; height:12px; border-radius:3px; background:#334e68; width:{{ q.w }};"></span>
                       </span>
-                      <span style="flex:0 0 42px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#0B1B2E;">{{ q.n }}</span>
+                      <span style="flex:0 0 42px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#16202e;">{{ q.n }}</span>
                       <span style="flex:0 0 38px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#7a8697;">{{ q.pct }}</span>
                     </div>
                   </sc-for>
@@ -1048,7 +1047,7 @@
                       <span style="flex:1; height:12px; background:#eef2f7; border-radius:3px; overflow:hidden; min-width:0;">
                         <span style="display:block; height:12px; border-radius:3px; background:{{ w.bg }}; width:{{ w.w }};"></span>
                       </span>
-                      <span style="flex:0 0 42px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#0B1B2E;">{{ w.n }}</span>
+                      <span style="flex:0 0 42px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#16202e;">{{ w.n }}</span>
                       <span style="flex:0 0 104px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:11px; color:#7a8697;">{{ w.meta }}</span>
                     </div>
                   </sc-for>
@@ -1100,7 +1099,7 @@
               <div style="background:#fdf3e6; border:1px solid #e2a44c; border-left:5px solid #c98a2e; border-radius:14px; padding:16px 20px; display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap;">
                 <div style="flex:1 1 380px; min-width:0;">
                   <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:#8a5a24;">Action required</div>
-                  <div style="font-size:15.5px; font-weight:700; color:#0B1B2E; margin-top:6px; line-height:1.45; text-wrap:pretty;">Please verify your historical Attendance logs, Shift codes, Leaves and Alert entries up to {{ cfLabel }}.</div>
+                  <div style="font-size:15.5px; font-weight:700; color:#16202e; margin-top:6px; line-height:1.45; text-wrap:pretty;">Please verify your historical Attendance logs, Shift codes, Leaves and Alert entries up to {{ cfLabel }}.</div>
                   <div style="font-size:12.5px; color:#8a5a24; margin-top:7px; line-height:1.6;">{{ vcBannerSub }}</div>
                   <sc-if value="{{ cfHasDue }}" hint-placeholder-val="{{ false }}">
                     <div style="font-size:12.5px; font-weight:700; color:#8a5a24; margin-top:5px;">{{ cfDueLine }}</div>
@@ -1119,8 +1118,8 @@
             </sc-if>
             <sc-if value="{{ vcConfirmed }}" hint-placeholder-val="{{ false }}">
               <div style="background:#f6f8f6; border:1px solid #cfe2da; border-radius:14px; padding:14px 20px; display:flex; align-items:flex-start; gap:12px;">
-                <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; background:#0072CE; color:#fff; padding:3px 8px; border-radius:4px; white-space:nowrap;">Confirmed</span>
-                <span style="font-size:12.5px; color:#0072CE; line-height:1.6;">{{ vcConfirmedLine }}</span>
+                <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; background:#1f5f4f; color:#fff; padding:3px 8px; border-radius:4px; white-space:nowrap;">Confirmed</span>
+                <span style="font-size:12.5px; color:#1f5f4f; line-height:1.6;">{{ vcConfirmedLine }}</span>
               </div>
             </sc-if>
 
@@ -1146,7 +1145,7 @@
                       <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Anything to add (optional)</span>
                       <input value="{{ pdNoteVal }}" onChange="{{ onPdNote }}" placeholder="e.g. credited with the salary" style="height:40px; border:1px solid #d5dde7; border-radius:9px; background:#ffffff; font-size:13px; padding:0 12px; outline:none;" />
                     </label>
-                    <button onClick="{{ onPdSend }}" style="border:1px solid #0072CE; background:#0072CE; height:40px; padding:0 18px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#005EA8;">{{ pdBtn }}</button>
+                    <button onClick="{{ onPdSend }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:40px; padding:0 18px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">{{ pdBtn }}</button>
                   </div>
                   </sc-if>
                   <sc-if value="{{ pdHasErr }}" hint-placeholder-val="{{ false }}">
@@ -1158,7 +1157,7 @@
                       <sc-for list="{{ pdMine }}" as="pd" hint-placeholder-count="2">
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
                           <span style="min-width:0;">
-                            <span style="font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:#0B1B2E;">{{ pd.when }}</span>
+                            <span style="font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600; color:#16202e;">{{ pd.when }}</span>
                             <span style="display:block; font-size:11.5px; color:#7a8697; margin-top:2px;">{{ pd.meta }}</span>
                           </span>
                           <span style="font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:20px; background:{{ pd.badgeBg }}; color:{{ pd.badgeFg }}; white-space:nowrap;">{{ pd.status }}</span>
@@ -1202,11 +1201,11 @@
                 </div>
               </sc-if>
               <sc-if value="{{ mPaidHas }}" hint-placeholder-val="{{ false }}">
-                <div style="padding:12px 22px; border-bottom:1px solid #d5dfea; font-size:12.5px; color:#0072CE; line-height:1.6;">{{ mPaidLine }}</div>
+                <div style="padding:12px 22px; border-bottom:1px solid #d5dfea; font-size:12.5px; color:#1f5f4f; line-height:1.6;">{{ mPaidLine }}</div>
               </sc-if>
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:1px; background:#d5dfea;">
-                <div style="background:#fff; padding:14px 20px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Days</div><div style="font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:600; color:#0B1B2E; margin-top:8px;">{{ mDays }}</div></div>
-                <div style="background:#fff; padding:14px 20px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Shift allowance</div><div style="font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600; color:#0072CE; margin-top:4px;">{{ mShift }}</div></div>
+                <div style="background:#fff; padding:14px 20px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Days</div><div style="font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:600; color:#16202e; margin-top:8px;">{{ mDays }}</div></div>
+                <div style="background:#fff; padding:14px 20px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Shift allowance</div><div style="font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600; color:#1f5f4f; margin-top:4px;">{{ mShift }}</div></div>
                 <div style="background:#fff; padding:14px 20px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Overtime</div><div style="font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:600; color:#334e68; margin-top:8px;">{{ mOtLine }}</div></div>
                 <sc-if value="{{ mEncHas }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#fff; padding:14px 20px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Comp-off encashment</div><div style="font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:600; color:#8a6a2e; margin-top:8px;">{{ mEncLine }}</div></div>
@@ -1214,9 +1213,9 @@
                 <sc-if value="{{ mCarHas }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#fff; padding:14px 20px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">From an earlier window</div><div style="font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:600; color:#334e68; margin-top:8px;">{{ mCarLine }}</div><div style="font-size:11.5px; color:#4a5568; margin-top:4px; line-height:1.45; text-wrap:pretty;">{{ mCarWhy }}</div></div>
                 </sc-if>
-                <div style="background:#f6f8f6; padding:14px 20px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#0072CE; font-weight:600;">Total</div><div style="font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:700; color:#0072CE; margin-top:4px;">{{ mTotal }}</div></div>
+                <div style="background:#f6f8f6; padding:14px 20px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#1f5f4f; font-weight:600;">Total</div><div style="font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:700; color:#1f5f4f; margin-top:4px;">{{ mTotal }}</div></div>
               </div>
-              <div style="padding:12px 22px; border-top:1px solid #d5dfea; background:#E6F1FB; font-size:13px; font-weight:600; color:#0072CE; line-height:1.6; text-wrap:pretty;">{{ mClaimLine }}</div>
+              <div style="padding:12px 22px; border-top:1px solid #d5dfea; background:#e9f2ee; font-size:13px; font-weight:600; color:#1f5f4f; line-height:1.6; text-wrap:pretty;">{{ mClaimLine }}</div>
               <div style="padding:12px 22px; border-top:1px solid #d5dfea; background:#fdf3e6; font-size:12.5px; color:#8a5a24; line-height:1.6;">{{ moneyWarn }}</div>
             </div>
 
@@ -1228,7 +1227,7 @@
               <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; border-bottom:1px solid #d0dae7; flex-wrap:wrap;">
                   <span style="font-size:14px; font-weight:600;">Day by day — read only</span>
-                  <button onClick="{{ onMoneyExport }}" style="border:1px solid #d5dde7; background:#fff; height:32px; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155; white-space:nowrap;" style-hover="border-color:#0072CE; color:#0072CE;">Export to Excel</button>
+                  <button onClick="{{ onMoneyExport }}" style="border:1px solid #d5dde7; background:#fff; height:32px; padding:0 14px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155; white-space:nowrap;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Export to Excel</button>
                 </div>
                 <div style="overflow-x:auto;">
                   <div style="display:flex; gap:10px; padding:10px 22px; background:#f8fafc; border-bottom:1px solid #d0dae7; min-width:560px;">
@@ -1240,7 +1239,7 @@
                   </div>
                   <sc-for list="{{ mRows }}" as="rd" hint-placeholder-count="6">
                     <div style="display:flex; gap:10px; align-items:baseline; padding:9px 22px; border-bottom:1px solid #d5dfea; background:{{ rd.bg }}; min-width:560px;">
-                      <span style="flex:1; min-width:150px; font-size:12.5px; color:#0B1B2E;">{{ rd.date }}</span>
+                      <span style="flex:1; min-width:150px; font-size:12.5px; color:#16202e;">{{ rd.date }}</span>
                       <span style="flex:0 0 70px; text-align:center; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#334155;">{{ rd.shift }}</span>
                       <span style="flex:0 0 80px; text-align:center; font-family:'IBM Plex Mono', monospace; font-size:12px; color:{{ rd.attFg }};">{{ rd.att }}</span>
                       <span style="flex:0 0 70px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#4a5568;">{{ rd.ot }}</span>
@@ -1249,7 +1248,7 @@
                   </sc-for>
                   <div style="display:flex; gap:10px; padding:11px 22px; background:#f1f5f9; min-width:560px;">
                     <span style="flex:1; min-width:150px; font-size:12px; font-weight:700; color:#334155;">Total for this window</span>
-                    <span style="flex:0 0 100px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:700; color:#0072CE;">{{ mTotal }}</span>
+                    <span style="flex:0 0 100px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:700; color:#1f5f4f;">{{ mTotal }}</span>
                   </div>
                 </div>
               </div>
@@ -1268,11 +1267,11 @@
                     <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">To</span>
                     <input type="date" value="{{ payToVal }}" onChange="{{ onPayTo }}" style="height:40px; border:1px solid #d5dde7; border-radius:9px; background:#ffffff; font-family:'IBM Plex Mono', monospace; font-size:13px; padding:0 10px; outline:none;" />
                   </label>
-                  <button onClick="{{ onPayExport }}" style="border:1px solid #1e293b; background:#1e293b; height:40px; padding:0 18px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; color:#fff; white-space:nowrap;" style-hover="background:#000E24;">Export to Excel</button>
+                  <button onClick="{{ onPayExport }}" style="border:1px solid #1e293b; background:#1e293b; height:40px; padding:0 18px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; color:#fff; white-space:nowrap;" style-hover="background:#0f172a;">Export to Excel</button>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:baseline;">
                   <span style="display:flex; align-items:baseline; gap:8px;">
-                    <span style="font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:600; color:#0072CE;">{{ payTotal }}</span>
+                    <span style="font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:600; color:#1f5f4f;">{{ payTotal }}</span>
                     <span style="font-size:12.5px; color:#4a5568;">for the range you picked</span>
                   </span>
                   <span style="font-size:12.5px; color:#7a8697;">{{ payBreak }}</span>
@@ -1294,9 +1293,9 @@
               </div>
               <sc-if value="{{ schedHas }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex; align-items:center; gap:8px;">
-              <button onClick="{{ onSchedPrev }}" title="Month before" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#0072CE; color:#0072CE;">‹</button>
-              <span style="font-size:13px; font-weight:600; color:#0072CE; min-width:120px; text-align:center;">{{ schedMonthLabel }}</span>
-              <button onClick="{{ onSchedNext }}" title="Month after" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#0072CE; color:#0072CE;">›</button>
+              <button onClick="{{ onSchedPrev }}" title="Month before" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">‹</button>
+              <span style="font-size:13px; font-weight:600; color:#1f5f4f; min-width:120px; text-align:center;">{{ schedMonthLabel }}</span>
+              <button onClick="{{ onSchedNext }}" title="Month after" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">›</button>
             </div>
 
               </sc-if>
@@ -1306,7 +1305,7 @@
               <div style="padding:20px 22px; display:flex; flex-direction:column; gap:11px;">
                 <span style="font-size:12.5px; color:#4a5568; line-height:1.6;">{{ schedWhyText }}</span>
                 <div style="display:flex; gap:9px; flex-wrap:wrap;">
-                  <button onClick="{{ onSchedRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#0072CE; color:#0072CE;">Look again</button>
+                  <button onClick="{{ onSchedRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Look again</button>
                   <button onClick="{{ onReconnect }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155;" style-hover="border-color:#1e293b;">Pick the folder again</button>
                 </div>
               </div>
@@ -1373,12 +1372,12 @@
                       <span style="font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:#7a8697; min-width:96px;">{{ q.date }}</span>
                       <span style="font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600; color:#334155; min-width:58px;">{{ q.mins }}</span>
                       <span style="font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#4a5568; background:#f4f4f1; border:1px solid #e2e8f0; border-radius:20px; padding:3px 10px; white-space:nowrap;">{{ q.queue }}</span>
-                      <span style="font-size:13px; color:#0B1B2E; flex:1 1 200px; line-height:1.5;">{{ q.topic }}</span>
+                      <span style="font-size:13px; color:#16202e; flex:1 1 200px; line-height:1.5;">{{ q.topic }}</span>
                       <span style="font-size:11px; padding:3px 9px; border-radius:20px; background:{{ q.badgeBg }}; color:{{ q.badgeFg }}; font-weight:600; white-space:nowrap;">{{ q.badge }}</span>
                     </div>
                     <sc-if value="{{ q.ask }}" hint-placeholder-val="{{ false }}">
                       <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
-                        <button onClick="{{ q.onYes }}" style="border:1px solid #0072CE; background:#0072CE; height:32px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:700; color:#fff;" style-hover="background:#18493c;">Yes, I asked</button>
+                        <button onClick="{{ q.onYes }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:32px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:700; color:#fff;" style-hover="background:#18493c;">Yes, I asked</button>
                         <button onClick="{{ q.onNo }}" style="border:1px solid #d5dde7; background:#fff; height:32px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#a03a3a; color:#a03a3a;">No, this did not happen</button>
                         <span style="font-size:11.5px; color:#94a3b8;">{{ q.by }}</span>
                       </div>
@@ -1386,7 +1385,7 @@
                     <sc-if value="{{ q.denying }}" hint-placeholder-val="{{ false }}">
                       <div style="display:flex; flex-direction:column; gap:9px; background:#fdeeee; border:1px solid #efc9c9; border-radius:10px; padding:12px 14px;">
                         <span style="font-size:12.5px; color:#7d2b2b; line-height:1.6;">Say what you remember — it goes to the Pod Lead with your answer.</span>
-                        <input value="{{ qaNote }}" onChange="{{ onQaNote }}" placeholder="e.g. I was on leave that day" style="border:1px solid #efc9c9; background:#fff; height:34px; border-radius:8px; padding:0 11px; font-size:13px; color:#0B1B2E; width:100%;" />
+                        <input value="{{ qaNote }}" onChange="{{ onQaNote }}" placeholder="e.g. I was on leave that day" style="border:1px solid #efc9c9; background:#fff; height:34px; border-radius:8px; padding:0 11px; font-size:13px; color:#16202e; width:100%;" />
                         <div style="display:flex; gap:9px; flex-wrap:wrap;">
                           <button onClick="{{ q.onSend }}" style="border:1px solid #a03a3a; background:#a03a3a; height:32px; padding:0 15px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:700; color:#fff;" style-hover="background:#8a3131;">Send my answer</button>
                           <button onClick="{{ q.onCancel }}" style="border:1px solid #efc9c9; background:#fff; height:32px; padding:0 13px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:500; color:#7d2b2b;">Leave it</button>
@@ -1403,7 +1402,7 @@
                 <span style="font-size:14px; font-weight:600;">Your records</span>
                 <span style="font-size:12.5px; color:#4a5568; line-height:1.6;">{{ schedWhyText }}</span>
                 <div style="display:flex; gap:9px; flex-wrap:wrap;">
-                  <button onClick="{{ onSchedRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#0072CE; color:#0072CE;">Look again</button>
+                  <button onClick="{{ onSchedRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Look again</button>
                   <button onClick="{{ onReconnect }}" style="border:1px solid #d5dde7; background:#fff; height:30px; padding:0 13px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:500; color:#334155;" style-hover="border-color:#1e293b;">Pick the folder again</button>
                 </div>
               </div>
@@ -1420,7 +1419,7 @@
                   <div style="background:#fff; padding:13px 18px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Earned</div><div style="font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600; color:#334155; margin-top:4px;">{{ coEarned }}</div></div>
                   <div style="background:#fff; padding:13px 18px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Used</div><div style="font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600; color:#8a5a24; margin-top:4px;">{{ coUsed }}</div></div>
                   <div style="background:#fff; padding:13px 18px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Paid out</div><div style="font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:600; color:#334e68; margin-top:4px;">{{ coRedeemed }}</div></div>
-                  <div style="background:#f6f8f6; padding:13px 18px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#0072CE; font-weight:600;">Balance</div><div style="font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:700; color:#0072CE; margin-top:4px;">{{ coBal }}</div></div>
+                  <div style="background:#f6f8f6; padding:13px 18px;"><div style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#1f5f4f; font-weight:600;">Balance</div><div style="font-family:'IBM Plex Mono', monospace; font-size:20px; font-weight:700; color:#1f5f4f; margin-top:4px;">{{ coBal }}</div></div>
                 </div>
                 <div style="padding:14px 22px 18px; border-top:1px solid #d0dae7; display:flex; flex-direction:column; gap:12px;">
                   <div style="font-size:12.5px; color:#4a5568; line-height:1.6;">Use a comp-off as a day off (“I am not working today” → Comp-off), or ask for it to be paid out instead — {{ coRateLine }}.</div>
@@ -1436,9 +1435,9 @@
                       </label>
                       <div style="display:flex; flex-direction:column; gap:6px;">
                         <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#7a8697; font-weight:600;">Comes to</span>
-                        <span style="height:38px; display:flex; align-items:center; font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:600; color:#0072CE;">{{ rdAmount }}</span>
+                        <span style="height:38px; display:flex; align-items:center; font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:600; color:#1f5f4f;">{{ rdAmount }}</span>
                       </div>
-                      <button onClick="{{ onRdSend }}" style="border:1px solid #0072CE; background:#0072CE; height:38px; padding:0 18px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#005EA8;">{{ rdBtn }}</button>
+                      <button onClick="{{ onRdSend }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:38px; padding:0 18px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">{{ rdBtn }}</button>
                     </div>
                     <sc-if value="{{ rdHasErr }}" hint-placeholder-val="{{ false }}">
                       <div style="font-size:12.5px; color:#a03a3a;">{{ rdErr }}</div>
@@ -1480,9 +1479,9 @@
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; border-bottom:1px solid #d0dae7; flex-wrap:wrap;">
                     <span style="font-size:14px; font-weight:600;">Day by day — {{ recMonthLabel }}</span>
                     <div style="display:flex; align-items:center; gap:8px;">
-                      <button onClick="{{ onRecPrev }}" title="Month before" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#0072CE; color:#0072CE;">‹</button>
-                      <span style="font-size:13px; font-weight:600; color:#0072CE; min-width:120px; text-align:center;">{{ recMonthLabel }}</span>
-                      <button onClick="{{ onRecNext }}" title="Month after" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#0072CE; color:#0072CE;">›</button>
+                      <button onClick="{{ onRecPrev }}" title="Month before" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">‹</button>
+                      <span style="font-size:13px; font-weight:600; color:#1f5f4f; min-width:120px; text-align:center;">{{ recMonthLabel }}</span>
+                      <button onClick="{{ onRecNext }}" title="Month after" style="width:28px; height:28px; border:1px solid #d5dde7; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; line-height:1; color:#334155; padding:0;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">›</button>
                     </div>
                   </div>
                   <div style="display:flex; gap:10px; padding:10px 22px; background:#f8fafc; border-bottom:1px solid #d0dae7;">
@@ -1499,15 +1498,15 @@
                       <span style="flex:0 0 96px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#334155;">{{ rr.date }}</span>
                       <span style="flex:0 0 62px; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:{{ rr.shiftFg }};">{{ rr.shift }}</span>
                       <span style="flex:0 0 62px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:{{ rr.attFg }};">{{ rr.att }}</span>
-                      <span style="flex:1; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#0B1B2E;">{{ rr.sp }}</span>
+                      <span style="flex:1; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#16202e;">{{ rr.sp }}</span>
                       <span style="flex:0 0 70px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#4a5568;">{{ rr.ot }}</span>
-                      <span style="flex:0 0 80px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#0B1B2E;">{{ rr.op }}</span>
-                      <span style="flex:0 0 90px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#0072CE;">{{ rr.tot }}</span>
+                      <span style="flex:0 0 80px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#16202e;">{{ rr.op }}</span>
+                      <span style="flex:0 0 90px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#1f5f4f;">{{ rr.tot }}</span>
                     </div>
                   </sc-for>
                   <div style="display:flex; gap:10px; padding:11px 22px; background:#f1f5f9;">
                     <span style="flex:1; font-size:12px; font-weight:700; color:#334155;">Month total</span>
-                    <span style="flex:0 0 90px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:700; color:#0072CE;">{{ recMonthTotal }}</span>
+                    <span style="flex:0 0 90px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:700; color:#1f5f4f;">{{ recMonthTotal }}</span>
                   </div>
                 </div>
 
@@ -1571,7 +1570,7 @@
                   <div style="font-size:12.5px; color:#a03a3a;">{{ lvErr }}</div>
                 </sc-if>
                 <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-                  <button onClick="{{ onLvSend }}" style="border:1px solid #0072CE; background:#0072CE; height:44px; padding:0 22px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#005EA8;">Send request</button>
+                  <button onClick="{{ onLvSend }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:44px; padding:0 22px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">Send request</button>
                   <span style="font-size:12.5px; color:#7a8697;">It goes to the Pod Lead. Your roster only changes once it is approved.</span>
                 </div>
               </div>
@@ -1602,7 +1601,7 @@
                   <div style="font-size:14px; font-weight:600;">Who else is off</div>
                   <div style="font-size:12px; color:#7a8697; margin-top:3px;">Everything the team has planned, so you can pick days that are not already covered by someone's leave.</div>
                 </div>
-                <button onClick="{{ onSchedRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:28px; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:500; color:#334155;" style-hover="border-color:#0072CE; color:#0072CE;">Refresh</button>
+                <button onClick="{{ onSchedRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:28px; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:500; color:#334155;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Refresh</button>
               </div>
               <sc-if value="{{ lvTeamNone }}" hint-placeholder-val="{{ true }}">
                 <div style="padding:18px 22px; font-size:12.5px; color:#4a5568; line-height:1.6;">{{ lvTeamNoneText }}</div>
@@ -1655,7 +1654,7 @@
               <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; border-bottom:1px solid #d0dae7;">
                   <span style="font-size:14px; font-weight:600;">What you have asked for</span>
-                  <button onClick="{{ onLvRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:28px; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:500; color:#334155;" style-hover="border-color:#0072CE; color:#0072CE;">Check status</button>
+                  <button onClick="{{ onLvRefresh }}" style="border:1px solid #d5dde7; background:#fff; height:28px; padding:0 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:500; color:#334155;" style-hover="border-color:#1f5f4f; color:#1f5f4f;">Check status</button>
                 </div>
                 <sc-for list="{{ lvMine }}" as="m2" hint-placeholder-count="3">
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:11px 22px; border-bottom:1px solid #d5dfea;">
@@ -1679,7 +1678,7 @@
         </sc-if>
         <sc-if value="{{ connected }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#7a8697; padding:0 4px;">
-            <span style="width:7px; height:7px; border-radius:50%; background:#0072CE;"></span>
+            <span style="width:7px; height:7px; border-radius:50%; background:#1f5f4f;"></span>
             <span>Connected — your check-ins go straight to the Pod Lead.</span>
           </div>
         </sc-if>
@@ -1691,7 +1690,7 @@
         <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding:18px 22px; border-bottom:1px solid #d0dae7; background:#fdf3e6;">
           <div style="min-width:0;">
             <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:#8a5a24;">Records to verify</div>
-            <div style="font-size:17px; font-weight:700; letter-spacing:-0.01em; margin-top:6px; color:#0B1B2E;">{{ cfRange }}</div>
+            <div style="font-size:17px; font-weight:700; letter-spacing:-0.01em; margin-top:6px; color:#16202e;">{{ cfRange }}</div>
             <sc-if value="{{ cfHasDue }}" hint-placeholder-val="{{ false }}">
               <div style="font-size:12.5px; font-weight:600; color:#8a5a24; margin-top:5px;">{{ cfDueLine }}</div>
             </sc-if>
@@ -1710,21 +1709,21 @@
           </div>
           <sc-for list="{{ cfRows }}" as="vr" hint-placeholder-count="5">
             <div style="display:flex; gap:10px; align-items:baseline; padding:8px 0; border-bottom:1px solid #d5dfea;">
-              <span style="flex:0 0 104px; font-size:12.5px; font-weight:500; color:#0B1B2E;">{{ vr.label }}</span>
+              <span style="flex:0 0 104px; font-size:12.5px; font-weight:500; color:#16202e;">{{ vr.label }}</span>
               <span style="flex:0 0 58px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#334155;">{{ vr.worked }}</span>
               <span style="flex:0 0 54px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#8a5a24;">{{ vr.leave }}</span>
               <span style="flex:0 0 46px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#4a5568;">{{ vr.ot }}</span>
               <span style="flex:1; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#334e68;">{{ vr.alerts }}</span>
-              <span style="flex:0 0 86px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#0072CE;">{{ vr.money }}</span>
+              <span style="flex:0 0 86px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#1f5f4f;">{{ vr.money }}</span>
             </div>
           </sc-for>
           <div style="display:flex; gap:10px; padding:10px 0; background:#f8fafc;">
             <span style="flex:0 0 104px; font-size:12px; font-weight:700; color:#334155;">Total</span>
-            <span style="flex:0 0 58px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:700; color:#0B1B2E;">{{ cfTotalWorked }}</span>
+            <span style="flex:0 0 58px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:700; color:#16202e;">{{ cfTotalWorked }}</span>
             <span style="flex:0 0 54px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:700; color:#8a5a24;">{{ cfTotalLeave }}</span>
             <span style="flex:0 0 46px;"></span>
             <span style="flex:1; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:700; color:#334e68;">{{ cfTotalAlerts }}</span>
-            <span style="flex:0 0 86px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:700; color:#0072CE;">{{ cfTotalMoney }}</span>
+            <span style="flex:0 0 86px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:700; color:#1f5f4f;">{{ cfTotalMoney }}</span>
           </div>
         </div>
         <sc-if value="{{ vcAsking }}" hint-placeholder-val="{{ false }}">
@@ -1742,7 +1741,7 @@
           </div>
         </sc-if>
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:16px 22px 20px;">
-          <button onClick="{{ onVcConfirm }}" style="border:1px solid #0072CE; background:#0072CE; height:46px; padding:0 22px; border-radius:9px; cursor:pointer; font-size:14px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#005EA8;">{{ vcConfirmBtn }}</button>
+          <button onClick="{{ onVcConfirm }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:46px; padding:0 22px; border-radius:9px; cursor:pointer; font-size:14px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#17493d;">{{ vcConfirmBtn }}</button>
           <sc-if value="{{ vcNotAsking }}" hint-placeholder-val="{{ true }}">
             <button onClick="{{ onVcAsk }}" style="border:1px solid #a03a3a; background:#fff; height:46px; padding:0 20px; border-radius:9px; cursor:pointer; font-size:13.5px; font-weight:700; color:#a03a3a; white-space:nowrap;" style-hover="background:#fdeeee;">Report a discrepancy</button>
           </sc-if>
@@ -1777,13 +1776,13 @@
         </sc-if>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 20px; background:#f8fafc; border-top:1px solid #d0dae7;">
           <span style="font-size:11.5px; color:#7a8697; line-height:1.5; text-wrap:pretty;">Nothing here can be changed. If something is wrong, ask the Pod Lead to correct it.</span>
-          <button onClick="{{ onPeekClose }}" style="border:1px solid #1e293b; background:#1e293b; height:34px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:#fff; white-space:nowrap;" style-hover="background:#000E24;">Close</button>
+          <button onClick="{{ onPeekClose }}" style="border:1px solid #1e293b; background:#1e293b; height:34px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:12.5px; font-weight:600; color:#fff; white-space:nowrap;" style-hover="background:#0f172a;">Close</button>
         </div>
       </div>
     </div>
   </sc-if>
   <sc-if value="{{ gateRoster }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed; inset:0; z-index:97; background:#1b2a3a; display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Segoe UI', Calibri, Arial, sans-serif;">
+    <div style="position:fixed; inset:0; z-index:97; background:#1b2a3a; display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Public Sans', Helvetica, Arial, sans-serif;">
       <div style="width:100%; max-width:430px; display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center;">
         <div style="width:36px; height:36px; border:3px solid rgba(255,255,255,0.18); border-top-color:#7fd0b8; border-radius:50%; animation:ci-spin 0.9s linear infinite;"></div>
         <div style="display:flex; flex-direction:column; gap:9px;">
@@ -1796,7 +1795,7 @@
     </div>
   </sc-if>
   <sc-if value="{{ permWait }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed; inset:0; z-index:99; background:#1b2a3a; display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Segoe UI', Calibri, Arial, sans-serif;">
+    <div style="position:fixed; inset:0; z-index:99; background:#1b2a3a; display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Public Sans', Helvetica, Arial, sans-serif;">
       <div style="width:100%; max-width:430px; display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center;">
         <div style="width:36px; height:36px; border:3px solid rgba(255,255,255,0.18); border-top-color:#7fd0b8; border-radius:50%; animation:ci-spin 0.9s linear infinite;"></div>
         <div style="display:flex; flex-direction:column; gap:9px;">
@@ -1805,7 +1804,7 @@
           <span style="font-size:12.5px; color:#7f92a6; line-height:1.55; max-width:350px;">Windows asks again each time the browser is restarted. Press the green button, choose Allow, and your own live figures are what appears — there is nothing to refresh and nothing on this screen is out of date.</span>
         </div>
         <div style="width:100%; display:flex; flex-direction:column; gap:12px; border-top:1px solid #2b3f54; padding-top:20px;">
-          <button onClick="{{ onGrantPerm }}" style="border:1px solid #0072CE; background:#0072CE; height:46px; padding:0 20px; border-radius:9px; cursor:pointer; font-size:14px; font-weight:700; color:#ffffff;" style-hover="background:#25725e;">Give permission to the shared folder</button>
+          <button onClick="{{ onGrantPerm }}" style="border:1px solid #1f5f4f; background:#1f5f4f; height:46px; padding:0 20px; border-radius:9px; cursor:pointer; font-size:14px; font-weight:700; color:#ffffff;" style-hover="background:#25725e;">Give permission to the shared folder</button>
           <button onClick="{{ onRepickFolder }}" style="border:1px solid #3d5470; background:transparent; height:40px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#cfe0ee;" style-hover="border-color:#7fd0b8; color:#ffffff;">Pick the folder again</button>
           <sc-if value="{{ hasPermErr }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:12.5px; color:#f4b8b8; line-height:1.55; text-align:left; text-wrap:pretty;">{{ permErrText }}</span>
@@ -3117,15 +3116,15 @@ class Component extends DCLogic {
         ? nice12(std[idx]) + " \u00b7 " + sh + " timing"
         : dash);
     const rows = [
-      { k: "Login time", v: tShow(inT, 0), fg: inT ? "#0B1B2E" : "#4a5568" },
-      { k: "Logout time", v: tShow(outT, 1), fg: outT ? "#0B1B2E" : "#4a5568" },
-      { k: "Shift status", v: day, fg: "#0B1B2E" },
+      { k: "Login time", v: tShow(inT, 0), fg: inT ? "#16202e" : "#4a5568" },
+      { k: "Logout time", v: tShow(outT, 1), fg: outT ? "#16202e" : "#4a5568" },
+      { k: "Shift status", v: day, fg: "#16202e" },
       { k: "Shift", v: sh ? sh + (shTiming(sh) ? " \u00b7 " + shTiming(sh) : "") : dash, fg: "#334e68" },
-      { k: "Alerts worked", v: qtot ? String(qtot) + (qc ? " + " + qc + " QC" : "") : (qc ? qc + " QC" : dash), fg: "#0072CE" },
+      { k: "Alerts worked", v: qtot ? String(qtot) + (qc ? " + " + qc + " QC" : "") : (qc ? qc + " QC" : dash), fg: "#1f5f4f" },
       { k: "Hours worked", v: pday && pday.hw ? fmtHours(Number(pday.hw)) : (cell && cell.hw ? fmtHours(Number(cell.hw)) : (att === "4" ? "4 h" : att === "8" ? "8 h" : dash)), fg: "#334e68" },
       { k: "Of which overtime", v: otN ? otN + " of the " + (qtot || 0) + " alerts paid at the overtime rate" : "None", fg: "#334e68" },
-      { k: "Shift allowance", v: cell && cell.sp ? rupee(cell.sp) : dash, fg: "#0072CE" },
-      { k: "Overtime paid", v: cell && cell.op ? rupee(cell.op) : dash, fg: "#0072CE" }
+      { k: "Shift allowance", v: cell && cell.sp ? rupee(cell.sp) : dash, fg: "#1f5f4f" },
+      { k: "Overtime paid", v: cell && cell.op ? rupee(cell.op) : dash, fg: "#1f5f4f" }
     ];
     const qsrc = raw ? (raw.queues || {}) : (pday ? (pday.q || {}) : {});
     const queues = this.qs().filter(q => qsrc[q.k]).map(q => q.label + " " + qsrc[q.k]).join(" \u00b7 ");
@@ -3630,7 +3629,7 @@ class Component extends DCLogic {
         shift: s2 || "\u2014",
         shiftFg: s2 === "WO" || s2 === "OFF" ? "#7a8697" : leave ? "#8a5a24" : "#1e293b",
         att: a || "\u2014",
-        attFg: leave ? "#8a5a24" : a === "OFF" || a === "WO" || a === "H" ? "#7a8697" : "#0B1B2E",
+        attFg: leave ? "#8a5a24" : a === "OFF" || a === "WO" || a === "H" ? "#7a8697" : "#16202e",
         sp: v.sp ? rupee(v.sp) : "\u2014",
         ot: v.ot ? String(v.ot) : "\u2014",
         op: v.op ? rupee(v.op) : "\u2014",
@@ -3646,10 +3645,10 @@ class Component extends DCLogic {
       recRows: rows,
       recMonthTotal: rupee(sp + op),
       recCards: [
-        { label: "Days worked", n: String(worked), sub: leaveDays ? leaveDays + " day(s) of leave" : "no leave this month", fg: "#0B1B2E" },
-        { label: "Shift allowance", n: rupee(sp), sub: "as it stands in the tracker", fg: "#0072CE" },
+        { label: "Days worked", n: String(worked), sub: leaveDays ? leaveDays + " day(s) of leave" : "no leave this month", fg: "#16202e" },
+        { label: "Shift allowance", n: rupee(sp), sub: "as it stands in the tracker", fg: "#1f5f4f" },
         { label: "Overtime", n: rupee(op), sub: otAlerts ? otAlerts + " extra alerts" : "no overtime logged", fg: "#334e68" },
-        { label: "Total", n: rupee(sp + op), sub: months[key].label, fg: "#0072CE" }
+        { label: "Total", n: rupee(sp + op), sub: months[key].label, fg: "#1f5f4f" }
       ],
       onRecPrev: () => this.setState({ rMonth: keys[Math.max(0, i - 1)] }),
       onRecNext: () => this.setState({ rMonth: keys[Math.min(keys.length - 1, i + 1)] })
@@ -3724,10 +3723,10 @@ class Component extends DCLogic {
           date: dowOf(d) + " " + prettyDate(d),
           shift: String(v.s || "\u2014").toUpperCase(),
           att: a2 || "\u2014",
-          attFg: leave ? "#8a5a24" : "#0B1B2E",
+          attFg: leave ? "#8a5a24" : "#16202e",
           ot: v.ot ? String(v.ot) : "\u2014",
           amt: amt ? rupee(amt) : "\u2014",
-          amtFg: amt ? "#0072CE" : "#94a3b8",
+          amtFg: amt ? "#1f5f4f" : "#94a3b8",
           bg: leave ? "#fefaf3" : "#ffffff"
         });
       });
@@ -3820,8 +3819,8 @@ class Component extends DCLogic {
           : "No payout window has been closed yet, so this cycle runs from the start of this month and keeps growing.")
         : "A closed window \u2014 these figures do not change any more. If something in it is wrong, the Pod Lead corrects it in the next window.",
       mStatus: wStatus(sel),
-      mStatusBg: sel.paidOn ? "#E6F1FB" : (sel.sentOn ? "#f1f5f9" : "#fdf3e6"),
-      mStatusFg: sel.paidOn ? "#0072CE" : (sel.sentOn ? "#334e68" : "#8a5a24"),
+      mStatusBg: sel.paidOn ? "#e9f2ee" : (sel.sentOn ? "#f1f5f9" : "#fdf3e6"),
+      mStatusFg: sel.paidOn ? "#1f5f4f" : (sel.sentOn ? "#334e68" : "#8a5a24"),
       mSentHas: !!sel.sentOn,
       mSentLine: sel.sentOn
         ? "Sent to Finance on " + prettyDate(sel.sentOn) + ". That is the Pod Lead's record and it cannot be changed from this screen."
@@ -3861,8 +3860,8 @@ class Component extends DCLogic {
       pfNone: false,
       pfWindow: prettyDate(sel.from) + " \u2192 " + prettyDate(sel.to),
       pfStatus: sel.paidOn ? "Paid" : (sel.sentOn ? "Sent to Finance" : (sel.live ? "Still open" : "No paid date yet")),
-      pfStatusBg: sel.paidOn ? "#E6F1FB" : (sel.sentOn ? "#f1f5f9" : "#fdf3e6"),
-      pfStatusFg: sel.paidOn ? "#0072CE" : (sel.sentOn ? "#334e68" : "#8a5a24"),
+      pfStatusBg: sel.paidOn ? "#e9f2ee" : (sel.sentOn ? "#f1f5f9" : "#fdf3e6"),
+      pfStatusFg: sel.paidOn ? "#1f5f4f" : (sel.sentOn ? "#334e68" : "#8a5a24"),
       pfPicked: "This is the window picked below. Choose a different window and this card follows it.",
       pfLine: (mineWin ? "You have told the Pod Lead this window reached you on " + prettyDate(mineWin.paidOn) + ". Sending another date replaces that one. " : "")
         + (sel.paidOn
@@ -3888,8 +3887,8 @@ class Component extends DCLogic {
         when: prettyDate(r.paidOn),
         meta: (r.from ? prettyDate(r.from) + " \u2192 " + prettyDate(r.to) + " \u00b7 " : "") + "reported " + prettyDate(String(r.at).slice(0, 10)) + (r.note ? " \u00b7 " + r.note : ""),
         status: wins.some(w => w.from === r.from && w.to === r.to && w.paidOn === r.paidOn) ? "In the tracker" : "With the Pod Lead",
-        badgeBg: wins.some(w => w.from === r.from && w.to === r.to && w.paidOn === r.paidOn) ? "#E6F1FB" : "#fdf3e6",
-        badgeFg: wins.some(w => w.from === r.from && w.to === r.to && w.paidOn === r.paidOn) ? "#0072CE" : "#8a5a24"
+        badgeBg: wins.some(w => w.from === r.from && w.to === r.to && w.paidOn === r.paidOn) ? "#e9f2ee" : "#fdf3e6",
+        badgeFg: wins.some(w => w.from === r.from && w.to === r.to && w.paidOn === r.paidOn) ? "#1f5f4f" : "#8a5a24"
       })),
       pdHasMine: (st.myPaid || []).length > 0,
       onPayFrom: e => this.setState({ payFrom: e.target.value }),
@@ -3971,7 +3970,7 @@ class Component extends DCLogic {
       return {
         name: p.name + (isMe ? " (you)" : ""),
         weight: isMe ? 700 : 400,
-        fg: isMe ? "#0072CE" : "#334155",
+        fg: isMe ? "#1f5f4f" : "#334155",
         cells: cols.map(c => {
           const v = row[c.di] || {};
           const planned = (st.sMode || "planned") === "planned";
@@ -4087,7 +4086,7 @@ class Component extends DCLogic {
       what: label[r.code] + " \u00b7 " + r.days + (r.days === 1 ? " day" : " days"),
       code: r.code,
       bg: r.code === "SL" ? "#f1f5f9" : r.code === "UPL" ? "#fdf3e6" : r.code === "OL" ? "#eaf0f9" : r.code === "CO" ? "#e9f0ee" : "#f6f8f6",
-      fg: r.code === "SL" ? "#334e68" : r.code === "UPL" ? "#8a5a24" : r.code === "OL" ? "#2b4c8c" : "#0072CE"
+      fg: r.code === "SL" ? "#334e68" : r.code === "UPL" ? "#8a5a24" : r.code === "OL" ? "#2b4c8c" : "#1f5f4f"
     }));
   }
 
@@ -4383,7 +4382,7 @@ class Component extends DCLogic {
           : (yes ? (a.pending ? "You confirmed it \u00b7 going across" : "You confirmed it")
                  : (a.pending ? "You said no \u00b7 going across" : "You said it did not happen")),
         badgeBg: !answered ? "#fdf3e6" : (yes ? "#e9f0ee" : "#fdeeee"),
-        badgeFg: !answered ? "#8a5a24" : (yes ? "#0072CE" : "#a03a3a"),
+        badgeFg: !answered ? "#8a5a24" : (yes ? "#1f5f4f" : "#a03a3a"),
         ask: !answered && st.qaDeny !== q.id,
         denying: st.qaDeny === q.id,
         busy: st.qaBusy === q.id,
@@ -4786,7 +4785,7 @@ class Component extends DCLogic {
     const sc = st.sched || {};
     const my = me && sc.co ? sc.co[String(me.empId)] : null;
     const rate = sc.coRate || 1600;
-    const badge = s2 => s2 === "Approved" ? { bg: "#E6F1FB", fg: "#0072CE" } : s2 === "Rejected" ? { bg: "#fdeeee", fg: "#a03a3a" } : { bg: "#fdf3e6", fg: "#8a5a24" };
+    const badge = s2 => s2 === "Approved" ? { bg: "#e9f2ee", fg: "#1f5f4f" } : s2 === "Rejected" ? { bg: "#fdeeee", fg: "#a03a3a" } : { bg: "#fdf3e6", fg: "#8a5a24" };
     const pubR = (sc.coRedeems || []).filter(r => me && String(r.empId) === String(me.empId));
     const pubIds = {};
     pubR.forEach(r => { pubIds[r.id] = r; });
@@ -4846,7 +4845,7 @@ class Component extends DCLogic {
       holHas: true,
       holLoc: loc,
       holLine: fixed.length + " fixed holidays for " + loc + " + " + optNeeded + " optional of your choice = " + cal.entitlement + " for the year. Tell the Pod Lead before you use an optional one.",
-      holFixed: fixed.map(h => ({ name: h.name, date: h.date + " \u00b7 " + h.dow, fg: h.past ? "#94a3b8" : "#0B1B2E" })),
+      holFixed: fixed.map(h => ({ name: h.name, date: h.date + " \u00b7 " + h.dow, fg: h.past ? "#94a3b8" : "#16202e" })),
       holOptional: cal.optional.map(h => ({ name: h.name, date: h.d ? prettyDate(h.d) : "your own date" }))
     };
   }
@@ -4864,13 +4863,13 @@ class Component extends DCLogic {
         line: (r.name || r.empId) + " is already down for " + prettyDate(r.startDate) + " to " + prettyDate(r.endDate) + " (" + r.leaveType + ", " + r.status + ")."
       }))
       : [];
-    const teamBadge = s2 => s2 === "Approved" ? { bg: "#E6F1FB", fg: "#0072CE" } : { bg: "#fdf3e6", fg: "#8a5a24" };
+    const teamBadge = s2 => s2 === "Approved" ? { bg: "#e9f2ee", fg: "#1f5f4f" } : { bg: "#fdf3e6", fg: "#8a5a24" };
     const teamList = all.slice().sort((a, b) => (a.startDate < b.startDate ? -1 : 1)).map(r => {
       const b = teamBadge(r.status);
       const isMe = me && String(r.empId) === String(me.empId);
       return {
         name: (r.name || r.empId) + (isMe ? " (you)" : ""),
-        nameFg: isMe ? "#0072CE" : "#0B1B2E",
+        nameFg: isMe ? "#1f5f4f" : "#16202e",
         range: prettyDate(r.startDate) + " \u2192 " + prettyDate(r.endDate),
         type: r.leaveType, status: r.status, badgeBg: b.bg, badgeFg: b.fg
       };
@@ -4888,7 +4887,7 @@ class Component extends DCLogic {
     const plLeft = r2(Math.max(0, acc.annual - usedAnnual));
     const slLeft = Math.round(Math.max(0, acc.sick - tally.SL) * 100) / 100;
     const span = spanDays(st.lvStart, st.lvEnd);
-    const badge = s2 => s2 === "Approved" ? { bg: "#E6F1FB", fg: "#0072CE" } : s2 === "Rejected" ? { bg: "#fdeeee", fg: "#a03a3a" } : { bg: "#fdf3e6", fg: "#8a5a24" };
+    const badge = s2 => s2 === "Approved" ? { bg: "#e9f2ee", fg: "#1f5f4f" } : s2 === "Rejected" ? { bg: "#fdeeee", fg: "#a03a3a" } : { bg: "#fdf3e6", fg: "#8a5a24" };
     const mine = (st.myLeaves || []).slice(0, 10).map(r => {
       const b = badge(r.status);
       const n = spanDays(r.startDate, r.endDate).length;
@@ -4900,7 +4899,7 @@ class Component extends DCLogic {
     });
     return {
       lvBalances: [
-        { label: "Annual leave left", n: String(plLeft), sub: r2(acc.annual) + " available" + (openA ? " (" + openA + " carried over)" : "") + " \u00b7 " + tally.PL + " planned + " + tally.UPL + " unplanned taken", fg: "#0072CE", barBg: "#0072CE", bar: Math.min(100, Math.round(usedAnnual / Math.max(1, acc.annual) * 100)) + "%" },
+        { label: "Annual leave left", n: String(plLeft), sub: r2(acc.annual) + " available" + (openA ? " (" + openA + " carried over)" : "") + " \u00b7 " + tally.PL + " planned + " + tally.UPL + " unplanned taken", fg: "#1f5f4f", barBg: "#1f5f4f", bar: Math.min(100, Math.round(usedAnnual / Math.max(1, acc.annual) * 100)) + "%" },
         { label: "Sick leave left", n: String(slLeft), sub: "of " + acc.sick + " credited for the year \u00b7 " + tally.SL + " taken" + (slOver ? " \u00b7 " + slOver + " past the credit, taken off your annual leave" : ""), fg: slOver ? "#a03a3a" : "#334e68", barBg: slOver ? "#a03a3a" : "#334e68", bar: Math.min(100, Math.round(tally.SL / Math.max(1, acc.sick) * 100)) + "%" },
         { label: "Unplanned leave", n: String(tally.UPL), sub: "counted in the annual balance \u2014 no loss of pay, but it is watched", fg: "#8a5a24", barBg: "#e2a44c", bar: Math.min(100, Math.round(tally.UPL / Math.max(1, acc.annual) * 100)) + "%" },
         { label: "Optional holiday", n: String(Math.max(0, 1 - this.myOlUsed(me))), sub: this.myOlUsed(me) >= 1 ? "used this year \u00b7 it does not carry into next year" : this.myOlWaiting() >= 1 ? "one day, waiting with the Pod Lead" : "one day, yours to pick \u2014 good until 31 December", fg: this.myOlUsed(me) >= 1 ? "#7a8697" : "#2b4c8c", barBg: "#2b4c8c", bar: (this.myOlUsed(me) >= 1 ? 100 : 0) + "%" }
@@ -4957,8 +4956,8 @@ class Component extends DCLogic {
     const backIds = this.realBack().map(m => m.id);
     const mine = (st.mine || []).slice(0, 8).map(m => ({
       date: prettyDate(m.date), what: m.what, status: m.status,
-      badgeBg: m.status === "Approved" ? "#E6F1FB" : m.status === "Sent back" ? "#fdeeee" : m.status === "Duplicate" ? "#eef1f5" : "#fdf3e6",
-      badgeFg: m.status === "Approved" ? "#0072CE" : m.status === "Sent back" ? "#a03a3a" : m.status === "Duplicate" ? "#475569" : "#8a5a24",
+      badgeBg: m.status === "Approved" ? "#e9f2ee" : m.status === "Sent back" ? "#fdeeee" : m.status === "Duplicate" ? "#eef1f5" : "#fdf3e6",
+      badgeFg: m.status === "Approved" ? "#1f5f4f" : m.status === "Sent back" ? "#a03a3a" : m.status === "Duplicate" ? "#475569" : "#8a5a24",
       isDup: m.status === "Duplicate" || (m.status === "Sent back" && backIds.indexOf(m.id) < 0),
       dupLabel: m.status === "Duplicate" ? "Duplicate" : m.status,
       dupLine: m.status === "Duplicate" || (st.apDays || []).indexOf(m.date) >= 0 ? "Sent twice by mistake \u2014 the other copy of this day was approved. Nothing to do." : "The Pod Lead filled this day in on the tracker himself. Nothing to do.",
@@ -5202,7 +5201,7 @@ class Component extends DCLogic {
             : "Nothing has come across from the Pod Lead yet.",
       freshBg: st.reading ? "#f1f5f9" : st.readFail ? "#fdf3e6" : "#f6f8f6",
       freshBr: st.reading ? "#dbe4ee" : st.readFail ? "#f0d9b8" : "#e2e8e3",
-      freshFg: st.reading ? "#334e68" : st.readFail ? "#8a5a24" : "#0072CE",
+      freshFg: st.reading ? "#334e68" : st.readFail ? "#8a5a24" : "#1f5f4f",
       freshBtn: st.reading ? "Checking\u2026" : "Check for new figures",
       onRefreshAll: () => this.readStatuses(),
       isLive: st.mode === "in",
@@ -5220,11 +5219,11 @@ class Component extends DCLogic {
       blOff: st.blPath === "off",
       blChooseHint: "Pick one of the two and the rest of the form opens underneath.",
       blWorkBg: st.blPath === "work" ? "#1e293b" : "#ffffff",
-      blWorkFg: st.blPath === "work" ? "#ffffff" : "#0B1B2E",
+      blWorkFg: st.blPath === "work" ? "#ffffff" : "#16202e",
       blWorkBr: st.blPath === "work" ? "#1e293b" : "#d5dde7",
       blWorkSub: st.blPath === "work" ? "#9fb2c6" : "#7a8697",
       blOffBg: st.blPath === "off" ? "#8a5a24" : "#ffffff",
-      blOffFg: st.blPath === "off" ? "#ffffff" : "#0B1B2E",
+      blOffFg: st.blPath === "off" ? "#ffffff" : "#16202e",
       blOffBr: st.blPath === "off" ? "#8a5a24" : "#d5dde7",
       blOffSub: st.blPath === "off" ? "#f0dcc0" : "#7a8697",
       onPathWork: () => this.setState({ blPath: "work", err: "" }),
@@ -5329,7 +5328,7 @@ class Component extends DCLogic {
             label: x[1],
             tag: c ? String(c) : "",
             hasTag: c > 0,
-            tagBg: on ? "#0072CE" : "#fdf3e6",
+            tagBg: on ? "#e2663c" : "#fdf3e6",
             tagFg: on ? "#ffffff" : "#8a5a24",
             bg: on ? "#1e293b" : "#ffffff", fg: on ? "#ffffff" : "#334155", br: on ? "#1e293b" : "#d5dde7",
             go: () => {
@@ -5486,7 +5485,7 @@ class Component extends DCLogic {
         const cur = st.open && String(st.open.shift || "").toUpperCase() === c;
         const g = st.open ? shiftGapH(c, st.open.login) : null;
         const fits = g !== null && g <= SHIFT_TOL_H;
-        return { code: c, timing: SHIFT_TIMING[c] + (fits ? " \u00b7 fits your login" : ""), bg: cur ? "#0072CE" : "#fff", fg: cur ? "#fff" : "#0B1B2E", br: cur ? "#0072CE" : (fits ? "#0072CE" : "#d5dde7"), subFg: cur ? "#cfe2da" : "#64748b", pick: () => this.changeShift(c) };
+        return { code: c, timing: SHIFT_TIMING[c] + (fits ? " \u00b7 fits your login" : ""), bg: cur ? "#1f5f4f" : "#fff", fg: cur ? "#fff" : "#16202e", br: cur ? "#1f5f4f" : (fits ? "#1f5f4f" : "#d5dde7"), subFg: cur ? "#cfe2da" : "#64748b", pick: () => this.changeShift(c) };
       }),
       onFixOpen: () => this.setState({ fixOpen: true, fixErr: "", fixIn: (st.open && st.open.stamped) || "", fixWhy: "" }),
       onFixCancel: () => this.setState({ fixOpen: false, fixErr: "" }),
@@ -5847,7 +5846,7 @@ class Component extends DCLogic {
       n: String(weeks[k].n),
       meta: weeks[k].days + " days \u00b7 " + r1(weeks[k].n / weeks[k].days) + " a day",
       w: Math.round(weeks[k].n / wMax * 100) + "%",
-      bg: weeks[k].n >= weeks[k].t ? "#0072CE" : "#e2a44c"
+      bg: weeks[k].n >= weeks[k].t ? "#1f5f4f" : "#e2a44c"
     }));
     const dowNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const dowAgg = dowNames.map(() => ({ n: 0, days: 0 }));
@@ -5858,7 +5857,7 @@ class Component extends DCLogic {
     const dMax = Math.max(1, ...dowAgg.map(x => (x.days ? x.n / x.days : 0)));
     const pDow = dowNames.map((nm, ix) => {
       const avg = dowAgg[ix].days ? dowAgg[ix].n / dowAgg[ix].days : 0;
-      return { label: nm, avg: dowAgg[ix].days ? String(r1(avg)) : "\u2014", h: Math.max(3, Math.round(avg / dMax * 62)) + "px", bg: dowAgg[ix].days ? "#0072CE" : "#eaeff5" };
+      return { label: nm, avg: dowAgg[ix].days ? String(r1(avg)) : "\u2014", h: Math.max(3, Math.round(avg / dMax * 62)) + "px", bg: dowAgg[ix].days ? "#1f5f4f" : "#eaeff5" };
     });
     const last7 = days.slice(0, 7);
     const prev7 = days.slice(7, 14);
@@ -5871,9 +5870,9 @@ class Component extends DCLogic {
     const MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const monthLabel = MN[+key.slice(5, 7) - 1] + " " + key.slice(0, 4);
     const verdict = pctOfTarget >= 110
-      ? { tag: "Ahead", bg: "#E6F1FB", br: "#cfe2da", fg: "#0072CE", line: "You are " + Math.round(pctOfTarget) + "% of your own target for the hours you worked. Well clear of what is asked \u2014 hold it here." }
+      ? { tag: "Ahead", bg: "#e9f2ee", br: "#cfe2da", fg: "#1f5f4f", line: "You are " + Math.round(pctOfTarget) + "% of your own target for the hours you worked. Well clear of what is asked \u2014 hold it here." }
       : pctOfTarget >= 100
-        ? { tag: "On target", bg: "#E6F1FB", br: "#cfe2da", fg: "#0072CE", line: "You are at " + Math.round(pctOfTarget) + "% of your own target. Right where the month should be." }
+        ? { tag: "On target", bg: "#e9f2ee", br: "#cfe2da", fg: "#1f5f4f", line: "You are at " + Math.round(pctOfTarget) + "% of your own target. Right where the month should be." }
         : pctOfTarget >= 90
           ? { tag: "Just short", bg: "#fdf3e6", br: "#f0d9b8", fg: "#8a5a24", line: "You are at " + Math.round(pctOfTarget) + "% of your own target \u2014 about " + Math.ceil(perDayGap) + " more alerts a day closes it." }
           : { tag: "Behind", bg: "#fdeeee", br: "#f0c9c9", fg: "#a03a3a", line: "You are at " + Math.round(pctOfTarget) + "% of your own target \u2014 around " + Math.ceil(perDayGap) + " more alerts a day would bring you level. Talk to your Pod Lead if something is blocking the queues." };
@@ -5894,23 +5893,23 @@ class Component extends DCLogic {
       pDow: pDow,
       pTargetTotal: targetTotal.toLocaleString("en-IN"),
       pTargetBarW: Math.min(100, Math.round(p.alerts / Math.max(1, targetTotal) * 100)) + "%",
-      pTargetBarBg: gap >= 0 ? "#0072CE" : "#e2a44c",
+      pTargetBarBg: gap >= 0 ? "#1f5f4f" : "#e2a44c",
       pTargetNote: gap >= 0 ? "+" + gap + " over your target for the days you worked" : Math.abs(gap) + " short of your target for the days you worked",
-      pTargetFg: gap >= 0 ? "#0072CE" : "#8a5a24",
+      pTargetFg: gap >= 0 ? "#1f5f4f" : "#8a5a24",
       pHit: hitDays + " of " + days.length + " days at or above target",
       pBest: best ? best.a + " on " + prettyDate(best.d) : "\u2014",
       pRoll: r7 ? r7 + " a day" : "\u2014",
       pRollNote: prev7.length ? (r7 >= rPrev ? "up from " + rPrev + " the 7 days before" : "down from " + rPrev + " the 7 days before") : "your last " + last7.length + " working days",
-      pRollFg: r7 >= rPrev ? "#0072CE" : "#8a5a24",
+      pRollFg: r7 >= rPrev ? "#1f5f4f" : "#8a5a24",
       pQcTotal: p.qc ? String(p.qc) : "\u2014",
       pQcNote: p.qc ? Math.round(p.qc / Math.max(1, p.alerts + p.qc) * 100) + "% of everything you touched" : "no QC yet",
       pTotal: (p.alerts || 0).toLocaleString("en-IN"),
       pDaysWorked: days.length + " days worked" + (p.qc ? " \u00b7 " + p.qc + " QC" : ""),
       pAvg: String(p.avg),
       pAvgNote: diff === 0 ? "same as the team average" : (diff > 0 ? "+" + diff + " above the team average" : diff + " below the team average (" + p.teamAvg + ")"),
-      pAvgFg: diff >= 0 ? "#0072CE" : "#8a5a24",
+      pAvgFg: diff >= 0 ? "#1f5f4f" : "#8a5a24",
       pUtil: (p.util || 0) + "%",
-      pUtilFg: p.util >= 100 ? "#0072CE" : (p.util >= 75 ? "#0B1B2E" : "#a03a3a"),
+      pUtilFg: p.util >= 100 ? "#1f5f4f" : (p.util >= 75 ? "#16202e" : "#a03a3a"),
       pRank: ord(p.rank) + " of " + p.of,
       pRankNote: p.rank === 1
         ? "the highest average in the pod \u2014 " + p.avg + " a day against the pod's " + p.teamAvg
@@ -5922,8 +5921,8 @@ class Component extends DCLogic {
         return {
           label: prettyDate(d.d),
           a: String(d.a),
-          fg: hit ? "#0072CE" : "#8a5a24",
-          bg: hit ? "#0072CE" : "#e2a44c",
+          fg: hit ? "#1f5f4f" : "#8a5a24",
+          bg: hit ? "#1f5f4f" : "#e2a44c",
           w: Math.round(d.a / scale * 100) + "%",
           tx: Math.round(d.t / scale * 100) + "%",
           queues: this.qs().filter(q => (d.q || {})[q.k]).map(q => q.label + " " + d.q[q.k]).join(" \u00b7 ") || "\u2014",
