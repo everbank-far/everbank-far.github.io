@@ -13,6 +13,7 @@
      signOut()
    } */
 (function () {
+  var BOOT_V = (function () { try { var s = document.querySelector('script[src*="web-boot.js"]'); return (s && (s.src.split("v=")[1] || "")) || "1"; } catch (e) { return "1"; } })();
   "use strict";
   var SB_URL = "https://qsawzayfrbimcdmxfqnh.supabase.co";
   var SB_KEY = "sb_publishable_CCygZAVGepB4G0BFVP9sbg_d2AcfaDv";
@@ -359,7 +360,7 @@
     }
     resolveReady(po);
     var sc = document.createElement("script");
-    sc.src = "./support.js";
+    sc.src = "./support.js" + ((document.currentScript && 0) || (location.search.indexOf("nocache") >= 0 ? "?" + Date.now() : "?v=" + BOOT_V));
     document.head.appendChild(sc);
     setTimeout(hide, 900);
   }
