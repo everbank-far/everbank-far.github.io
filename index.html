@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="./web-boot.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>EverBank FAR · People Ops</title>
+<meta name="po-build" content="2026-12-08.83" />
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1b2a3a"/><text x="50" y="62" font-family="Arial Black, Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle">EB</text></svg></template>
+<script src="./holidays-2026.js"></script>
+<script src="./ops-config.js"></script>
+<script src="./xlsx-writer.js"></script>
+<style>html, body { margin:0; padding:0; background:#f4f4f1; }</style>
+</helmet>
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ false }}">
+  <div style="position:sticky; top:0; z-index:60; height:40px; display:flex; align-items:stretch; gap:2px; padding:0 16px; background:#1b2a3a; border-bottom:1px solid #0b1520; font-family:'Public Sans', Helvetica, Arial, sans-serif;">
+    <button onClick="{{ onTabTeam }}" style="border:0; border-bottom:3px solid {{ teamLine }}; background:transparent; padding:0 18px; cursor:pointer; font-family:inherit; font-size:13px; font-weight:600; white-space:nowrap; flex:0 0 auto; color:{{ teamFg }};" style-hover="color:#ffffff;">My check-in</button>
+    <button onClick="{{ onTabTracker }}" style="border:0; border-bottom:3px solid {{ trackerLine }}; background:transparent; padding:0 18px; cursor:pointer; font-family:inherit; font-size:13px; font-weight:600; white-space:nowrap; flex:0 0 auto; color:{{ trackerFg }};" style-hover="color:#ffffff;">Pod Lead view</button>
+    <span style="margin-left:auto; align-self:center; font-size:11.5px; color:#8fa1b5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; padding-left:12px;">{{ tabNote }}</span>
+  </div>
+</sc-if>
+<sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="Team Check-in" hint-size="100%,100vh"></dc-import>
+</sc-if>
+<sc-if value="{{ isTracker }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="People Ops Tracker" hint-size="100%,100vh"></dc-import>
+</sc-if>
+<sc-if value="{{ staleOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center; background:rgba(16,32,46,0.72); padding:24px; font-family:'Public Sans', Helvetica, Arial, sans-serif;">
+    <div style="max-width:540px; width:100%; background:#ffffff; border-radius:12px; padding:28px 30px; box-shadow:0 20px 60px rgba(16,32,46,0.35);">
+      <div style="font-size:18px; font-weight:700; color:#7d2b2b;">A new version of the tracker is in the folder</div>
+      <p style="margin:10px 0 0; font-size:13.5px; color:#334155; line-height:1.6; text-wrap:pretty;">{{ staleBody }}</p>
+      <p style="margin:10px 0 0; font-size:13.5px; color:#334155; line-height:1.6; text-wrap:pretty;">Press Update to open the new version. You will stay signed in.</p>
+      <p style="margin:10px 0 0; padding:9px 12px; border-radius:8px; background:#f2f5f8; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#16202e; word-break:break-word;">{{ staleWhere }}</p>
+      <sc-if value="{{ reloadStill }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:12px 0 0; padding:10px 12px; border-radius:8px; background:#fdf3e6; font-size:12.5px; color:#8a5a24; line-height:1.55; text-wrap:pretty;">{{ reloadStillLine }}</p>
+      </sc-if>
+      <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
+        <button onClick="{{ onUpdate }}" style="padding:10px 20px; border-radius:8px; border:1px solid #1f5f4f; background:#1f5f4f; color:#ffffff; font-size:13px; font-weight:600; cursor:pointer;">Update</button>
+        <sc-if value="{{ staleCanWait }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ onStaleLater }}" style="padding:10px 16px; border-radius:8px; border:1px solid #d5dde7; background:#ffffff; color:#334155; font-size:13px; font-weight:600; cursor:pointer;">Not now</button>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+/* One file for everybody. Which half runs is decided here, once, before either
+   mounts — so the tracker's file polling never starts on a team member's machine
+   and the check-in's folder polling never starts on the tracker's. Switching
+   halves reloads the page, so no timer from the other half can linger. */
+const MODE_KEY = "everbank-po-mode-v1";
+const HANDOFF_KEY = "everbank-po-handoff-v1";
+const DUAL_KEY = "everbank-po-dual-v1";
+function staffSet() {
+  /* Everyone known on this computer to sign in to the tracker side: the list
+     the tracker keeps, the IDs it publishes in the team file, and whoever has
+     been signed in to the tracker here before (the old tracker counts). */
+  const out = {};
+  try { String(window.localStorage.getItem("everbank-po-staff-v1") || "").split(",").forEach(x => { if (x) out[x] = 1; }); } catch (e) {}
+  try {
+    const cache = JSON.parse(window.localStorage.getItem("everbank-checkin-v1-cache") || "{}") || {};
+    const sch = cache["schedule-status.json"] && cache["schedule-status.json"].data;
+    ((sch && sch.staffIds) || []).forEach(x => { if (x) out[String(x)] = 1; });
+  } catch (e) {}
+  try { const t = JSON.parse(window.localStorage.getItem("everbank-po-session-v1") || "null"); if (t && t.empId) out[String(t.empId)] = 1; } catch (e) {}
+  return out;
+}
+function readDual() {
+  /* Two tabs for somebody who is BOTH on the team and a tracker user (Vikash).
+     Either side can prove it: the tracker's own flag, or a check-in sign-in
+     whose ID is a known tracker user on this computer. */
+  try {
+    const t = JSON.parse(window.localStorage.getItem("everbank-po-session-v1") || "null");
+    const c = JSON.parse(window.localStorage.getItem("everbank-checkin-session-v1") || "null");
+    const d = window.localStorage.getItem(DUAL_KEY) || "";
+    if (d && t && String(t.empId) === d && !(c && c.empId && String(c.empId) !== d)) return d;
+    if (c && c.empId && staffSet()[String(c.empId)] && !(t && t.empId && String(t.empId) !== String(c.empId))) return String(c.empId);
+    return "";
+  } catch (e) { return ""; }
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let mode = "";
+    try {
+      mode = window.localStorage.getItem(MODE_KEY) || "";
+      if (!mode) {
+        const tr = window.localStorage.getItem("everbank-po-session-v1");
+        const tm = window.localStorage.getItem("everbank-checkin-session-v1");
+        mode = tr && !tm ? "tracker" : "team";
+      }
+    } catch (e) { mode = "team"; }
+    /* Build 69 — Aishwarya's machine was stuck in the tracker half (mode saved as
+       "tracker") with no tracker sign-in ever made there. Tracker mode now sticks
+       only for a machine that has signed in to the tracker, or right after a
+       switch (fresh handoff). Anyone else lands back on the check-in door. */
+    if (mode === "tracker" && !/#tracker/i.test(location.hash)) {
+      try {
+        const sess = window.localStorage.getItem("everbank-po-session-v1");
+        const staff = window.localStorage.getItem("everbank-po-staff-v1");
+        let fresh = false;
+        try { const h = JSON.parse(window.localStorage.getItem(HANDOFF_KEY) || "null"); fresh = !!h && h.to === "tracker" && Date.now() - h.at < 60000; } catch (e) {}
+        if (!sess && !staff && !fresh) { mode = "team"; window.localStorage.setItem(MODE_KEY, "team"); }
+      } catch (e) {}
+    }
+    if (/#tracker/i.test(location.hash) || window.__poSupa) mode = "tracker";
+    this.state = { mode, dual: readDual() };
+    window.__poMode = mode;
+    window.__poSwitch = (to, id, code) => {
+      try {
+        window.localStorage.setItem(MODE_KEY, to);
+        if (id) window.localStorage.setItem(HANDOFF_KEY, JSON.stringify({ to, id: String(id), code: code ? String(code) : "", at: Date.now() }));
+      } catch (e) {}
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      location.reload();
+    };
+    window.__poHandoff = (me) => {
+      try {
+        const raw = window.localStorage.getItem(HANDOFF_KEY);
+        if (!raw) return "";
+        window.localStorage.removeItem(HANDOFF_KEY);
+        const h = JSON.parse(raw);
+        const ok = h && h.to === me && Date.now() - h.at < 60000;
+        window.__poHandCode = ok ? String(h.code || "") : "";
+        return ok ? String(h.id || "") : "";
+      } catch (e) { return ""; }
+    };
+  }
+  onDual = () => { const d = readDual(); if (d !== this.state.dual) this.setState({ dual: d }); };
+  onStale = () => this.setState({ stale: window.__poStale || null });
+  componentDidMount() {
+    window.addEventListener("po-stale", this.onStale);
+    window.addEventListener("po-dual", this.onDual);
+    window.addEventListener("storage", this.onDual);
+    this.dualT = setInterval(this.onDual, 4000);
+    this.setVar();
+  }
+  componentDidUpdate() { this.setVar(); }
+  componentWillUnmount() {
+    window.removeEventListener("po-stale", this.onStale);
+    window.removeEventListener("po-dual", this.onDual);
+    window.removeEventListener("storage", this.onDual);
+    clearInterval(this.dualT);
+  }
+  setVar() { try { document.documentElement.style.setProperty("--po-tabs", this.state.dual ? "40px" : "0px"); } catch (e) {} }
+  go(to) {
+    if (to === this.state.mode) return;
+    if (to === "team" && typeof window.__poCanLeave === "function" && !window.__poCanLeave()) return;
+    window.__poSwitch(to, this.state.dual);
+  }
+  renderVals() {
+    const m = this.state.mode;
+    const on = "#7fd0b8", off = "transparent";
+    const mine = (() => { try { const x = document.querySelector('meta[name="po-build"]'); return x ? String(x.getAttribute("content") || "") : ""; } catch (e) { return ""; } })();
+    const num = b => { const x = String(b || "").match(/\.(\d+)$/); return x ? x[1] : String(b || "?"); };
+    const sb = this.state.stale;
+    const still = (() => { try { return window.sessionStorage.getItem("po-reload-from") === mine; } catch (e) { return false; } })();
+    return {
+      staleOpen: !!sb && !(m === "team" && this.state.staleLater),
+      staleBody: sb ? (m === "team"
+        ? "This window is build " + num(mine) + ". The folder now holds build " + num(sb.build) + ". Your check-in still goes across from this copy, but the new one has the latest changes."
+        : "This window is build " + num(mine) + ". The folder now holds build " + num(sb.build) + ". This window has stopped saving, so nothing you type here would be kept.") : "",
+      staleWhere: sb ? "The new file: " + String(sb.where || "") : "",
+      reloadStill: !!sb && still,
+      reloadStillLine: "This window reloaded and is still build " + num(mine) + ", so it was opened from a different copy of the file \u2014 most likely one in Downloads. Close this tab, then open the file named above from the folder in File Explorer.",
+      staleCanWait: m === "team",
+      onUpdate: () => { try { window.sessionStorage.setItem("po-reload-from", mine); } catch (e) {} location.reload(); },
+      onStaleLater: () => this.setState({ staleLater: true }),
+      isTeam: m === "team", isTracker: m === "tracker",
+      showTabs: !!this.state.dual,
+      teamLine: m === "team" ? on : off, teamFg: m === "team" ? "#ffffff" : "#8fa1b5",
+      trackerLine: m === "tracker" ? on : off, trackerFg: m === "tracker" ? "#ffffff" : "#8fa1b5",
+      tabNote: m === "team" ? "Your own day \u2014 the same as everyone on the team sees" : "Approvals, entry and the pod",
+      onTabTeam: () => this.go("team"),
+      onTabTracker: () => this.go("tracker")
+    };
+  }
+}
+</script>
+</body>
+</html>

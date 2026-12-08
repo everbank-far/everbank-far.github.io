@@ -1,0 +1,4 @@
+src/
+private/
+*.json
+tools/
