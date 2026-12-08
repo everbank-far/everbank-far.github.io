@@ -112,14 +112,14 @@
       <sc-if value="{{ adminFootShow }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px; font-family:'Public Sans', sans-serif;">
           <sc-if value="{{ installShow }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ onInstallBuild }}" title="Project Director only. Pick the tracker file you downloaded: it is copied into the Submissions folder, checked, removed from Downloads, and everyone gets the Update box." style="width:100%; padding:7px 10px; border-radius:7px; border:1px solid rgba(201,161,90,0.45); background:transparent; text-align:left; cursor:pointer; font-size:11.5px; font-weight:600; color:#d9b877;" style-hover="background:rgba(201,161,90,0.12);">Install New Build</button>
+            <button onClick="{{ onInstallBuild }}" title="Project Director only. Pick the tracker file you downloaded: it is copied into the system, checked, removed from Downloads, and everyone gets the Update box." style="width:100%; padding:7px 10px; border-radius:7px; border:1px solid rgba(201,161,90,0.45); background:transparent; text-align:left; cursor:pointer; font-size:11.5px; font-weight:600; color:#d9b877;" style-hover="background:rgba(201,161,90,0.12);">Install New Build</button>
           </sc-if>
-          <button onClick="{{ onSnapshot }}" title="Project Director only. Saves one file into Downloads with the tracker's figures (codes removed) and every file in Submissions, to send for testing. Nothing in the shared folder changes." style="width:100%; padding:7px 10px; border-radius:7px; border:1px solid rgba(255,255,255,0.14); background:transparent; text-align:left; cursor:pointer; font-size:11.5px; font-weight:600; color:#b4c3d3;" style-hover="background:rgba(255,255,255,0.06);">Save Test Snapshot</button>
+          <button onClick="{{ onSnapshot }}" title="Project Director only. Saves one file into Downloads with the tracker's figures (codes removed) and every file in Submissions, to send for testing. Nothing in the system changes." style="width:100%; padding:7px 10px; border-radius:7px; border:1px solid rgba(255,255,255,0.14); background:transparent; text-align:left; cursor:pointer; font-size:11.5px; font-weight:600; color:#b4c3d3;" style-hover="background:rgba(255,255,255,0.06);">Save Test Snapshot</button>
           <sc-if value="{{ footNoteShow }}" hint-placeholder-val="{{ false }}">
             <div style="font-size:11px; line-height:1.5; color:#e6edf5; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:7px; padding:8px 10px; text-wrap:pretty;">{{ footNote }}</div>
           </sc-if>
           <sc-if value="{{ subsStuck }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ onRepickSubs }}" style="width:100%; padding:7px 10px; border-radius:7px; border:1px solid #d9b877; background:#d9b877; text-align:left; cursor:pointer; font-size:11.5px; font-weight:700; color:#16202e;">Pick the Submissions folder again</button>
+            <button onClick="{{ onRepickSubs }}" style="width:100%; padding:7px 10px; border-radius:7px; border:1px solid #d9b877; background:#d9b877; text-align:left; cursor:pointer; font-size:11.5px; font-weight:700; color:#16202e;">Pick the system again</button>
           </sc-if>
         </div>
       </sc-if>
@@ -242,7 +242,7 @@
     <sc-if value="{{ wbMissing }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; align-items:center; gap:10px; padding:9px 32px; background:#f7e4e4; border-bottom:1px solid #e0bcbc; font-size:12.5px; color:#8a2424;">
         <span style="width:7px; height:7px; border-radius:50%; background:#a03a3a;"></span>
-        <span>The alert history file has not loaded on this machine, so every production figure on screen is only what has been typed into the data file. Close the tab and open the tracker again from the OneDrive folder.</span>
+        <span>The alert history file has not loaded on this machine, so every production figure on screen is only what has been typed into the system. Close the tab and open the tracker again from the OneDrive folder.</span>
       </div>
     </sc-if>
     <sc-if value="{{ saveHeld }}" hint-placeholder-val="{{ false }}">
@@ -3659,6 +3659,22 @@
         </sc-if>
 
         <sc-if value="{{ setupFiles }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
+              <div style="padding:16px 22px; border-bottom:1px solid #d0dae7;">
+                <div style="font-size:14px; font-weight:600;">Where the data lives</div>
+              </div>
+              <div style="padding:16px 22px 20px; font-size:13px; color:#334155; line-height:1.7; display:flex; flex-direction:column; gap:10px;">
+                <div><strong style="font-weight:600;">Saved in the cloud, automatically.</strong> Grids, check-ins, logins, leave, comp-off and production are kept in the People Ops cloud database and saved a few seconds after every change. There is no data file or shared folder to look after any more.</div>
+                <div><strong style="font-weight:600;">Two people at once.</strong> If two people save at the same moment, the second save picks up the first one's changes and saves again, so nothing is overwritten.</div>
+                <div><strong style="font-weight:600;">History.</strong> An hourly copy of everything is kept for the last 400 hours of changes. If something needs to be put back to an earlier point, the Project Director can have that copy restored.</div>
+                <div><strong style="font-weight:600;">Your own copy.</strong> Download a copy below whenever you want one for your records. It is a snapshot only; changes are never made to it.</div>
+                <div><button onClick="{{ onDownloadCopy }}" style="border:1px solid #d5dde7; background:#fff; height:34px; padding:0 15px; border-radius:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:#334155;">Download a copy</button></div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ setupFilesOld }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex; flex-direction:column; gap:18px; max-width:980px;">
             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
               <div style="padding:14px 18px; border-bottom:1px solid #d0dae7;">
@@ -3667,8 +3683,8 @@
               </div>
               <div style="padding:13px 18px; font-size:12.5px; color:#4a5568; line-height:1.7;">
                 <div style="margin-bottom:8px;"><strong style="color:#334155; font-weight:600;">1. A dated copy every day.</strong> Each day the tracker saves, it also writes a full copy into the backup folder below and keeps the last 21. To go back: copy one out of that folder into People Ops, rename it <strong style="color:#334155; font-weight:600;">EverBank-People-Ops-data.json</strong>, then click Change data file in the header and pick it.</div>
-                <div style="margin-bottom:8px;"><strong style="color:#334155; font-weight:600;">2. OneDrive keeps deleted files.</strong> Right-click the People Ops folder in File Explorer and choose View online, then open the <strong style="color:#334155; font-weight:600;">Recycle bin</strong> on the left — anything deleted in the last 30 days is sitting there and can be restored. Right-clicking the data file online and choosing <strong style="color:#334155; font-weight:600;">Version history</strong> brings back an earlier version of the same file, even if it was emptied rather than deleted.</div>
-                <div><strong style="color:#334155; font-weight:600;">3. Submission slips are already safe.</strong> Once you bring in check-ins, logins, leave or comp-off requests, they live inside the data file. Deleting anything in Submissions after that loses nothing.</div>
+                <div style="margin-bottom:8px;"><strong style="color:#334155; font-weight:600;">2. OneDrive keeps deleted files.</strong> Right-click the People Ops folder in File Explorer and choose View online, then open the <strong style="color:#334155; font-weight:600;">Recycle bin</strong> on the left — anything deleted in the last 30 days is sitting there and can be restored. Right-clicking the system online and choosing <strong style="color:#334155; font-weight:600;">Version history</strong> brings back an earlier version of the same file, even if it was emptied rather than deleted.</div>
+                <div><strong style="color:#334155; font-weight:600;">3. Submission slips are already safe.</strong> Once you bring in check-ins, logins, leave or comp-off requests, they live inside the system. Deleting anything in Submissions after that loses nothing.</div>
               </div>
               <div style="margin:0 18px 16px; border:1px solid {{ vaultBr }}; background:{{ vaultBg }}; border-radius:11px; padding:13px 15px;">
                 <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">
@@ -3773,7 +3789,7 @@
             <sc-if value="{{ gateDirector }}" hint-placeholder-val="{{ false }}">
               <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
                 <div style="padding:14px 18px; border-bottom:1px solid #d0dae7; font-size:14px; font-weight:600;">Master passcode — the way back in</div>
-                <p style="margin:0; padding:13px 18px 0; font-size:12.5px; color:#4a5568; line-height:1.55; text-wrap:pretty;">This is the old whole-tracker passcode. If it was ever set and then forgotten, nobody has to be locked out: as Project Director you can read it here, type a new one over it, or take it away altogether so access is decided purely by each person's role. It lives in the shared data file, so whatever you do here holds on Vikash's machine too the next time it saves.</p>
+                <p style="margin:0; padding:13px 18px 0; font-size:12.5px; color:#4a5568; line-height:1.55; text-wrap:pretty;">This is the old whole-tracker passcode. If it was ever set and then forgotten, nobody has to be locked out: as Project Director you can read it here, type a new one over it, or take it away altogether so access is decided purely by each person's role. It lives in the system, so whatever you do here holds on Vikash's machine too the next time it saves.</p>
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:13px 18px 16px;">
                   <span style="font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600; letter-spacing:0.14em; color:#16202e; background:#eef4fa; border:1px solid #cfdcea; border-radius:7px; padding:4px 12px;">{{ gateCode }}</span>
                   <span style="font-family:'IBM Plex Mono', monospace; font-size:11px; color:{{ gateFg }};">{{ gateState }}</span>
@@ -3789,7 +3805,7 @@
             </sc-if>
             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
               <div style="padding:14px 18px; border-bottom:1px solid #d0dae7; font-size:14px; font-weight:600;">Who can open the tracker</div>
-              <p style="margin:0; padding:13px 18px 4px; font-size:12.5px; color:#4a5568; line-height:1.55; text-wrap:pretty;">Everyone on Users &amp; access can sign in. As Project Director you can read a code with Reveal and wipe it with Reset, so nobody is ever locked out — the codes sit in plain text inside the shared data file anyway, so this is convenience, not security. The Project Director can change everything; the Pod Lead sees it all and does the daily entry, but Setup, Holidays and Payout Approval stay read-only.</p>
+              <p style="margin:0; padding:13px 18px 4px; font-size:12.5px; color:#4a5568; line-height:1.55; text-wrap:pretty;">Everyone on Users &amp; access can sign in. As Project Director you can read a code with Reveal and wipe it with Reset, so nobody is ever locked out — the codes sit in plain text inside the system anyway, so this is convenience, not security. The Project Director can change everything; the Pod Lead sees it all and does the daily entry, but Setup, Holidays and Payout Approval stay read-only.</p>
               <sc-for list="{{ userRows }}" as="u" hint-placeholder-count="2">
                 <div style="display:flex; align-items:center; gap:10px; padding:10px 18px; border-top:1px solid #d5dfea;">
                   <div style="flex:1; min-width:0;">
@@ -3815,7 +3831,7 @@
             </div>
             <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; overflow:hidden;">
               <div style="padding:14px 18px; border-bottom:1px solid #d0dae7; font-size:14px; font-weight:600;">Check-in codes</div>
-              <p style="margin:0; padding:12px 18px 0; font-size:12.5px; color:#4a5568; line-height:1.55; text-wrap:pretty;">Each person picks their own 4-digit code the first time they sign in to Check-in. The code comes across with their first login of the day, so a person shows as Not set yet until they have logged in once from the shared folder. As Project Director you can read a code with Reveal and wipe it with Reset if someone forgets — they then pick a new one at their next sign-in.</p>
+              <p style="margin:0; padding:12px 18px 0; font-size:12.5px; color:#4a5568; line-height:1.55; text-wrap:pretty;">Each person picks their own 4-digit code the first time they sign in to Check-in. The code comes across with their first login of the day, so a person shows as Not set yet until they have logged in once from the system. As Project Director you can read a code with Reveal and wipe it with Reset if someone forgets — they then pick a new one at their next sign-in.</p>
               <sc-for list="{{ teamCodes }}" as="t" hint-placeholder-count="8">
                 <div style="display:flex; align-items:center; gap:10px; padding:9px 18px; border-bottom:1px solid #d5dfea;">
                   <span style="flex:1; font-size:12.5px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ t.name }}</span>
@@ -4842,7 +4858,7 @@
       <div style="width:100%; max-width:520px; background:#f8fafc; border-radius:12px; overflow:hidden; box-shadow:0 24px 60px rgba(5,12,20,0.45);">
         <div style="padding:20px 24px 16px; border-bottom:1px solid #d0dae7;">
           <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:#7d2b2b;">Nothing is being saved yet</div>
-          <div style="font-size:19px; font-weight:700; letter-spacing:-0.015em; margin-top:7px;">Attach the shared data file first</div>
+          <div style="font-size:19px; font-weight:700; letter-spacing:-0.015em; margin-top:7px;">Attach the system first</div>
         </div>
         <div style="padding:18px 24px 24px; display:flex; flex-direction:column; gap:15px;">
           <p style="margin:0; font-size:13px; color:#334155; line-height:1.65; text-wrap:pretty;">{{ gateText }}</p>
@@ -4950,10 +4966,10 @@
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
 /* ── Nothing about the team is written into this file ──────────────────────
    There is no roster here, no user list, no attendance and no holiday table.
-   The roster and the people who can sign in come out of the shared data file
+   The roster and the people who can sign in come out of the system
    (Setup → the team, Users & access); the holiday calendar out of
    holidays-2026.js; the queue list and EverBank's US reference dates out of
-   ops-config.js. If the data file has not been read, the tracker shows nothing
+   ops-config.js. If the system has not been read, the tracker shows nothing
    — there is no stand-in copy of anything to fall back on. */
 let _HOL_CACHE = null;
 function holidayList() {
@@ -5062,7 +5078,7 @@ function dow(y, m, d) { return new Date(y, m - 1, d).getDay(); }
    of them had not finished executing at the moment THIS script was parsed, the
    old `const PROD_RAW = window.__PROD_REAL || {}` froze an EMPTY workbook for
    the entire page load. The dashboard then showed only what had been typed or
-   approved into the data file — a number that climbs through the day as the
+   approved into the system — a number that climbs through the day as the
    team works (911 → 970 → 993) — instead of the full count, and a refresh that
    happened to win the race looked like a cure. That was the bug.
    Nothing is captured here now: every read asks the window, and the index is
@@ -5340,7 +5356,7 @@ const SESSION_KEY = "everbank-po-session-v1";
 // The project year is still Apr-Mar; only leave runs Jan-Dec.
 const CF_MAX = 5; // annual leave only, 5 days maximum, and only if it was left over last year
 /* The seed for the historical confirmation deadline. The live value lives in the
-   shared data file (state.cfUpto) and is set on Setup. */
+   system (state.cfUpto) and is set on Setup. */
 const CONFIRM_UPTO_DEFAULT = "2026-08-31";
 /* Stamped into the local snapshot. A snapshot written by a different build, or
    for a different data file, is discarded instead of being shown as data. */
@@ -5587,10 +5603,10 @@ class Component extends DCLogic {
     pinInput: "",
     pinInput2: "",
     pinError: "",
-    /* Boot starts masked. Nothing is usable until the data file on disk has
+    /* Boot starts masked. Nothing is usable until the system on disk has
        been read and parsed — that is what stopped the old values flashing up. */
     booting: true,
-    bootStage: "Looking for the shared data file\u2026",
+    bootStage: "Looking for the system\u2026",
     bootWarn: ""
   };
 
@@ -5834,7 +5850,7 @@ class Component extends DCLogic {
 
   /* Everything the team and the two of you have done, newest first. Nothing new
      is stored for this: it is read back out of the logins, submissions, leave,
-     encashments and confirmations already in the data file, so it is true for
+     encashments and confirmations already in the system, so it is true for
      history as well as for today. */
   activityFeed() {
     const st = this.state;
@@ -6019,7 +6035,7 @@ class Component extends DCLogic {
     return (u && (u.short || u.name)) || ("Emp " + id);
   }
 
-  /* Nobody is written into this build. An empty user list means the data file has
+  /* Nobody is written into this build. An empty user list means the system has
      never had anybody given access — the sign-in screen then asks the first person
      to claim the Project Director seat, and they set the rest up from Users & access. */
   firstRun() { return this.users().length === 0; }
@@ -6102,7 +6118,7 @@ class Component extends DCLogic {
         cleared: this.mergeStamps(s.cleared, { [key]: stamp }),
         reopened: this.mergeStamps(s.reopened, { [key]: stamp }),
         dirty: (s.dirty || 0) + 1,
-        note: who + "’s day on " + prettyDate(dateIso) + " is deleted out of the data file. Their check-in file drops the read-only mask within seconds and they can send that day again from scratch.",
+        note: who + "’s day on " + prettyDate(dateIso) + " is deleted out of the system. Their check-in file drops the read-only mask within seconds and they can send that day again from scratch.",
         audit: this.audited(s, "Approved day deleted and reopened", who + " (" + p.empId + ") · " + prettyDate(dateIso) + " · wiped by the Project Director · the day is open to the team again", chg)
       };
     });
@@ -6706,7 +6722,7 @@ class Component extends DCLogic {
     try {
       const hid = window.__poHandoff ? window.__poHandoff("tracker") : "";
       /* Came through the one sign-in screen: the ID and code typed there are
-         used as soon as the data file is read, so nobody types them twice. */
+         used as soon as the system is read, so nobody types them twice. */
       if (hid) { const hc = String(window.__poHandCode || ""); window.__poHandCode = ""; this.setState({ loginId: hid, loginCode: hc }); if (hc) this.autoSignIn = true; }
     } catch (e) {}
     this.loadViewPrefs();
@@ -6787,8 +6803,8 @@ class Component extends DCLogic {
   }
 
   /* ONE awaited boot cycle, in this order: the last-known local copy (painted
-     behind the mask, never shown on its own), then the Submissions folder
-     handle, then the data file itself — opened, read, parsed and verified.
+     behind the mask, never shown on its own), then the system
+     handle, then the system itself — opened, read, parsed and verified.
      Only then does the mask come down and the watchers start. This is what
      stops old placeholder figures flashing up and the "refresh a few times"
      habit: the interface cannot be touched before the file is in. */
@@ -6855,7 +6871,7 @@ class Component extends DCLogic {
        start. First record exactly what Edge answers for each saved handle, before
        anything asks, so the gate can show it (permDiag). Then, if the People Ops
        folder is already allowed but the separately saved file handle is not,
-       open the data file THROUGH the allowed folder instead of asking. */
+       open the system THROUGH the allowed folder instead of asking. */
     try {
       const t4 = p => Promise.race([p, new Promise(r => setTimeout(() => r("no answer"), 4000))]);
       const probe = async (h, lbl) => { if (!h) return null; const t0 = Date.now(); let q = "error"; try { q = await t4(h.queryPermission({ mode: "readwrite" })); } catch (e) { q = "error"; } return { lbl, name: h.name, q, ms: Date.now() - t0 }; };
@@ -7140,7 +7156,7 @@ class Component extends DCLogic {
   }
 
   /* The token is READ at boot and kept. It is never judged here: the user list
-     only exists once the data file has come across, so a boot-time match was
+     only exists once the system has come across, so a boot-time match was
      always false and the session was thrown away on every refresh. */
   restoreSession() {
     try {
@@ -7367,7 +7383,7 @@ class Component extends DCLogic {
   }
 
   /* ── Background sync, every 30 seconds ───────────────────────────────
-     Reads the data file whatever its timestamp claims, merges anything the
+     Reads the system whatever its timestamp claims, merges anything the
      other machine has written underneath our own edits and re-renders
      quietly. No banner, no refresh, nothing for anybody to click. */
   async bgSync() {
@@ -7401,7 +7417,7 @@ class Component extends DCLogic {
      has not been picked, or a copy sitting somewhere else. Read, back up,
      merge (main file wins), save, then remove the copy. */
   async mergeCopyByHand() {
-    if (!this.fileHandle) { this.setState({ note: "Attach the data file first." }); return; }
+    if (!this.fileHandle) { this.setState({ note: "Attach the system first." }); return; }
     let h = null;
     try {
       const picked = await window.showOpenFilePicker({ multiple: false, types: [{ description: "Duplicate data file", accept: { "application/json": [".json"] } }] });
@@ -7455,7 +7471,7 @@ class Component extends DCLogic {
     const say = m => { if (byHand) this.setState({ dupNote: m, dupFlash: "", dupPressed: true }); };
     if (this.folding && this.foldStart && Date.now() - this.foldStart > 60000) this.folding = false;
     if (this.folding) { say("Already checking the folder \u2014 give it a few seconds and press again."); return; }
-    if (!this.fileHandle || this.state.permGate) { say("Open the data file first."); return; }
+    if (!this.fileHandle || this.state.permGate) { say("Open the system first."); return; }
     if (!this.rootDir) { say("The People Ops folder is not picked on this computer, so the copies cannot be reached. Setup \u203a Files & backups \u203a pick the People Ops folder, then press again."); return; }
     if (!byHand && this.lastFold && Date.now() - this.lastFold < 120000) return;
     this.lastFold = Date.now();
@@ -7478,7 +7494,7 @@ class Component extends DCLogic {
       })(), 20, "Listing the People Ops folder");
       if (!mine) {
         this.folding = false;
-        this.setState({ dupFlash: "", dupNote: "The folder " + this.rootDir.name + " is not the one the data file sits in, so nothing was touched. Pick the People Ops folder that holds " + this.fileHandle.name + "." });
+        this.setState({ dupFlash: "", dupNote: "The folder " + this.rootDir.name + " is not the one the system sits in, so nothing was touched. Pick the People Ops folder that holds " + this.fileHandle.name + "." });
         return;
       }
       /* A look at the folder never changes the data by itself. The copies are
@@ -7840,7 +7856,7 @@ class Component extends DCLogic {
       });
       const h = picked[0];
       if (!/\.json$/i.test(String(h.name || ""))) {
-        this.setState({ note: h.name + " is not the data file. Pick EverBank-People-Ops-data.json in the People Ops folder \u2014 never the tracker .html.", bootFail: this.state.booting ? (h.name + " is not the data file. Pick EverBank-People-Ops-data.json in the People Ops folder.") : this.state.bootFail });
+        this.setState({ note: h.name + " is not the system. Pick EverBank-People-Ops-data.json in the People Ops folder \u2014 never the tracker .html.", bootFail: this.state.booting ? (h.name + " is not the system. Pick EverBank-People-Ops-data.json in the People Ops folder.") : this.state.bootFail });
         return;
       }
       this.fileHandle = h;
@@ -7863,7 +7879,7 @@ class Component extends DCLogic {
       return;
     }
     if (this.fileHandle && !/\.json$/i.test(String(this.fileHandle.name || ""))) {
-      if (!auto) this.setState({ note: "Not saved \u2014 the linked file " + this.fileHandle.name + " is not the data file." });
+      if (!auto) this.setState({ note: "Not saved \u2014 the linked file " + this.fileHandle.name + " is not the system." });
       return;
     }
     if (!this.fileHandle) {
@@ -10329,7 +10345,7 @@ class Component extends DCLogic {
      keep in step. Loaded on demand from the Reports screen; each file is read
      once and cached by name + modified time. */
   async mailLogLoad() {
-    if (!this.subsDir) { this.setState({ mlErr: "The Submissions folder is not picked on this computer." }); return; }
+    if (!this.subsDir) { this.setState({ mlErr: "The system is not picked on this computer." }); return; }
     this.setState({ mlBusy: true, mlErr: "" });
     try {
       const cap = (p, what) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(what + " did not answer")), 10000))]);
@@ -10697,7 +10713,7 @@ class Component extends DCLogic {
     try {
       if (this.subsDir) { const q = await this.subsDir.requestPermission({ mode: "readwrite" }); if (q !== "granted") throw new Error("No permission to write in Submissions"); }
       const dirs = await this.amDirs(true);
-      if (!dirs) throw new Error("The Submissions folder is not picked on this computer");
+      if (!dirs) throw new Error("The system is not picked on this computer");
       const cur = (await this.amReadCfg(dirs)) || {};
       const next = Object.assign({ daily: false, weekly: false }, cur);
       next[kind] = !cur[kind];
@@ -11091,7 +11107,7 @@ class Component extends DCLogic {
        refusal or a stall looked like "nothing happened". */
     const say = t => this.setState({ note: t, footNote: t });
     if (!this.isDirector()) { say("Only the Project Director can install a new build."); return; }
-    if (!this.subsDir) { say("Pick the Submissions folder first (Approvals \u2192 Bring in new check-ins), then try again."); return; }
+    if (!this.subsDir) { say("Pick the system first (Approvals \u2192 Bring in new check-ins), then try again."); return; }
     /* Build 63 — every file step gives up after 8 s with a message, instead of
        the button seeming to do nothing when Edge / OneDrive stops answering. */
     const cap = (p, what) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(what + " did not answer in 8 seconds \u2014 Edge or OneDrive is stuck. Close every Edge window (and Edge in the tray by the clock), check OneDrive is running, open the tracker again")), 8000))]);
@@ -11116,7 +11132,7 @@ class Component extends DCLogic {
       }
       say("Copying build " + num(b) + " into Submissions \u2026");
       const dq = await cap(this.subsDir.requestPermission({ mode: "readwrite" }), "Permission for Submissions").catch(e => { throw e; });
-      if (dq !== "granted") { say("Windows did not allow writing to the Submissions folder, so nothing changed. Press the button again and choose Allow."); return; }
+      if (dq !== "granted") { say("Windows did not allow writing to the system, so nothing changed. Press the button again and choose Allow."); return; }
       const data = await f.arrayBuffer();
       const th = await cap(this.subsDir.getFileHandle(TARGET, { create: true }), "Submissions");
       const w = await cap(th.createWritable(), "Writing into Submissions");
@@ -11141,7 +11157,7 @@ class Component extends DCLogic {
     } catch (e) {
       const stuck = /Submissions|did not answer/.test(String(e && e.message));
       if (stuck) this.setState({ subsStuck: true });
-      say("Could not install that file: " + (e && e.message || e) + ". Nothing in Submissions was changed." + (stuck ? " This computer's link to the Submissions folder is not answering \u2014 press \u201cPick the Submissions folder again\u201d below, choose People Ops \u203a Submissions, then Install New Build again." : ""));
+      say("Could not install that file: " + (e && e.message || e) + ". Nothing in Submissions was changed." + (stuck ? " This computer's link to the system is not answering \u2014 press \u201cPick the system again\u201d below, choose People Ops \u203a Submissions, then Install New Build again." : ""));
     }
   }
 
@@ -11150,7 +11166,7 @@ class Component extends DCLogic {
        OneDrive is stuck the snapshot still downloads, saying what was missed. */
     const files = {};
     const dir = this.subsDir;
-    let scanNote = dir ? "" : "Submissions folder not picked on this computer";
+    let scanNote = dir ? "" : "system not picked on this computer";
     this.setState({ note: "Saving the test snapshot \u2026 reading Submissions" });
     if (dir) {
       const t4 = (p, d) => Promise.race([p, new Promise(r => setTimeout(() => r(d), 4000))]);
@@ -11179,7 +11195,7 @@ class Component extends DCLogic {
     };
     const day = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
     this.download("People Ops Test Snapshot - " + day + " - " + buildStamp().toLowerCase().replace(/ \u00b7 .*/, "") + ".json", JSON.stringify(snap), "application/json");
-    const snapLine = "Test snapshot saved to Downloads (" + Object.keys(files).length + " files from Submissions" + (scanNote ? " \u2014 " + scanNote + (this.state.subsStuck ? ". Press \u201cPick the Submissions folder again\u201d below" : "") : "") + ").";
+    const snapLine = "Test snapshot saved to Downloads (" + Object.keys(files).length + " files from Submissions" + (scanNote ? " \u2014 " + scanNote + (this.state.subsStuck ? ". Press \u201cPick the system again\u201d below" : "") : "") + ").";
     this.setState({ footNote: snapLine, note: "Test snapshot saved to your Downloads folder (" + Object.keys(files).length + " files from Submissions inside" + (scanNote ? " \u2014 " + scanNote : "") + "). Drag it into the chat when you want the next build tested against it \u2014 send it to nobody else, it holds everybody's figures." });
   }
 
@@ -11338,7 +11354,7 @@ class Component extends DCLogic {
     return null;
   }
 
-  /* Logins sitting in the data file that belong to nobody on the roster. Said
+  /* Logins sitting in the system that belong to nobody on the roster. Said
      out loud on Summary rather than left to be discovered. */
   orphanLogins() {
     const dl = this.state.dayLogins || {};
@@ -13179,7 +13195,7 @@ class Component extends DCLogic {
 
   async publishProduction(quiet) {
     const dir = await this.ensureSubsDir();
-    if (!dir) { if (!quiet) this.setState({ note: "Pick the People Ops \u203a Submissions folder first \u2014 the button for that is on Approvals." }); return; }
+    if (!dir) { if (!quiet) this.setState({ note: "Pick the People Ops \u203a system first \u2014 the button for that is on Approvals." }); return; }
     const payload = { generated: new Date().toISOString(), months: {} };
     MONTHS.forEach(mo => {
       const nd = daysIn(mo.y, mo.m);
@@ -13240,7 +13256,7 @@ class Component extends DCLogic {
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
-    this.setState({ note: "Windows would not let the tracker write into " + dir.name + ", so production-status.json has been downloaded instead \u2014 drag it into the Submissions folder. It holds " + summary + "." });
+    this.setState({ note: "Windows would not let the tracker write into " + dir.name + ", so production-status.json has been downloaded instead \u2014 drag it into the system. It holds " + summary + "." });
   }
 
   async pickSubsFolder() {
@@ -13495,7 +13511,7 @@ class Component extends DCLogic {
   }
 
   /* Take a login back out: off the Summary, the attendance and shift the login
-     wrote cleared with it, the slip in the shared folder deleted, and the
+     wrote cleared with it, the slip in the system deleted, and the
      clearance remembered so the next folder scan does not put it back. */
   clearLogin(pi, dateIso) {
     const p = this.people()[pi];
@@ -13527,7 +13543,7 @@ class Component extends DCLogic {
       return {
         dayLogins: dl, cleared, edits, prod, dirty: (s.dirty || 0) + 1,
         mlRow: "", rowIn: "", rowOut: "",
-        note: (p.short || p.name) + "\u2019s login on " + prettyDate(dateIso) + " is wiped out of the data file" + (bits.length ? " \u2014 " + bits.join(", ") + " cleared with it." : ".") + " Their Check-in screen goes back to the Log in button, and neither a reload nor the other machine can bring it back.",
+        note: (p.short || p.name) + "\u2019s login on " + prettyDate(dateIso) + " is wiped out of the system" + (bits.length ? " \u2014 " + bits.join(", ") + " cleared with it." : ".") + " Their Check-in screen goes back to the Log in button, and neither a reload nor the other machine can bring it back.",
         audit: this.audited(s, "Login cleared", (p.short || p.name) + " (" + p.empId + ") \u00b7 " + prettyDate(dateIso) + (li ? " \u00b7 was in since " + t12(li.login) : "") + (bits.length ? " \u00b7 " + bits.join(", ") + " cleared" : ""),
           { before: li ? "In since " + t12(li.login) + (li.logout ? " \u2013 " + t12(li.logout) : "") + (li.shift ? " \u00b7 " + li.shift : "") : "logged in", after: "not logged in" })
       };
@@ -13612,7 +13628,7 @@ class Component extends DCLogic {
     if (!/^\d{4,6}$/.test(v)) { this.setState({ note: "The master passcode is 4 to 6 digits." }); return; }
     this.setState(s => ({
       pin: v, gateInput: "", gateShown: true, admin: true, dirty: (s.dirty || 0) + 1,
-      note: "Master passcode is now " + v + ". It is written into the shared data file, so it works on Vikash\u2019s machine as well.",
+      note: "Master passcode is now " + v + ". It is written into the system, so it works on Vikash\u2019s machine as well.",
       audit: this.audited(s, "Master passcode overridden", "set by the Project Director", { before: s.pin ? "a passcode was set" : "no passcode", after: "new passcode set" })
     }));
   }
@@ -13725,14 +13741,14 @@ class Component extends DCLogic {
     } catch (e) { return 0; }
     let n = 0;
     for (const name of gone) { try { await dir.removeEntry(name); n++; } catch (e) {} }
-    if (n) this.setState(s => ({ audit: this.audited(s, "Tidied the shared folder", n + " duplicate copy(ies) OneDrive made of the tracker's own files: " + gone.join(", ")) }));
+    if (n) this.setState(s => ({ audit: this.audited(s, "Tidied the system", n + " duplicate copy(ies) OneDrive made of the tracker's own files: " + gone.join(", ")) }));
     return n;
   }
 
   async scanLogins(quiet) {
     if (this.scanning) return;
     const dir = await this.ensureSubsDir();
-    if (!dir) { if (!quiet) this.setState({ note: "Pick the People Ops \u203a Submissions folder first \u2014 the button for that is on Approvals." }); return; }
+    if (!dir) { if (!quiet) this.setState({ note: "Pick the People Ops \u203a system first \u2014 the button for that is on Approvals." }); return; }
     this.scanning = true;
     await this.sweepStatusCopies(dir);
     const list = [], seen = [], bad = [], stale = [];
@@ -13775,7 +13791,7 @@ class Component extends DCLogic {
     });
     if (!quiet && !list.length) this.setState({ note: bad.length
       ? bad.length + " login file(s) are sitting in the folder and cannot be read: " + bad.map(b => b.name + " — " + b.why).join("; ") + ". Leave the tracker open, it keeps trying; if it does not clear, open File Explorer, right-click the People Ops folder and choose \u201cAlways keep on this device\u201d."
-      : "No login files in the shared folder. Nobody has pressed Log in since the last check." });
+      : "No login files in the system. Nobody has pressed Log in since the last check." });
   }
 
   importCheckinFiles(e) {
@@ -14796,7 +14812,7 @@ class Component extends DCLogic {
 
   async publishSchedule(quiet) {
     const dir = await this.ensureSubsDir();
-    if (!dir) { if (!quiet) this.setState({ note: "Pick the People Ops \u203a Submissions folder first \u2014 the button for that is on Approvals." }); return; }
+    if (!dir) { if (!quiet) this.setState({ note: "Pick the People Ops \u203a system first \u2014 the button for that is on Approvals." }); return; }
     const people = this.people().map((p, pi) => ({ empId: String(p.empId), name: p.short || p.name, short: p.short || p.name, fullName: p.name || p.short, location: p.location || "", joined: p.joined || "", status: p.status || "Active", lvOpen: this.cfOf(p), slOpen: 0, prodStart: p.prodStart || "", trainStart: p.trainStart || "", training: this.inTraining(pi, this.todayIso()) }));
     /* One status per person-day — and it is NOT "does the cell have a code in
        it". A day is approved only when its check-in was explicitly approved.
@@ -15937,7 +15953,7 @@ class Component extends DCLogic {
       checkin: ["Team", "Daily check-in", "Sign in with your employee ID and your own 4-digit code, then tell us how the day went. It goes to the Pod Lead for approval before it touches the sheets."],
       users: ["Access", "Users & access", "Who can open this tracker, what role they hold, and exactly which screens they can change. Roles set the defaults; anything you change here for one person overrides their role."],
       audit: ["Log", "Audit trail", "Every cell that was changed inside the tracker, with the old value, the new value and who typed it. For who did what \u2014 logins, submissions, leave \u2014 use the Activity log."],
-      activity: ["Log", "Activity log", "Who did what, and when: logins, days sent in, approvals, leave, comp-off and sign-offs. Nothing here is typed \u2014 it is read back out of the shared data file."],
+      activity: ["Log", "Activity log", "Who did what, and when: logins, days sent in, approvals, leave, comp-off and sign-offs. Nothing here is typed \u2014 it is read back out of the system."],
       signoff: ["Team", "Sign-off", "Set the stretch of dates the team has to check, set the date it is due by, push the date out when they need longer, and see exactly who has confirmed."],
       forecast: ["Reads only", "Forecast and cover", "Where the alert volume is heading, how many people each shift needs to clear it, and which days are short. A projection off the last eight weeks \u2014 it cannot know about a client push, so read it as a warning, not a promise."],
       patterns: ["Reads only", "Patterns", "Is the unsocial work shared evenly, and is anybody\u2019s leave falling into a shape worth a conversation. Read from the same cells as the sheets \u2014 nothing here is typed, and nothing here changes a balance or a payout."],
@@ -15959,7 +15975,7 @@ class Component extends DCLogic {
       footNote: this.state.footNote || "",
       subsStuck: this.isDirector() && !!this.state.subsStuck,
       onRepickSubs: async () => {
-        this.setState({ footNote: "Choose the Submissions folder (or People Ops) in the box that opens \u2026" });
+        this.setState({ footNote: "Choose the system (or People Ops) in the box that opens \u2026" });
         await this.pickSubsFolder();
         this.setState({ subsStuck: false, footNote: this.subsDir ? "Submissions picked again (" + this.subsDir.name + "). Press Install New Build again." : "No folder chosen." });
       },
@@ -15989,6 +16005,7 @@ class Component extends DCLogic {
       canCsv: ["revenue", "summary", "attendance", "shift", "overtime", "roster", "compoff", "client", "production", "proddash", "prodreport", "quality", "patterns", "forecast", "audit", "activity", "signoff"].indexOf(screen) >= 0,
       onExportCsv: () => this.exportSheet(),
       onExportJson: () => this.saveShared(),
+      onDownloadCopy: () => { this.download("EverBank-People-Ops-copy-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(this.payload(), null, 2), "application/json"); this.setState({ note: "A copy was downloaded to your Downloads folder. It is a snapshot only." }); },
       onImportJson: e => this.importJson(e),
       isSummary: screen === "summary",
       isGrid: ["attendance", "shift", "overtime", "roster"].indexOf(screen) >= 0,
@@ -16038,7 +16055,7 @@ class Component extends DCLogic {
           : "Point this at People Ops › Submissions once — after that it is one click.",
       /* Never a sign-in box while the mask is up. A slow OneDrive read holds
          “Opening …” instead of dropping the session on screen.
-         Nor before the data file is attached: every sign-in code lives INSIDE
+         Nor before the system is attached: every sign-in code lives INSIDE
          that file, so asking for one against a not-yet-loaded file checks it
          against an empty list and offers to set a new code for somebody who
          already has one. That is what a fresh machine (or an incognito window)
@@ -16087,7 +16104,7 @@ class Component extends DCLogic {
       loginTitle: this.firstRun() ? "Set up the tracker" : "People Ops Tracker",
       loginBlurb: this.firstRun()
         ? "This data file has nobody in it yet. Whoever signs in first becomes the Project Director and adds everybody else from Users & access — no names are built into this file."
-        : "Employee IDs and roles come out of the shared data file. The Project Director adds and removes people on Users & access.",
+        : "Employee IDs and roles come out of the system. The Project Director adds and removes people on Users & access.",
       loginErr: st.loginErr || "",
       hasLoginErr: !!st.loginErr,
       onLoginId: e => this.setState({ loginId: e.target.value.replace(/[^0-9]/g, "").slice(0, 6), loginErr: "" }),
@@ -16105,7 +16122,7 @@ class Component extends DCLogic {
         if (!fu) return "Nobody with employee ID " + fid + " has access to the tracker.";
         const fc = (st.logins || {})[fu.empId];
         if (!fc) return "No code is set for " + (fu.short || fu.name) + " yet. Type the code you want twice above and it will be saved.";
-        return "The code on file for " + (fu.short || fu.name) + " is " + fc + ". It sits in plain text inside the shared data file, so this is a reminder \u2014 it is not security.";
+        return "The code on file for " + (fu.short || fu.name) + " is " + fc + ". It sits in plain text inside the system, so this is a reminder \u2014 it is not security.";
       })(),
       codesDirector: this.isDirector(),
       gateDirector: this.isDirector(),
@@ -16167,7 +16184,7 @@ class Component extends DCLogic {
       pinTitle: st.pinDialog === "unlock" ? "Enter the admin passcode" : st.pinDialog === "change" ? "Change the admin passcode" : "Set an admin passcode",
       pinBlurb: st.pinDialog === "unlock"
         ? "Setup, Holidays and Payout Approval stay read-only until this matches."
-        : "4 to 6 digits. It is stored in the shared data file — click Save data afterwards so it sticks.",
+        : "4 to 6 digits. It is stored in the system — click Save data afterwards so it sticks.",
       pinValue: st.pinInput || "",
       pinValue2: st.pinInput2 || "",
       pinError: st.pinError || "",
@@ -16328,7 +16345,7 @@ class Component extends DCLogic {
       rootHead: st.rootFolder ? "Duplicate data files are watched for" : "Duplicate data files are not being watched for",
       rootBody: st.rootFolder
         ? "When both computers save at the same moment, OneDrive keeps both and names one EverBank-People-Ops-data-<computer name>.json. Every two minutes the tracker looks in " + st.rootFolder + " for those (and for \u201c(1)\u201d / \u201cCopy\u201d files) and lists them in an amber bar \u2014 it changes nothing by itself. Press Merge them now and it brings in anything only the copy has, keeps a copy in Backups, and deletes it. Where both files hold a figure, the main file's stays."
-        : "When both computers save at the same moment, OneDrive keeps both files and renames one. To have the tracker spot those and offer to fold them back in, pick the People Ops folder once \u2014 the one the data file sits in. This is per computer; Vikash picks it on his too.",
+        : "When both computers save at the same moment, OneDrive keeps both files and renames one. To have the tracker spot those and offer to fold them back in, pick the People Ops folder once \u2014 the one the system sits in. This is per computer; Vikash picks it on his too.",
       rootBg: st.rootFolder ? "#f2f7f4" : "#fdf9f2",
       rootBr: st.rootFolder ? "#bcd5c8" : "#ecd3ad",
       rootFg: st.rootFolder ? "#1f5f4f" : "#8a5a24",
@@ -16342,15 +16359,15 @@ class Component extends DCLogic {
       onCheckDups: () => this.foldInDuplicates(true),
       onForgetVault: () => this.forgetVaultFolder(),
       vaultOn: !!st.vaultFolder,
-      vaultHead: st.vaultFolder ? "Backups go to " + st.vaultFolder : "Backups are going into the shared folder",
+      vaultHead: st.vaultFolder ? "Backups go to " + st.vaultFolder : "Backups are going into the system",
       vaultTag: st.vaultFolder ? "Private" : "The team can reach them",
       vaultBg: st.vaultFolder ? "#f2f7f4" : "#fdf9f2",
       vaultBr: st.vaultFolder ? "#cfe0d8" : "#f0e2c8",
       vaultFg: st.vaultFolder ? "#1f5f4f" : "#8a5a24",
       vaultBtn: st.vaultFolder ? "Pick a different folder" : "Pick a private backup folder",
       vaultBody: st.vaultFolder
-        ? "Only this computer has a way into that folder \u2014 the check-in file the team runs cannot reach it, and nothing in there is listed anywhere in the shared folder. One thing to check once: the folder must sit OUTSIDE the shared People Ops folder. OneDrive shares a whole folder and everything under it, so a backup folder inside People Ops would be shared with the team no matter what it is called. Somewhere like Documents \\ People Ops backups is right."
-        : "Right now the daily copies land in People Ops \u203a Submissions \u203a Backups. Everybody who runs the check-in file has that folder open, so they can see the copies and delete them. Pick a folder outside the shared People Ops folder \u2014 Documents \\ People Ops backups, for instance \u2014 and the copies go there instead, where nobody else can see or touch them. Do this on each computer that runs the tracker; the choice is remembered on that computer, not in the data file.",
+        ? "Only this computer has a way into that folder \u2014 the check-in file the team runs cannot reach it, and nothing in there is listed anywhere in the system. One thing to check once: the folder must sit OUTSIDE the shared People Ops folder. OneDrive shares a whole folder and everything under it, so a backup folder inside People Ops would be shared with the team no matter what it is called. Somewhere like Documents \\ People Ops backups is right."
+        : "Right now the daily copies land in People Ops \u203a Submissions \u203a Backups. Everybody who runs the check-in file has that folder open, so they can see the copies and delete them. Pick a folder outside the shared People Ops folder \u2014 Documents \\ People Ops backups, for instance \u2014 and the copies go there instead, where nobody else can see or touch them. Do this on each computer that runs the tracker; the choice is remembered on that computer, not in the system.",
       backupLine: st.backupName
         ? "Last copy: " + st.backupName + (st.backupAt ? " at " + st.backupAt : "") + " \u00b7 " + (st.backupCount || 1) + " kept \u00b7 in " + (st.backupWhere || "Submissions \u203a Backups")
         : "No copy made in this session yet \u2014 one is written the first time the tracker saves today.",
@@ -16622,7 +16639,7 @@ class Component extends DCLogic {
         }
         out.rmStatus = "Reminders on since " + prettyDate(String(c.remindSince || "").slice(0, 10)) + ". Each person with anything pending gets one mail from EverBank FAR People Ops an hour after they log in and an hour before their shift ends, until it is cleared." + (st.rmLast ? " Last queued: " + st.rmLast + "." : "");
         const on = !!(c.daily || c.weekly);
-        out.amStatus = !this.subsDir ? "The Submissions folder is not picked on this computer, so this window cannot queue reports."
+        out.amStatus = !this.subsDir ? "The system is not picked on this computer, so this window cannot queue reports."
           : on ? "On since " + prettyDate(String(c.since || "").slice(0, 10)) + (c.by ? " (switched on by " + c.by + ")" : "") + ". Each report is queued in Submissions \u203a Outbox \u203a Ready and sent from EverBank FAR Reports within a few minutes, then moved to Sent."
           : "Off. Nothing is queued until you switch a report on.";
         out.amLast = st.amLastSent ? "Last sent: " + st.amLastSent : "";
@@ -17423,7 +17440,7 @@ class Component extends DCLogic {
       const orph = this.orphanLogins();
       out.orphanShow = orph.length > 0;
       out.orphanLine = orph.length
-        ? (orph.length === 1 ? "One login in the data file belongs to nobody on the roster: " : orph.length + " logins in the data file belong to nobody on the roster: ")
+        ? (orph.length === 1 ? "One login in the system belongs to nobody on the roster: " : orph.length + " logins in the system belong to nobody on the roster: ")
           + orph.map(o => o.label + ", last on " + prettyDate(o.last)).join("; ")
           + ". Add them in Setup with that employee id, or the id in their check-in file does not match the roster."
         : "";
@@ -17500,7 +17517,7 @@ class Component extends DCLogic {
         + (() => {
           const dl = st.dayLogins || {};
           const keys = Object.keys(dl).filter(k => String(k).slice(-10) === sumDay);
-          if (!keys.length) return " \u00b7 nothing stored in the data file for " + prettyDate(sumDay);
+          if (!keys.length) return " \u00b7 nothing stored in the system for " + prettyDate(sumDay);
           const hit = [], miss = [];
           keys.forEach(k => {
             const e = dl[k] || {};
@@ -17511,7 +17528,7 @@ class Component extends DCLogic {
             if (pi >= 0) hit.push((this.people()[pi].short || this.people()[pi].name) + " " + t12(e.login || ""));
             else miss.push("\u201c" + k + "\u201d" + (e.name ? " as " + e.name : ""));
           });
-          return " \u00b7 " + prettyDate(sumDay) + " in the data file: " + keys.length + " login(s)"
+          return " \u00b7 " + prettyDate(sumDay) + " in the system: " + keys.length + " login(s)"
             + (hit.length ? " \u00b7 on a roster row: " + hit.join(", ") : "")
             + (miss.length ? " \u00b7 REACHING NOBODY: " + miss.join(", ") + " \u2014 the employee id or name on the slip does not match any Setup row" : "");
         })()
@@ -17616,7 +17633,7 @@ class Component extends DCLogic {
 
     out.notConnected = !this.fileHandle || !!st.needPerm;
     out.notLinked = !st.hasFile && !out.notConnected;
-    out.connectLabel = this.fileHandle ? "Reconnect to the shared file" : "Pick the shared data file";
+    out.connectLabel = this.fileHandle ? "Reconnect to the shared file" : "Pick the system";
     out.connectText = this.fileHandle
       ? "This tracker knows which file it belongs to, but Windows needs one click to let it back in. Nothing is being saved until you do."
       : "This tracker is not attached to a data file yet. Pick EverBank-People-Ops-data.json once \u2014 after that it opens and saves by itself every time.";
@@ -17633,7 +17650,7 @@ class Component extends DCLogic {
       : "Everything the tracker holds lives in EverBank-People-Ops-data.json in your People Ops folder. Attach it once and it opens and saves by itself from then on \u2014 there is no Open a saved file to remember any more. Until it is attached, the tracker stays shut so nothing can be typed and lost.";
     out.gateAfter = this.currentUser()
       ? ""
-      : "Sign-in comes after this. Everybody's code is kept inside the data file, so the tracker has to read the file before it can check a code \u2014 attach it first and sign in with the code you already use.";
+      : "Sign-in comes after this. Everybody's code is kept inside the system, so the tracker has to read the file before it can check a code \u2014 attach it first and sign in with the code you already use.";
     out.gateAfterShow = !this.currentUser();
     out.gateHasUser = !!this.currentUser();
     out.gateWho = "Signed in as " + ((this.currentUser() || {}).name || "");
@@ -17642,7 +17659,7 @@ class Component extends DCLogic {
     {
       const found = (st.dupFound || []);
       out.dupFoundShow = !!st.user && !!this.fileHandle && found.length > 0 && st.dupNotNow !== found.join("|");
-      out.dupFoundLine = "OneDrive has left " + (found.length === 1 ? "an extra copy of the data file" : found.length + " extra copies of the data file") + " in People Ops: " + found.join(", ") + ". Nothing has been changed. Merge brings in anything only the copy has (where both hold a figure, the main file's stays), keeps the copy in Backups, then deletes it.";
+      out.dupFoundLine = "OneDrive has left " + (found.length === 1 ? "an extra copy of the system" : found.length + " extra copies of the system") + " in People Ops: " + found.join(", ") + ". Nothing has been changed. Merge brings in anything only the copy has (where both hold a figure, the main file's stays), keeps the copy in Backups, then deletes it.";
       out.onDupMergeNow = () => {
         /* Build 66 — permission is asked FIRST, inside the click. Asked after other
            awaits, the browser treats it as not coming from a click and refuses
@@ -17660,7 +17677,7 @@ class Component extends DCLogic {
           const dir = await window.showDirectoryPicker({ id: "po-root", mode: "readwrite" });
           let hasData = false, sub = null;
           try { await dir.getFileHandle(this.fileHandle ? this.fileHandle.name : "EverBank-People-Ops-data.json"); hasData = true; } catch (e) {}
-          if (!hasData) { this.setState({ dupNote: "\u201c" + dir.name + "\u201d does not hold " + (this.fileHandle ? this.fileHandle.name : "the data file") + ". Pick People Ops itself (not Submissions)." }); return; }
+          if (!hasData) { this.setState({ dupNote: "\u201c" + dir.name + "\u201d does not hold " + (this.fileHandle ? this.fileHandle.name : "the system") + ". Pick People Ops itself (not Submissions)." }); return; }
           this.rootDir = dir; poIdbSet("rootdir", dir).catch(() => {});
           try { sub = await dir.getDirectoryHandle("Submissions"); } catch (e) {}
           if (sub) { this.subsDir = sub; poIdbSet("subsdir", sub).catch(() => {}); }
@@ -17674,7 +17691,7 @@ class Component extends DCLogic {
       out.onDupNotNow = () => this.setState({ dupNotNow: found.join("|") });
       const sb = st.staleBuild;
       out.staleShow = !!sb;
-      out.staleLine = sb ? "This is an old copy of the tracker (build " + (this.myBuild() || "?") + "). A newer one, build " + sb.build + ", is in " + sb.where + " \u2014 so this copy has stopped saving and nothing typed here reaches the data file. Close this window and open the tracker from the Submissions folder." : "";
+      out.staleLine = sb ? "This is an old copy of the tracker (build " + (this.myBuild() || "?") + "). A newer one, build " + sb.build + ", is in " + sb.where + " \u2014 so this copy has stopped saving and nothing typed here reaches the system. Close this window and open the tracker from the system." : "";
       const va = this.viewAsUser();
       out.viewAsShow = !!va;
       out.viewAsLine = va ? "You are seeing the tracker as " + va.name + " (" + va.role + ") sees it \u2014 the same screens, the same sidebar. Everything is read-only while this is on, even where they could edit." : "";
@@ -17719,7 +17736,7 @@ class Component extends DCLogic {
     out.saveHeld = !!st.saveHold;
     out.saveHeldLine = st.saveHold || "";
     /* Loud, not silent: if the alert history is not in memory the figures on
-       screen are only what has been typed into the data file. */
+       screen are only what has been typed into the system. */
     out.wbMissing = !workbookReady();
 
     out.isUsers = screen === "users";
@@ -17994,7 +18011,7 @@ class Component extends DCLogic {
       out.sgHasHistory = out.sgHistory.length > 0;
     }
 
-    /* Who did what, read back out of the data file rather than logged
+    /* Who did what, read back out of the system rather than logged
        separately — so it is true for history as well as for today. */
     out.isActivity = screen === "activity";
     if (out.isActivity) {
@@ -20097,7 +20114,7 @@ class Component extends DCLogic {
       out.setupRates = tab === "rates";
       out.setupCodes = tab === "codes";
       out.setupFiles = tab === "files";
-      out.setupTabs = [["team", "Team & roster"], ["rates", "Rates & queues"], ["files", "Files & backups"], ["codes", "Codes & passcode"]].map(t => ({
+      out.setupTabs = [["team", "Team & roster"], ["rates", "Rates & queues"], ["files", "Data & history"], ["codes", "Codes & passcode"]].map(t => ({
         label: t[1],
         go: () => this.setState({ setupTab: t[0] }),
         bg: tab === t[0] ? "#1e293b" : "#ffffff",
@@ -20107,7 +20124,7 @@ class Component extends DCLogic {
       out.setupTabNote = tab === "team"
         ? "Names, IDs, locations and dates — everything the sheets read."
         : tab === "rates" ? "What each shift pays, and which alert queues are live."
-        : tab === "files" ? "Backups, duplicate data files and restore points — set once per computer, then left alone."
+        : tab === "files" ? "Where the data is kept, and the saved history."
           : "Who can open the tracker, their check-in codes, and the way back in.";
     }
     {
@@ -20266,7 +20283,7 @@ class Component extends DCLogic {
       if (r === "denied") { this.permGateOn("read"); return; }
       this.bootLoad(h);
     };
-    out.bootTitle = st.bootFail ? "Still reading the shared data file" : (st.permGate ? "Waiting for permission to the shared file" : "Loading the shared data file");
+    out.bootTitle = st.bootFail ? "Still reading the system" : (st.permGate ? "Waiting for permission to the shared file" : "Loading the system");
     out.bootBlurb = st.permGate
       ? "Windows asks again each time the browser is restarted. Press the green button, choose Allow on the box the browser shows, and the tracker opens straight into your real figures \u2014 no refresh."
       : "The tracker stays locked until every figure is in. Nothing you see before this finishes would be real, so there is nothing to refresh.";

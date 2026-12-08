@@ -144,11 +144,11 @@
       <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; max-width:520px;">
         <div style="padding:18px 22px 14px; border-bottom:1px solid #d0dae7;">
           <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:#7d2b2b;">Not connected</div>
-          <div style="font-size:18px; font-weight:700; letter-spacing:-0.015em; margin-top:7px;">Connect the shared folder first</div>
+          <div style="font-size:18px; font-weight:700; letter-spacing:-0.015em; margin-top:7px;">Connect the system first</div>
         </div>
         <div style="padding:16px 22px 22px; display:flex; flex-direction:column; gap:15px;">
-          <p style="margin:0; font-size:13px; color:#334155; line-height:1.65; text-wrap:pretty;">Your day goes straight into the People Ops › Submissions folder the Pod Lead shared with you. Pick that folder once — this computer remembers it after that. Until it is connected nothing can be sent, so nothing gets typed and lost.</p>
-          <button onClick="{{ onConnect }}" style="align-self:flex-start; border:1px solid #0E7490; background:#0E7490; height:42px; padding:0 20px; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#155E75;">Pick the shared folder</button>
+          <p style="margin:0; font-size:13px; color:#334155; line-height:1.65; text-wrap:pretty;">Your day goes straight into the People Ops › system the Pod Lead shared with you. Pick that folder once — this computer remembers it after that. Until it is connected nothing can be sent, so nothing gets typed and lost.</p>
+          <button onClick="{{ onConnect }}" style="align-self:flex-start; border:1px solid #0E7490; background:#0E7490; height:42px; padding:0 20px; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:700; color:#fff; white-space:nowrap;" style-hover="background:#155E75;">Pick the system</button>
           <div style="border-top:1px solid #cfd9e6; padding-top:14px; font-size:12px; color:#7a8697; line-height:1.6;">Open this file from the OneDrive folder itself, not from a preview window, or Windows will not offer the folder.</div>
         </div>
       </div>
@@ -1957,7 +1957,7 @@
           <span style="font-size:12.5px; color:#7f92a6; line-height:1.55; max-width:350px;">Windows asks again each time the browser is restarted. Press the green button, choose Allow, and your own live figures are what appears — there is nothing to refresh and nothing on this screen is out of date.</span>
         </div>
         <div style="width:100%; display:flex; flex-direction:column; gap:12px; border-top:1px solid #2b3f54; padding-top:20px;">
-          <button onClick="{{ onGrantPerm }}" style="border:1px solid #0E7490; background:#0E7490; height:46px; padding:0 20px; border-radius:9px; cursor:pointer; font-size:14px; font-weight:700; color:#ffffff;" style-hover="background:#25725e;">Give permission to the shared folder</button>
+          <button onClick="{{ onGrantPerm }}" style="border:1px solid #0E7490; background:#0E7490; height:46px; padding:0 20px; border-radius:9px; cursor:pointer; font-size:14px; font-weight:700; color:#ffffff;" style-hover="background:#25725e;">Give permission to the system</button>
           <button onClick="{{ onRepickFolder }}" style="border:1px solid #3d5470; background:transparent; height:40px; padding:0 16px; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#cfe0ee;" style-hover="border-color:#7fd0b8; color:#ffffff;">Pick the folder again</button>
           <sc-if value="{{ hasPermErr }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:12.5px; color:#f4b8b8; line-height:1.55; text-align:left; text-wrap:pretty;">{{ permErrText }}</span>
@@ -1974,7 +1974,7 @@
 /* ── Nothing about the team is written into this file ──────────────────────
    No roster, no employee IDs, no holiday table and no queue list. All of it is
    read out of schedule-status.json, which the Pod Lead's tracker publishes into
-   the shared folder, and the holiday calendar comes from holidays-2026.js. If
+   the system, and the holiday calendar comes from holidays-2026.js. If
    that file has not been read yet this screen stays masked and keeps asking —
    there is no stand-in copy of anything to show instead. */
 function holsFor(loc) {
@@ -2238,12 +2238,12 @@ class Component extends DCLogic {
         if (sess && sess.empId) { this.pendingSession = String(sess.empId); this.setState({ myId: String(sess.empId) }); setTimeout(() => this.readStatuses(), 0); }
       }
     } catch (e) {}
-    /* No cached figures are painted at boot any more. Until the shared folder
+    /* No cached figures are painted at boot any more. Until the system
        has actually been read, this screen shows nothing rather than something
        out of date — that was the toggling everybody kept seeing. */
     this.dirBoot = window.__poSupa
       ? window.__poSupa.ready.then(po => {
-          /* Web version: signed in by ID + code; the shared folder is the database. */
+          /* Web version: signed in by ID + code; the system is the database. */
           this.dir = po.subsDir;
           const me = String((po.member && po.member.emp_id) || "");
           const codes = Object.assign({}, this.state.codes || {});
@@ -2258,7 +2258,7 @@ class Component extends DCLogic {
           if (h) { this.dir = h; this.setState({ connected: true, folderName: h.name }); }
         }).catch(() => {});
     this.dirBoot.then(() => { if (this.dir) this.bootDir(); });
-    /* Live, not cached: the clock ticks every 10 s, the shared folder is re-read
+    /* Live, not cached: the clock ticks every 10 s, the system is re-read
        every 5 s, and again the instant this window is touched, focused, made
        visible or the connection comes back. */
     this.timer = setInterval(() => this.setState(s => ({ tick: s.tick + 1 })), 10000);
@@ -2362,7 +2362,7 @@ class Component extends DCLogic {
   }
 
   /* ── Authorisation pause ──────────────────────────────────────────────
-     Windows asks for the shared folder again after the browser restarts. Until
+     Windows asks for the system again after the browser restarts. Until
      it says granted this file shows nothing at all rather than a half-working
      screen with last week's figures on it. */
   async bootDir() {
@@ -2397,7 +2397,7 @@ class Component extends DCLogic {
     if (r === "granted") { this.grantedDir(); return; }
     this.setState({
       permStage: "Awaiting File System Permission \u2026",
-      permErr: "Windows has not allowed it yet. Press the green button and choose Allow on the small box the browser shows. If no box appears, use the second button and pick the People Ops \u203a Submissions folder again."
+      permErr: "Windows has not allowed it yet. Press the green button and choose Allow on the small box the browser shows. If no box appears, use the second button and pick the People Ops \u203a system again."
     });
   }
 
@@ -2478,7 +2478,7 @@ class Component extends DCLogic {
   }
 
   /* Same build check as the tracker: a newer copy of this file sitting in the
-     Submissions folder means this one is out of date. Slips still go (nothing
+     system means this one is out of date. Slips still go (nothing
      of anybody's day is held back) — the person is told to switch. */
   myBuild() {
     try { const m = document.querySelector('meta[name="po-build"]'); return m ? String(m.getAttribute("content") || "") : ""; } catch (e) { return ""; }
@@ -2593,7 +2593,7 @@ class Component extends DCLogic {
     if (!op || op.date !== today) await this.recoverLogin(dir, p, today, cl);
   }
 
-  /* The login in the shared folder is the real one. This computer's own memory
+  /* The login in the system is the real one. This computer's own memory
      of it can vanish (a restart after installing Citrix, a browser clean-up, the
      file opened from a different place), and the screen then asked for Log in
      again although the Pod Lead could see the stamp. So: no login remembered
@@ -2616,7 +2616,7 @@ class Component extends DCLogic {
     this.setState({
       open: { date: today, login: slip.login, shift: slip.shift || "", at: slip.at || new Date().toISOString(), stated: !!slip.stated, stamped: slip.stamped || "", statedWhy: slip.statedWhy || "", recovered: true },
       mode: "in", shift: slip.shift || this.state.shift || "", err: "",
-      noteBar: "You are still logged in from " + nice12(slip.login) + (slip.shift ? " on " + slip.shift : "") + " \u2014 picked up from the shared folder, because this computer had lost it (a restart can do that). Do not press Log in again. Carry on and send your numbers as usual."
+      noteBar: "You are still logged in from " + nice12(slip.login) + (slip.shift ? " on " + slip.shift : "") + " \u2014 picked up from the system, because this computer had lost it (a restart can do that). Do not press Log in again. Carry on and send your numbers as usual."
     });
     return true;
   }
@@ -2946,7 +2946,7 @@ class Component extends DCLogic {
     if (delivered) this.setState(s => ({ outbox: (s.outbox || []).filter(x => !(x.empId === slip.empId && x.date === slip.date && x.login === slip.login)) }));
     else { this.holdLogin(slip); this.armOutbox(); }
     this.setState({ noteBar: delivered
-      ? "You are logged in at " + nice12(t) + " on " + shift + ", and your login is in the shared folder — the Pod Lead sees it within seconds. Come back this evening with your numbers."
+      ? "You are logged in at " + nice12(t) + " on " + shift + ", and your login is in the system — the Pod Lead sees it within seconds. Come back this evening with your numbers."
       : "You are logged in at " + nice12(t) + " on " + shift + ". The shared folder is slow right now, so your login is held on this computer and goes across by itself \u2014 the time stays " + nice12(t) + ". Carry on working; do NOT press Log in again or type the time in by hand." });
     if (delivered) this.readStatuses();
     this.askOwedAfterLogin(t);
@@ -3035,7 +3035,7 @@ class Component extends DCLogic {
     this._rdBusy = false;
     if (n) this.setState(s => ({ myRedeems: (s.myRedeems || []).map(x => lost.some(y => y.id === x.id) ? Object.assign({}, x, { resentAt: new Date().toISOString() }) : x) }));
     if (byHand || n) this.setState({ noteBar: n
-      ? "Your comp-off cash request is in the Submissions folder now (" + n + "). It shows in the tracker once somebody presses Bring in new check-ins there (Approvals). The Project Director then approves it."
+      ? "Your comp-off cash request is in the system now (" + n + "). It shows in the tracker once somebody presses Bring in new check-ins there (Approvals). The Project Director then approves it."
       : "The shared folder would not take it. Check OneDrive says Up to date, then press Send it again." });
   }
 
@@ -3585,7 +3585,7 @@ class Component extends DCLogic {
       open: null, mode: "done", alerts: "", note: "", q: {}, qc: "", oAsg: "", oInt: "", oMgmt: "", dq: [], sy: [], draftAt: "", trLearn: "", trNotes: "", trChall: "", hlAsk: false, hlPick: "", hpPick: "", soErr: "", outHeld: null, owedAsk: false, owedStash: null,
       noteBar: stamped
         ? "Logged out at " + nice12(outT) + ". Your times \u2014 " + nice12(st.open.login) + " to " + nice12(outT) + " \u2014 are already on the Pod Lead\u2019s screen; times do not wait for approval. The alerts you sent are with him to approve."
-        : "Logged out at " + nice12(outT) + ". Your numbers were sent, but the shared folder did not take the logout time \u2014 check the OneDrive icon says Up to date. The Pod Lead can enter the time by hand if it does not appear."
+        : "Logged out at " + nice12(outT) + ". Your numbers were sent, but the system did not take the logout time \u2014 check the OneDrive icon says Up to date. The Pod Lead can enter the time by hand if it does not appear."
     });
   }
 
@@ -4100,8 +4100,8 @@ class Component extends DCLogic {
     const st = this.state;
     const sc = st.sched;
     const why = st.schedWhy === "notconnected"
-      ? "The roster comes from the shared People Ops folder. Click Connect once at the bottom of this page and pick the Submissions folder the Pod Lead shared."
-      : "No schedule file was found in the folder this file is connected to" + (st.folderName ? " (" + st.folderName + ")" : "") + ". Ask the Pod Lead to click Publish to team in the tracker \u2014 that writes schedule-status.json.";
+      ? "The roster comes from the shared People Ops folder. Click Connect once at the bottom of this page and pick the system the Pod Lead shared."
+      : "No schedule has come across yet" + (st.folderName ? " (" + st.folderName + ")" : "") + ". Ask the Pod Lead to click Publish to team in the tracker \u2014 that writes schedule-status.json.";
     if (!sc || !sc.months || !Object.keys(sc.months).length) {
       return { schedHas: false, schedNone: true, schedWhyText: why, schedCols: [], schedRows: [], schedLegend: [], schedTally: { PL: 0, SL: 0, UPL: 0 } };
     }
@@ -5093,7 +5093,7 @@ class Component extends DCLogic {
       lvTeamNone: teamList.length === 0,
       lvTeamNoneText: (st.sched && st.sched.leave)
         ? "Nobody has leave planned at the moment."
-        : "The team's leave list comes across with the schedule from the shared folder. Connect the folder below, or ask the Pod Lead to publish once.",
+        : "The team's leave list comes across with the schedule from the system. Connect the folder below, or ask the Pod Lead to publish once.",
       onLvRefresh: () => { this.readLeaveStatuses(); this.readSchedule(); }
     };
   }
@@ -5327,7 +5327,7 @@ class Component extends DCLogic {
       permStage: st.permStage || "Awaiting File System Permission \u2026",
       permErrText: st.permErr || "",
       hasPermErr: !!st.permErr,
-      permFolder: st.folderName || "the shared folder",
+      permFolder: st.folderName || "the system",
       onGrantPerm: () => this.askDirPerm(),
       onRepickFolder: () => this.connect(),
       tabMine: st.tab === "mine",
@@ -5446,7 +5446,7 @@ class Component extends DCLogic {
       vcConfirmBtn: st.confirmBusy ? "Sending\u2026" : "Everything is Accurate \u2014 Confirm Data",
       vcFlagBtn: st.vcBusy ? "Sending\u2026" : "Send this to the Pod Lead",
       freshLine: st.reading
-        ? "Fetching the latest figures from the shared folder\u2026 OneDrive can take a few seconds the first time."
+        ? "Fetching your latest figures\u2026"
         : st.readFail
           ? st.readFail + " Showing what last came across" + (st.prodAt ? " at " + new Date(st.prodAt).toLocaleString([], { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "") + "."
           : (st.prodAt || st.schedAt)
@@ -5621,11 +5621,11 @@ class Component extends DCLogic {
          was sitting on top of the Allow button (z-index 95), so the person saw
          a spinner counting attempts forever with no way to answer. */
       gateRoster: (st.connected || !this.supported()) && !this.rosterReady() && !st.permGate && !(!signedIn && this.staffMachine()),
-      rosterStage: (st.reading ? "Reading schedule-status.json \u2026" : (st.readFail ? "OneDrive has not handed the file over yet \u2014 asking again \u2026" : "Waiting for the shared folder \u2026"))
+      rosterStage: (st.reading ? "Reading schedule-status.json \u2026" : (st.readFail ? "OneDrive has not handed the file over yet \u2014 asking again \u2026" : "Waiting for the system \u2026"))
         + (st.rosterTries ? "  \u00b7  attempt " + st.rosterTries + " \u00b7 " + (st.rosterSecs || 0) + "s" : ""),
       rosterWhy: this.supported()
         ? "Everything on this screen \u2014 your name, your shift, your figures \u2014 comes out of the file the Pod Lead publishes into People Ops \u203a Submissions. Nothing is stored in this page, so until that file has been read there is nothing real to show. It is being asked for again every second; leave it open."
-        : "This browser cannot open the shared folder by itself, so the team file cannot be read. Open this file in Edge or Chrome from the OneDrive folder.",
+        : "This browser cannot open the system by itself, so the team file cannot be read. Open this file in Edge or Chrome from the OneDrive folder.",
       onRosterRetry: () => { this.askDirPerm(); this.readSchedule(); this.readStatuses(); },
       working: signedIn && this.rosterReady(),
       who: me ? me.name : "",
@@ -5688,7 +5688,7 @@ class Component extends DCLogic {
       headTitle: (window.__poSwitch && !this.state.myId) ? "People Ops" : "Daily check-in",
       onOpenTracker: () => window.__poSwitch && window.__poSwitch("tracker", (st.id || "").trim()),
       staleShow: !!st.staleBuild,
-      staleLine: st.staleBuild ? "This is an old copy of the file (build " + (this.myBuild() || "?") + "). A newer one, build " + st.staleBuild.build + ", is in the Submissions folder as " + st.staleBuild.where + ". Your entries still go across from here, but close this window and open that one." : "",
+      staleLine: st.staleBuild ? "This is an old copy of the file (build " + (this.myBuild() || "?") + "). A newer one, build " + st.staleBuild.build + ", is in the system as " + st.staleBuild.where + ". Your entries still go across from here, but close this window and open that one." : "",
       canReset: !!match && !!(st.codes || {})[String(match.empId)] && !st.resetAsk,
       resetAsk: !!st.resetAsk,
       onResetAsk: () => this.setState({ resetAsk: true, err: "" }),
@@ -5747,7 +5747,7 @@ class Component extends DCLogic {
       onFixSave: () => this.restateLogin(),
       outboxShow: (st.outbox || []).some(x => Date.now() - Date.parse(x.heldFrom || x.at || 0) > 45000),
       outboxLine: (st.outbox || []).length
-        ? "Your login of " + nice12(st.outbox[0].login) + " on " + prettyDate(st.outbox[0].date) + " has not reached the Pod Lead yet — it is held on this computer with that time on it and goes across on its own as soon as the shared folder answers. Nothing is lost."
+        ? "Your login of " + nice12(st.outbox[0].login) + " on " + prettyDate(st.outbox[0].date) + " has not reached the Pod Lead yet — it is held on this computer with that time on it and goes across on its own as soon as the system answers. Nothing is lost."
         : "",
       onOutboxSend: () => this.flushOutbox(true),
       elapsed,
@@ -6035,7 +6035,7 @@ class Component extends DCLogic {
       onRefresh: () => this.readStatuses(),
       connected: st.connected,
       showConnect: !st.connected,
-      connectText: "One-time step: click Connect once and pick the People Ops › Submissions folder that the Pod Lead shared. Until you do, each check-in downloads as a file instead.",
+      connectText: "One-time step: click Connect once and pick the People Ops › system that the Pod Lead shared. Until you do, each check-in downloads as a file instead.",
       onRefreshProd: () => this.readStatuses(),
       onReconnect: () => this.connect(),
       folderLine: st.folderName ? "Folder: " + st.folderName + (st.prodAt ? " \u00b7 figures published " + new Date(st.prodAt).toLocaleDateString() + " " + new Date(st.prodAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }) : "") : "No folder connected on this computer yet.",
@@ -6050,8 +6050,8 @@ class Component extends DCLogic {
     if (!me) return off;
     if (!ps || !ps.months) {
       off.noProdText = st.prodWhy === "notconnected"
-        ? "Your production figures live in the shared People Ops folder. Click Connect once below and pick the Submissions folder the Pod Lead shared \u2014 then they show up here."
-        : "No production figures were found in the folder this file is connected to" + (st.folderName ? " (" + st.folderName + ")" : "") + ". It has to be the same Submissions folder the tracker publishes into \u2014 reconnect below if that is the wrong one, or ask the Pod Lead to click Publish to team.";
+        ? "Your production figures live in the shared People Ops folder. Click Connect once below and pick the system the Pod Lead shared \u2014 then they show up here."
+        : "No production figures have come across yet" + (st.folderName ? " (" + st.folderName + ")" : "") + ". It has to be the same system the tracker publishes into \u2014 reconnect below if that is the wrong one, or ask the Pod Lead to click Publish to team.";
       return off;
     }
     const keys = Object.keys(ps.months).filter(k => (ps.months[k].people || {})[me.empId]).sort();
