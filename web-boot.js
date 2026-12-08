@@ -87,9 +87,9 @@
   });
 
   function askEmail(msg) {
-    show('<h1>Sign in</h1><p>Use your Protiviti e-mail. We send a 6-digit code, no password needed.</p>' +
+    show('<h1>Sign in</h1><p>Use your Protiviti e-mail. We send you a sign-in link — no password needed.</p>' +
       '<input id="swd-email" type="email" autocomplete="email" placeholder="name' + DOMAIN + '">' +
-      '<button id="swd-send">Send me a code</button><div class="err" id="swd-err">' + esc(msg || "") + '</div>' +
+      '<button id="swd-send">Send me the sign-in link</button><div class="err" id="swd-err">' + esc(msg || "") + '</div>' +
       '<div class="foot">You stay signed in on this device until you sign out.</div>');
     var inp = $("swd-email"), btn = $("swd-send");
     try { inp.value = localStorage.getItem("swd-last-email") || ""; } catch (e) {}
@@ -102,9 +102,9 @@
       sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } })
         .then(function (r) {
           if (r.error) {
-            btn.disabled = false; btn.textContent = "Send me a code";
+            btn.disabled = false; btn.textContent = "Send me the sign-in link";
             $("swd-err").textContent = /rate|limit|seconds/i.test(r.error.message)
-              ? "Too many codes sent just now. Wait a minute and try again, or use the last code you received."
+              ? "Too many sign-in e-mails sent just now. Wait a few minutes, or use the link in the last e-mail you received."
               : r.error.message;
             return;
           }
