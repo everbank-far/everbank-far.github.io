@@ -86,61 +86,91 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "swd-everbank-auth" }
   });
 
-  function askEmail(msg) {
-    show('<h1>Sign in</h1><p>Use your Protiviti e-mail. We send you a sign-in link — no password needed.</p>' +
-      '<input id="swd-email" type="email" autocomplete="email" placeholder="name' + DOMAIN + '">' +
-      '<button id="swd-send">Send me the sign-in link</button><div class="err" id="swd-err">' + esc(msg || "") + '</div>' +
+  /* Everyone signs in with employee ID + code. The browser holds an
+     anonymous session; code_sign_in binds it to the employee. */
+  function ensureAnon() {
+    return sb.auth.getSession().then(function (r) {
+      if (r.data && r.data.session) return r.data.session;
+      return sb.auth.signInAnonymously().then(function (a) {
+        if (a.error) throw new Error(a.error.message);
+        return a.data.session;
+      });
+    });
+  }
+
+  function askId(msg) {
+    show('<h1>Sign in</h1><p>Your employee ID and your code — the same as in the check-in.</p>' +
+      '<input id="swd-id" inputmode="numeric" autocomplete="username" placeholder="Employee ID">' +
+      '<button id="swd-next">Next</button><div class="err" id="swd-err">' + esc(msg || "") + '</div>' +
       '<div class="foot">You stay signed in on this device until you sign out.</div>');
-    var inp = $("swd-email"), btn = $("swd-send");
-    try { inp.value = localStorage.getItem("swd-last-email") || ""; } catch (e) {}
+    var inp = $("swd-id"), btn = $("swd-next");
+    try { inp.value = localStorage.getItem("swd-last-id") || ""; } catch (e) {}
     inp.focus();
     var go = function () {
-      var email = String(inp.value || "").trim().toLowerCase();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("swd-err").textContent = "Type your full e-mail address."; return; }
-      if (email.slice(-DOMAIN.length) !== DOMAIN) { $("swd-err").textContent = "Use your " + DOMAIN + " address."; return; }
-      btn.disabled = true; btn.textContent = "Sending…";
-      sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } })
-        .then(function (r) {
-          if (r.error) {
-            btn.disabled = false; btn.textContent = "Send me the sign-in link";
-            $("swd-err").textContent = /rate|limit|seconds/i.test(r.error.message)
-              ? "Too many sign-in e-mails sent just now. Wait a few minutes, or use the link in the last e-mail you received."
-              : r.error.message;
-            return;
-          }
-          try { localStorage.setItem("swd-last-email", email); } catch (e) {}
-          askCode(email);
-        });
+      var id = String(inp.value || "").replace(/\D/g, "");
+      if (id.length < 4) { $("swd-err").textContent = "Type your employee ID."; return; }
+      btn.disabled = true; btn.textContent = "Checking…";
+      ensureAnon().then(function () { return sb.rpc("code_status", { p_emp: id }); }).then(function (r) {
+        btn.disabled = false; btn.textContent = "Next";
+        if (r.error) { $("swd-err").textContent = r.error.message; return; }
+        var d = r.data || {};
+        if (!d.known) { $("swd-err").textContent = "No one on the team has that ID. Check it with your Pod Lead."; return; }
+        try { localStorage.setItem("swd-last-id", id); } catch (e) {}
+        askCode(id, d);
+      }).catch(function (e) { btn.disabled = false; btn.textContent = "Next"; $("swd-err").textContent = (e && e.message) || "Could not reach the server."; });
     };
     btn.onclick = go;
     inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
   }
 
-  function askCode(email, msg) {
-    show('<h1>Check your e-mail</h1><p>We sent a sign-in e-mail to <b>' + esc(email) + '</b> (from Supabase Auth). It can take a minute; look in Junk too.</p>' +
-      '<p><b>Click the link in that e-mail.</b> If it opens in another tab, this page signs you in by itself.</p>' +
-      '<p style="margin-bottom:8px">If the e-mail shows a 6-digit code instead, type it here:</p>' +
-      '<input id="swd-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••">' +
-      '<button id="swd-verify">Sign in with the code</button><button class="link" id="swd-back">Use a different e-mail or send again</button>' +
-      '<div class="err" id="swd-err">' + esc(msg || "") + '</div>');
-    var inp = $("swd-code"), btn = $("swd-verify");
+  function askCode(id, d, msg) {
+    var first = !d.has_code && !d.tracker;
+    var len = d.tracker ? "4 to 6" : "4";
+    show('<h1>' + (first ? "Pick your code" : "Hello " + esc(String(d.name || "").split(" ")[0])) + '</h1>' +
+      '<p>' + (first ? "First time here. Pick a " + len + "-digit code; you will use it every time you sign in." : "Type your code.") + '</p>' +
+      '<input id="swd-code" class="code" type="password" inputmode="numeric" autocomplete="' + (first ? "new-password" : "current-password") + '" maxlength="6" placeholder="Code">' +
+      (first ? '<input id="swd-code2" class="code" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="Again" style="margin-top:10px">' : '') +
+      '<button id="swd-go">Sign in</button><button class="link" id="swd-back">Not you? Use another ID</button>' +
+      '<div class="err" id="swd-err">' + esc(msg || "") + '</div>' +
+      (first ? '' : '<div class="foot">Forgot it? Ask the Pod Lead to reset your code.</div>'));
+    var c1 = $("swd-code"), c2 = $("swd-code2"), btn = $("swd-go");
+    c1.focus();
     var go = function () {
-      var code = String(inp.value || "").replace(/\D/g, "");
-      if (code.length < 6) { $("swd-err").textContent = "Type the code from the e-mail, or click the link in it."; return; }
-      btn.disabled = true; btn.textContent = "Checking…";
-      sb.auth.verifyOtp({ email: email, token: code, type: "email" }).then(function (r) {
-        if (r.error) { btn.disabled = false; btn.textContent = "Sign in with the code"; $("swd-err").textContent = "That code did not work. Click the link in the e-mail, or go back and send a new one."; return; }
-        afterSignIn(r.data.session);
-      });
+      var a = String(c1.value || "").replace(/\D/g, ""), b = c2 ? String(c2.value || "").replace(/\D/g, "") : null;
+      if (first) {
+        if (!(d.tracker ? /^[0-9]{4,6}$/ : /^[0-9]{4}$/).test(a)) { $("swd-err").textContent = "Pick a " + len + "-digit code."; return; }
+        if (a !== b) { $("swd-err").textContent = "The two codes do not match."; return; }
+      } else if (a.length < 4) { $("swd-err").textContent = "Type your code."; return; }
+      btn.disabled = true; btn.textContent = "Signing in…";
+      ensureAnon().then(function () { return sb.rpc("code_sign_in", { p_emp: id, p_code: a, p_code2: first ? b : null }); }).then(function (r) {
+        btn.disabled = false; btn.textContent = "Sign in";
+        if (r.error) { $("swd-err").textContent = r.error.message; return; }
+        var x = r.data || {};
+        if (!x.ok) {
+          $("swd-err").textContent = x.why === "wrong" ? "That code is not right." :
+            x.why === "no_pin" ? "Your tracker PIN has not reached the web version yet. The Project Director opens the web tracker once to bring it across." :
+            x.why === "locked" ? "Too many wrong codes. Try again in 15 minutes, or ask the Pod Lead." :
+            x.why === "set" ? "Pick a " + len + "-digit code and type it twice." : "That did not work.";
+          if (c1) { c1.value = ""; c1.focus(); }
+          return;
+        }
+        try { localStorage.setItem("swd-code-" + x.emp_id, a); } catch (e) {}
+        afterSignIn();
+      }).catch(function (e) { btn.disabled = false; btn.textContent = "Sign in"; $("swd-err").textContent = (e && e.message) || "Could not reach the server."; });
     };
     btn.onclick = go;
-    inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
-    $("swd-back").onclick = function () { askEmail(); };
+    c1.onkeydown = function (e) { if (e.key === "Enter") { if (c2) c2.focus(); else go(); } };
+    if (c2) c2.onkeydown = function (e) { if (e.key === "Enter") go(); };
+    $("swd-back").onclick = function () { askId(); };
   }
 
   function signOut() {
-    try { localStorage.removeItem("everbank-po-session-v1"); } catch (e) {}
-    return sb.auth.signOut().then(function () { location.reload(); });
+    try {
+      ["everbank-po-session-v1", "everbank-checkin-session-v1", "everbank-po-staff-v1", "everbank-po-mode-v1"].forEach(function (k) { localStorage.removeItem(k); });
+      if (po.member) localStorage.removeItem("swd-code-" + po.member.emp_id);
+    } catch (e) {}
+    return sb.rpc("code_sign_out").then(function () { return sb.auth.signOut(); }, function () { return sb.auth.signOut(); })
+      .then(function () { location.href = location.pathname; });
   }
 
   /* ── Gzip, so each save and read moves ~250 KB instead of ~2.4 MB ─────── */
@@ -237,32 +267,27 @@
     try { (0, eval)(content + "\n//# sourceURL=db/" + name); } catch (e) { console.error("[web] asset " + name + " failed", e); }
   }
 
-  function afterSignIn(session) {
-    if (!session) { askEmail(); return; }
-    var email = String(session.user.email || "").toLowerCase();
-    if (po.email === email && (po.member || po.opening)) return;
-    po.email = email; po.opening = true;
+  function afterSignIn() {
+    if (po.opening) return;
+    po.opening = true;
     if (/access_token|refresh_token|type=magiclink|type=signup/.test(location.hash)) {
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     }
-    busy("Opening the tracker…");
-    sb.from("members").select("email,emp_id,name,role,tracker").eq("email", email).maybeSingle().then(function (r) {
+    busy("Opening…");
+    sb.rpc("whoami").then(function (r) {
       var m = r.data;
-      if (r.error || !m || !m.tracker) {
-        show('<h1>No access yet</h1><p><b>' + esc(email) + '</b> is signed in, but is not on the tracker list. Ask the Project Director to add you.</p>' +
-          '<p>Team check-ins still use the tracker file for now.</p><button id="swd-out">Sign out</button>');
-        $("swd-out").onclick = signOut;
-        return;
-      }
+      if (r.error || !m || !m.emp_id) { po.opening = false; askId(); return; }
       po.member = m;
+      po.email = m.via === "email" ? "e-mail" : "";
+      try { po.code = localStorage.getItem("swd-code-" + m.emp_id) || ""; } catch (e) { po.code = ""; }
       var director = m.role === "Project Director" || m.role === "Project MD";
-      return Promise.all([
-        sb.from("assets").select("name,content"),
-        readMeta()
-      ]).then(function (res) {
-        var assets = (res[0].data || []);
+      po.subsDir = makeDir("", "Submissions");
+      if (!m.tracker) { po.startMode = "team"; return start2(); }
+      var stored = ""; try { stored = localStorage.getItem("everbank-po-mode-v1") || ""; } catch (e) {}
+      po.startMode = stored === "team" ? "team" : "tracker";
+      return Promise.all([sb.from("assets").select("name,content"), readMeta()]).then(function (res) {
         var byName = {};
-        assets.forEach(function (a) { byName[a.name] = a.content; });
+        (res[0].data || []).forEach(function (a) { byName[a.name] = a.content; });
         po.testMode = String(byName["mode"] || "test").trim() !== "live";
         var empty = !res[1].version;
         var missing = !byName["production-data.js"];
@@ -274,23 +299,193 @@
           return;
         }
         ["email-seed.js", "tracker-data.js", "production-data.js"].forEach(function (n) { if (byName[n]) runScript(n, byName[n]); });
-        if (po.testMode) {
-          /* While testing, the web copy never touches the team's OneDrive
-             folders: picking Submissions would make it take check-ins the
-             file version still needs. */
-          try { window.showDirectoryPicker = abort; } catch (e) {}
-          var tag = document.createElement("div"); tag.id = "swd-test";
-          tag.textContent = "Web version · test copy (data brought in " + new Date(res[1].saved_at || Date.now()).toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) + ")";
-          tag.title = "Changes here do not reach the tracker file or the team. Real work still happens in the file until the Director switches this live.";
-          document.body.appendChild(tag);
-        }
-        resolveReady(po);
-        setTimeout(hide, 600);
+        start2(res[1]);
       });
     }).catch(function (e) {
+      po.opening = false;
       show('<h1>Could not open</h1><p>' + esc(e && e.message) + '</p><button id="swd-retry">Try again</button>');
       $("swd-retry").onclick = function () { location.reload(); };
     });
+  }
+
+  /* Starts the app itself (the runtime is loaded only now, so it never
+     renders for someone who is not signed in). */
+  function start2(metaNow) {
+    try { localStorage.setItem("everbank-po-mode-v1", po.startMode); } catch (e) {}
+    if (po.testMode && po.member && po.member.tracker) {
+      /* Test copy: the web tracker never touches the team's OneDrive folders. */
+      try { window.showDirectoryPicker = abort; } catch (e) {}
+      var tag = document.createElement("div"); tag.id = "swd-test";
+      tag.textContent = "Web version · test copy" + (metaNow && metaNow.saved_at ? " (data brought in " + new Date(metaNow.saved_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) + ")" : "");
+      tag.title = "The Director switches this live when the team moves over.";
+      document.body.appendChild(tag);
+    }
+    resolveReady(po);
+    var sc = document.createElement("script");
+    sc.src = "./support.js";
+    document.head.appendChild(sc);
+    setTimeout(hide, 900);
+  }
+
+  /* The tracker hands its people list and codes over after each load and
+     save, so the server can check IDs and codes. Only sent when changed. */
+  var lastAccess = "";
+  po.syncAccess = function (users, people, codes, logins) {
+    try {
+      var list = {}, today = new Date().toISOString().slice(0, 10);
+      (people || []).forEach(function (p) {
+        if (!p || !p.empId) return;
+        var gone = p.status === "Resigned" && (!p.exit || String(p.exit) < today);
+        list[String(p.empId)] = { emp_id: String(p.empId), name: p.short || String(p.name || "").split(" ")[0], role: "Analyst", tracker: false, active: !gone };
+      });
+      (users || []).forEach(function (u) {
+        if (!u || !u.empId) return;
+        var k = String(u.empId), was = list[k];
+        list[k] = { emp_id: k, name: (was && was.name) || u.short || String(u.name || "").split(" ")[0], role: u.role || "Analyst", tracker: true, active: true };
+      });
+      var cl = [];
+      Object.keys(codes || {}).forEach(function (k) { if (codes[k]) cl.push({ emp_id: k, kind: "team", code: String(codes[k]) }); });
+      Object.keys(logins || {}).forEach(function (k) { if (logins[k]) cl.push({ emp_id: k, kind: "tracker", code: String(logins[k]) }); });
+      var people2 = Object.keys(list).map(function (k) { return list[k]; });
+      var key = JSON.stringify([people2, cl]);
+      if (key === lastAccess) return;
+      lastAccess = key;
+      sb.rpc("sync_access", { p_people: people2, p_codes: cl }).then(function (r) { if (r.error) { lastAccess = ""; console.warn("[web] access sync", r.error.message); } });
+    } catch (e) { console.warn("[web] access sync", e); }
+  };
+
+  /* ── The shared "Submissions" folder, kept in the drop_files table ──────
+     Looks like a FileSystemDirectoryHandle to the tracker and the check-in.
+     Sub-folders are name prefixes ("Outbox/Ready/x.json"). The listing is
+     read once every 1.5 s at most; a file's text is fetched only when it
+     changed, and a write that would not change anything is skipped. */
+  var dmeta = null, dmetaAt = 0, dmetaP = null, dtext = {}, dlast = {};
+  function listMeta(force) {
+    if (!force && dmeta && Date.now() - dmetaAt < 1500) return Promise.resolve(dmeta);
+    if (dmetaP) return dmetaP;
+    dmetaP = sb.from("drop_files").select("name,size_bytes,updated_at").then(function (r) {
+      dmetaP = null;
+      if (r.error) throw new Error(r.error.message);
+      var m = {};
+      (r.data || []).forEach(function (x) { m[x.name] = x; });
+      dmeta = m; dmetaAt = Date.now();
+      return m;
+    }, function (e) { dmetaP = null; throw e; });
+    return dmetaP;
+  }
+  function notFound(n) { return new DOMException("A requested file or directory could not be found: " + n, "NotFoundError"); }
+  function readDrop(full, at) {
+    var c = dtext[full];
+    if (c && c.at === at) return Promise.resolve(c.text);
+    return sb.from("drop_files").select("content_gz,updated_at").eq("name", full).maybeSingle().then(function (r) {
+      if (r.error) throw new Error(r.error.message);
+      if (!r.data) throw notFound(full);
+      return gunz(r.data.content_gz).then(function (t) { dtext[full] = { at: r.data.updated_at, text: t }; return t; });
+    });
+  }
+  function writeDrop(full, text) {
+    if (dlast[full] === text) return Promise.resolve();
+    return gz(text).then(function (g) {
+      return sb.from("drop_files").upsert({ name: full, content_gz: g, size_bytes: text.length }).select("updated_at").maybeSingle();
+    }).then(function (r) {
+      if (r.error) throw new Error(r.error.message);
+      dlast[full] = text;
+      if (r.data) { dtext[full] = { at: r.data.updated_at, text: text }; if (dmeta) dmeta[full] = { name: full, size_bytes: text.length, updated_at: r.data.updated_at }; }
+    });
+  }
+  function dropFile(full, short) {
+    var fh = {
+      kind: "file", name: short,
+      queryPermission: function () { return Promise.resolve("granted"); },
+      requestPermission: function () { return Promise.resolve("granted"); },
+      isSameEntry: function (o) { return Promise.resolve(!!o && o.name === short && o.__full === full); },
+      __full: full,
+      getFile: function () {
+        return listMeta().then(function (m) {
+          var x = m[full];
+          if (!x) return listMeta(true).then(function (m2) { if (!m2[full]) throw notFound(short); return m2[full]; });
+          return x;
+        }).then(function (x) {
+          return { name: short, size: x.size_bytes || 0, type: "application/json", lastModified: Date.parse(x.updated_at),
+            text: function () { return readDrop(full, x.updated_at); },
+            arrayBuffer: function () { return readDrop(full, x.updated_at).then(function (t) { return new TextEncoder().encode(t).buffer; }); } };
+        });
+      },
+      createWritable: function () {
+        var buf = "";
+        return Promise.resolve({
+          write: function (x) {
+            if (typeof x === "string") { buf += x; return Promise.resolve(); }
+            if (x && x.type === "write") {
+              if (!x.position) buf = "";
+              if (typeof x.data === "string") { buf += x.data; return Promise.resolve(); }
+              return new Blob([x.data]).text().then(function (t) { buf += t; });
+            }
+            if (x instanceof Blob) return x.text().then(function (t) { buf += t; });
+            if (x instanceof ArrayBuffer || ArrayBuffer.isView(x)) { buf += new TextDecoder().decode(x); return Promise.resolve(); }
+            return Promise.resolve();
+          },
+          truncate: function () { return Promise.resolve(); },
+          abort: function () { buf = ""; return Promise.resolve(); },
+          close: function () { return writeDrop(full, buf); }
+        });
+      }
+    };
+    return fh;
+  }
+  function makeDir(prefix, name) {
+    var dir = {
+      kind: "directory", name: name, __supa: true,
+      queryPermission: function () { return Promise.resolve("granted"); },
+      requestPermission: function () { return Promise.resolve("granted"); },
+      isSameEntry: function (o) { return Promise.resolve(!!o && o.__prefix === prefix); },
+      __prefix: prefix,
+      getFileHandle: function (n, opts) {
+        var full = prefix + n;
+        if (opts && opts.create) return Promise.resolve(dropFile(full, n));
+        return listMeta().then(function (m) {
+          if (m[full]) return dropFile(full, n);
+          return listMeta(true).then(function (m2) { if (!m2[full]) throw notFound(n); return dropFile(full, n); });
+        });
+      },
+      getDirectoryHandle: function (n) {
+        if (!prefix && n === "Outbox" && po.outboxDir) return Promise.resolve(po.outboxDir);
+        return Promise.resolve(makeDir(prefix + n + "/", n));
+      },
+      removeEntry: function (n) {
+        var full = prefix + n;
+        return sb.from("drop_files").delete().eq("name", full).then(function (r) {
+          if (r.error) throw new Error(r.error.message);
+          if (dmeta) delete dmeta[full];
+          delete dtext[full]; delete dlast[full];
+        });
+      },
+      entries: function () {
+        var items = null, i = 0;
+        return {
+          next: function () {
+            var step = items ? Promise.resolve(items) : listMeta(true).then(function (m) {
+              var seen = {};
+              items = [];
+              Object.keys(m).sort().forEach(function (full) {
+                if (full.indexOf(prefix) !== 0) return;
+                var rest = full.slice(prefix.length), cut = rest.indexOf("/");
+                if (cut >= 0) { var sub = rest.slice(0, cut); if (!seen[sub]) { seen[sub] = 1; items.push([sub, makeDir(prefix + sub + "/", sub)]); } }
+                else items.push([rest, dropFile(full, rest)]);
+              });
+              return items;
+            });
+            return step.then(function (arr) { return i < arr.length ? { value: arr[i++], done: false } : { value: undefined, done: true }; });
+          },
+          return: function () { return Promise.resolve({ value: undefined, done: true }); },
+          [Symbol.asyncIterator]: function () { return this; }
+        };
+      }
+    };
+    dir.values = function () { var it = dir.entries(); return { next: function () { return it.next().then(function (r) { return r.done ? r : { value: r.value[1], done: false }; }); }, [Symbol.asyncIterator]: function () { return this; } }; };
+    dir.keys = function () { var it = dir.entries(); return { next: function () { return it.next().then(function (r) { return r.done ? r : { value: r.value[0], done: false }; }); }, [Symbol.asyncIterator]: function () { return this; } }; };
+    dir[Symbol.asyncIterator] = function () { return dir.entries(); };
+    return dir;
   }
 
   /* ── One-time setup by the Director: bring in the current file ─────────── */
@@ -355,16 +550,11 @@
   }
 
   /* ── Start ───────────────────────────────────────────────────────────── */
-  var started = false;
-  sb.auth.onAuthStateChange(function (ev, session) {
-    if (ev === "SIGNED_IN" && session && !po.member && started) afterSignIn(session);
-  });
   function start() {
-    started = true;
     busy("Opening…");
     sb.auth.getSession().then(function (r) {
-      var s = r.data && r.data.session;
-      if (s) afterSignIn(s); else askEmail();
+      var sess = r.data && r.data.session;
+      if (sess) afterSignIn(); else askId();
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

@@ -6830,6 +6830,9 @@ class Component extends DCLogic {
       if (gen !== this.bootGen) return;
       handle = window.__poSupa.dataHandle;
       this.fileHandle = handle;
+      this.subsDir = window.__poSupa.subsDir;
+      this.rootDir = null; this.vaultDir = null;
+      this.setState({ subsFolder: "Submissions" });
       this.setState({ linked: "the web database", needPerm: false, bootStage: "Reading the shared data \u2026" });
       await this.bootLoad(handle);
       return;
@@ -6983,6 +6986,7 @@ class Component extends DCLogic {
         const u = this.users().find(x => String(x.empId) === mid);
         if (u) { this.saveSession(u); this.setState({ user: u.empId, loginErr: "" }); }
       }
+      if (window.__poSupa && window.__poSupa.syncAccess) window.__poSupa.syncAccess(this.users(), this.people(), this.state.codes, this.state.logins);
       clearTimeout(this.bootRetryT);
       this.setState({ booting: false, bootStage: "", bootWarn: "", bootFail: "", bootTries: 0, bootSecs: 0 });
       this.startWatchers();
@@ -7919,6 +7923,7 @@ class Component extends DCLogic {
         note: auto ? "" : ("Saved into " + this.fileHandle.name + " at " + hm + "." + (fromOthers ? " " + fromOthers + " entr(y/ies) already in the file from the other machine were kept." : " Everything already in the file was kept and your changes merged on top."))
       });
       this.publishTeamFiles(!auto);
+      if (window.__poSupa && window.__poSupa.syncAccess) window.__poSupa.syncAccess(this.users(), this.people(), this.state.codes, this.state.logins);
       this.backupData(txt, false);
     } catch (err) {
       this.saving = false;
@@ -13238,6 +13243,7 @@ class Component extends DCLogic {
   }
 
   async pickSubsFolder() {
+    if (window.__poSupa) return;
     try {
       let dir = await window.showDirectoryPicker({ mode: "readwrite" });
       try {

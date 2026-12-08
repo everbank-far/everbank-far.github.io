@@ -2087,9 +2087,22 @@ class Component extends DCLogic {
     /* No cached figures are painted at boot any more. Until the shared folder
        has actually been read, this screen shows nothing rather than something
        out of date — that was the toggling everybody kept seeing. */
-    this.dirBoot = idbGet("dir").then(h => {
-      if (h) { this.dir = h; this.setState({ connected: true, folderName: h.name }); }
-    }).catch(() => {});
+    this.dirBoot = window.__poSupa
+      ? window.__poSupa.ready.then(po => {
+          /* Web version: signed in by ID + code; the shared folder is the database. */
+          this.dir = po.subsDir;
+          const me = String((po.member && po.member.emp_id) || "");
+          const codes = Object.assign({}, this.state.codes || {});
+          if (me && po.code) codes[me] = po.code;
+          if (me) {
+            this.pendingSession = me;
+            try { window.localStorage.setItem(SESSION, JSON.stringify({ empId: me, name: (po.member && po.member.name) || "", at: new Date().toISOString() })); } catch (e) {}
+          }
+          this.setState({ connected: true, folderName: "the web", codes, myId: me || this.state.myId });
+        })
+      : idbGet("dir").then(h => {
+          if (h) { this.dir = h; this.setState({ connected: true, folderName: h.name }); }
+        }).catch(() => {});
     this.dirBoot.then(() => { if (this.dir) this.bootDir(); });
     /* Live, not cached: the clock ticks every 10 s, the shared folder is re-read
        every 5 s, and again the instant this window is touched, focused, made
@@ -2159,6 +2172,7 @@ class Component extends DCLogic {
   supported() { return typeof window !== "undefined" && !!window.showDirectoryPicker; }
 
   async connect() {
+    if (window.__poSupa) return;
     if (!this.supported()) {
       this.setState({ noteBar: "This browser cannot drop the file in by itself. Each check-in will download instead — send it to the Pod Lead." });
       return;
@@ -5378,6 +5392,7 @@ class Component extends DCLogic {
           return;
         }
         this.clearSession();
+        if (window.__poSupa) { window.__poSupa.signOut(); return; }
         /* A dual person (on the team and a tracker user) signs out of both. */
         if (window.__poSwitch) {
           try {

@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script src="./web-boot.js"></script>
-<script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -111,7 +110,8 @@ class Component extends DCLogic {
         if (!sess && !staff && !fresh) { mode = "team"; window.localStorage.setItem(MODE_KEY, "team"); }
       } catch (e) {}
     }
-    if (/#tracker/i.test(location.hash) || window.__poSupa) mode = "tracker";
+    if (/#tracker/i.test(location.hash)) mode = "tracker";
+    if (window.__poSupa) mode = window.__poSupa.startMode || "tracker";
     this.state = { mode, dual: readDual() };
     window.__poMode = mode;
     window.__poSwitch = (to, id, code) => {
