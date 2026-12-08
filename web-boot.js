@@ -320,21 +320,19 @@
   function setup(byName, empty) {
     show('<h1>' + (empty ? "Bring in the data" : "Bring in the latest data") + '</h1>' +
       '<p>' + (empty ? "One time only. " : "This replaces what the web version holds with the file version’s latest data. ") +
-      'From your <b>People Ops</b> folder in OneDrive, pick these two files together (hold Ctrl):</p>' +
-      '<ul><li><b>EverBank-People-Ops-data.json</b></li><li><b>Protiviti - EverBank FAR - People Ops Tracker.html</b></li></ul>' +
-      '<label class="file"><input id="swd-files" type="file" multiple accept=".json,.html" style="width:100%;height:auto;border:0;background:transparent;padding:0;font-size:13px"></label>' +
+      'Pick the two files one after the other \u2014 they can be in different folders.</p>' +
+      '<label class="file"><b style="color:#fff">1. The data file</b> \u00b7 EverBank-People-Ops-data.json (in the People Ops folder)<br><input id="swd-fj" type="file" accept=".json" style="margin-top:8px;width:100%;height:auto;border:0;background:transparent;padding:0;font-size:13px"></label>' +
+      '<label class="file"><b style="color:#fff">2. The tracker file</b> \u00b7 Protiviti - EverBank FAR - People Ops Tracker.html (in Submissions)<br><input id="swd-fh" type="file" accept=".html,.htm" style="margin-top:8px;width:100%;height:auto;border:0;background:transparent;padding:0;font-size:13px"></label>' +
       '<button id="swd-load" disabled>Bring it in</button>' +
       (empty ? '' : '<button class="link" id="swd-skip">Not now, open the tracker</button>') +
       '<div class="err" id="swd-err"></div>');
-    var files = $("swd-files"), btn = $("swd-load");
-    files.onchange = function () { btn.disabled = !files.files.length; };
+    var fj = $("swd-fj"), fh = $("swd-fh"), btn = $("swd-load");
+    fj.onchange = fh.onchange = function () { btn.disabled = !((fj.files || []).length || (fh.files || []).length); };
     if ($("swd-skip")) $("swd-skip").onclick = function () { history.replaceState(null, "", location.pathname); location.reload(); };
     btn.onclick = function () {
-      var list = Array.prototype.slice.call(files.files || []);
-      var jf = list.filter(function (f) { return /\.json$/i.test(f.name); })[0];
-      var hf = list.filter(function (f) { return /\.html?$/i.test(f.name); })[0];
-      if (!jf && empty) { $("swd-err").textContent = "Pick EverBank-People-Ops-data.json as well."; return; }
-      if (!hf && (empty || !byName["production-data.js"])) { $("swd-err").textContent = "Pick the tracker .html file as well."; return; }
+      var jf = (fj.files || [])[0], hf = (fh.files || [])[0];
+      if (!jf && empty) { $("swd-err").textContent = "Pick the data file (1) as well."; return; }
+      if (!hf && (empty || !byName["production-data.js"])) { $("swd-err").textContent = "Pick the tracker file (2) as well."; return; }
       btn.disabled = true; btn.textContent = "Bringing it in…";
       var step = Promise.resolve();
       if (hf) step = step.then(function () { return readFile(hf); }).then(bundleAssets).then(function (out) {
