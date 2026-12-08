@@ -5170,7 +5170,7 @@ class Component extends DCLogic {
       const bmx = Math.max(1, ...l7.map(d => Math.max(d.a, d.t)));
       out.dBars = l7.map(d => ({ n: String(d.a), h: Math.max(3, Math.round(d.a / bmx * 106)) + "px", bg: d.a >= d.t ? "#0E7490" : "#D97706", label: prettyDate(d.d).slice(0, 6) }));
       const tt = l7.map(d => d.t).sort((a, b) => a - b)[Math.floor(l7.length / 2)] || 0;
-      out.dTgtBottom = Math.round(tt / bmx * 106) + 16 + "px";
+      out.dTgtBottom = Math.round(tt / bmx * 106) + "px";
       const qTot = {}; let qSum = 0;
       days.forEach(d => Object.keys(d.q || {}).forEach(k => { qTot[k] = (qTot[k] || 0) + d.q[k]; qSum += d.q[k]; }));
       const pal = ["#0E7490", "#3B82F6", "#8B5CF6", "#F59E0B", "#10B981", "#94A3B8", "#EC4899", "#64748B"];
