@@ -203,12 +203,19 @@
   }
 
   function signOut() {
+    if (po.signingOut) return po.signingOut;
+    /* Drop the stored session at once: the app may reload the page right
+       after asking to sign out, before the server calls below finish. */
+    try { localStorage.removeItem("swd-everbank-auth"); } catch (e) {}
+    try { window.__poSwitch = function () {}; } catch (e) {}
     try {
       ["everbank-po-session-v1", "everbank-checkin-session-v1", "everbank-po-staff-v1", "everbank-po-mode-v1"].forEach(function (k) { localStorage.removeItem(k); });
       if (po.member) localStorage.removeItem("swd-code-" + po.member.emp_id);
     } catch (e) {}
-    return sb.rpc("code_sign_out").then(function () { return sb.auth.signOut(); }, function () { return sb.auth.signOut(); })
-      .then(function () { location.href = location.pathname; });
+    var done = function () { location.href = location.pathname; };
+    po.signingOut = sb.rpc("code_sign_out").then(function () { return sb.auth.signOut(); }, function () { return sb.auth.signOut(); })
+      .then(done, done);
+    return po.signingOut;
   }
 
   /* ── Gzip, so each save and read moves ~250 KB instead of ~2.4 MB ─────── */
