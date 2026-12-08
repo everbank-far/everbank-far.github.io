@@ -33,6 +33,7 @@
   };
 
   /* The data file never comes from a picker on the web: it lives in the database. */
+  var realDirPicker = window.showDirectoryPicker ? window.showDirectoryPicker.bind(window) : null;
   var abort = function () { return Promise.reject(new DOMException("Not used in the web version", "AbortError")); };
   try { window.showOpenFilePicker = abort; window.showSaveFilePicker = abort; } catch (e) {}
 
@@ -56,6 +57,9 @@
     "#swd-gate ul{margin:0 0 16px;padding-left:18px;font-size:13px;line-height:20px;color:#b9c8d8}" +
     "#swd-gate .foot{margin-top:18px;font-size:11.5px;color:#6f8aa6}" +
     "#swd-test{position:fixed;left:12px;bottom:12px;z-index:2147482000;background:#C77700;color:#fff;font:600 12px 'Segoe UI',Arial,sans-serif;padding:6px 12px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.2)}" +
+    "#swd-mailbar{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;gap:8px;align-items:center;background:#0B2341;color:#fff;font:600 12.5px 'Segoe UI',Arial,sans-serif;padding:8px 10px 8px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}" +
+    "#swd-mailbar button{border:0;border-radius:8px;background:#0072CE;color:#fff;font:700 12.5px 'Segoe UI',Arial,sans-serif;padding:6px 12px;cursor:pointer}" +
+    "#swd-mailbar button.x{background:transparent;color:#7FB2E5;padding:6px 6px}" +
     "@keyframes swdspin{to{transform:rotate(360deg)}}";
   var gate, card;
   function mount() {
@@ -99,72 +103,64 @@
     });
   }
 
+  /* One screen: employee ID + code together. A first-time team member is
+     asked to type the new code a second time on the same screen. */
   function askId(msg) {
-    show('<h1>Sign in</h1><p>Your employee ID and your code — the same as in the check-in.</p>' +
+    var first = false, tracker = false;
+    show('<h1>Sign in</h1><p>Your employee ID and code.</p>' +
       '<input id="swd-id" inputmode="numeric" autocomplete="username" placeholder="Employee ID">' +
-      '<button id="swd-next">Next</button><div class="err" id="swd-err">' + esc(msg || "") + '</div>' +
-      '<div class="foot">You stay signed in on this device until you sign out.</div>');
-    var inp = $("swd-id"), btn = $("swd-next");
-    try { inp.value = localStorage.getItem("swd-last-id") || ""; } catch (e) {}
-    inp.focus();
-    var go = function () {
-      var id = String(inp.value || "").replace(/\D/g, "");
-      if (id.length < 4) { $("swd-err").textContent = "Type your employee ID."; return; }
-      btn.disabled = true; btn.textContent = "Checking…";
-      ensureAnon().then(function () { return sb.rpc("code_status", { p_emp: id }); }).then(function (r) {
-        btn.disabled = false; btn.textContent = "Next";
-        if (r.error) { $("swd-err").textContent = r.error.message; return; }
-        var d = r.data || {};
-        if (!d.known) { $("swd-err").textContent = "No one on the team has that ID. Check it with your Pod Lead."; return; }
-        try { localStorage.setItem("swd-last-id", id); } catch (e) {}
-        askCode(id, d);
-      }).catch(function (e) { btn.disabled = false; btn.textContent = "Next"; $("swd-err").textContent = (e && e.message) || "Could not reach the server."; });
-    };
-    btn.onclick = go;
-    inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
-  }
-
-  function askCode(id, d, msg) {
-    var first = !d.has_code && !d.tracker;
-    var len = d.tracker ? "4 to 6" : "4";
-    show('<h1>' + (first ? "Pick your code" : "Hello " + esc(String(d.name || "").split(" ")[0])) + '</h1>' +
-      '<p>' + (first ? "First time here. Pick a " + len + "-digit code; you will use it every time you sign in." : "Type your code.") + '</p>' +
-      '<input id="swd-code" class="code" type="password" inputmode="numeric" autocomplete="' + (first ? "new-password" : "current-password") + '" maxlength="6" placeholder="Code">' +
-      (first ? '<input id="swd-code2" class="code" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="Again" style="margin-top:10px">' : '') +
-      '<button id="swd-go">Sign in</button><button class="link" id="swd-back">Not you? Use another ID</button>' +
+      '<input id="swd-code" class="code" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="Code" style="margin-top:10px">' +
+      '<div id="swd-again" style="display:none"><p style="margin:12px 0 8px">First time here: pick a 4-digit code and type it again.</p>' +
+      '<input id="swd-code2" class="code" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="Again"></div>' +
+      '<button id="swd-go">Sign in</button>' +
       '<div class="err" id="swd-err">' + esc(msg || "") + '</div>' +
-      (d.tracker && !d.has_code ? '<button class="link" id="swd-mail">No PIN on the web yet? Sign in by e-mail</button>' : '') +
-      (first ? '' : '<div class="foot">Forgot it? Ask the Pod Lead to reset your code.</div>'));
-    var c1 = $("swd-code"), c2 = $("swd-code2"), btn = $("swd-go");
-    c1.focus();
+      '<button class="link" id="swd-mail" style="display:none">No PIN on the web yet? Sign in by e-mail</button>' +
+      '<div class="foot">You stay signed in on this device until you sign out. Forgot your code? Ask the Pod Lead.</div>');
+    var idI = $("swd-id"), c1 = $("swd-code"), c2 = $("swd-code2"), btn = $("swd-go"), err = $("swd-err");
+    try { idI.value = localStorage.getItem("swd-last-id") || ""; } catch (e) {}
+    (idI.value ? c1 : idI).focus();
+    $("swd-mail").onclick = function () { askEmail(); };
+    idI.oninput = function () { first = false; $("swd-again").style.display = "none"; $("swd-mail").style.display = "none"; };
+    var fail = function (t) { btn.disabled = false; btn.textContent = "Sign in"; err.textContent = t; };
     var go = function () {
-      var a = String(c1.value || "").replace(/\D/g, ""), b = c2 ? String(c2.value || "").replace(/\D/g, "") : null;
+      var id = String(idI.value || "").replace(/\D/g, ""), a = String(c1.value || "").replace(/\D/g, ""), b2 = String(c2.value || "").replace(/\D/g, "");
+      if (id.length < 4) { err.textContent = "Type your employee ID."; idI.focus(); return; }
+      if (a.length < 4) { err.textContent = "Type your code."; c1.focus(); return; }
       if (first) {
-        if (!(d.tracker ? /^[0-9]{4,6}$/ : /^[0-9]{4}$/).test(a)) { $("swd-err").textContent = "Pick a " + len + "-digit code."; return; }
-        if (a !== b) { $("swd-err").textContent = "The two codes do not match."; return; }
-      } else if (a.length < 4) { $("swd-err").textContent = "Type your code."; return; }
-      btn.disabled = true; btn.textContent = "Signing in…";
-      ensureAnon().then(function () { return sb.rpc("code_sign_in", { p_emp: id, p_code: a, p_code2: first ? b : null }); }).then(function (r) {
-        btn.disabled = false; btn.textContent = "Sign in";
-        if (r.error) { $("swd-err").textContent = r.error.message; return; }
-        var x = r.data || {};
-        if (!x.ok) {
-          $("swd-err").textContent = x.why === "wrong" ? "That code is not right." :
-            x.why === "no_pin" ? "Your tracker PIN has not reached the web version yet. Use \u201cSign in by e-mail\u201d below this once." :
-            x.why === "locked" ? "Too many wrong codes. Try again in 15 minutes, or ask the Pod Lead." :
-            x.why === "set" ? "Pick a " + len + "-digit code and type it twice." : "That did not work.";
-          if (c1) { c1.value = ""; c1.focus(); }
-          return;
+        if (!/^[0-9]{4}$/.test(a)) { err.textContent = "Pick a 4-digit code."; return; }
+        if (a !== b2) { err.textContent = "The two codes do not match."; c2.focus(); return; }
+      }
+      err.textContent = ""; btn.disabled = true; btn.textContent = "Signing in…";
+      ensureAnon().then(function () { return sb.rpc("code_status", { p_emp: id }); }).then(function (r) {
+        if (r.error) return fail(r.error.message);
+        var d = r.data || {};
+        if (!d.known) return fail("This employee ID is not on the team list. Check it with your Pod Lead.");
+        try { localStorage.setItem("swd-last-id", id); } catch (e) {}
+        tracker = !!d.tracker;
+        if (!d.has_code && !tracker && !first) {
+          first = true; $("swd-again").style.display = ""; c2.focus();
+          btn.disabled = false; btn.textContent = "Sign in"; return;
         }
-        try { localStorage.setItem("swd-code-" + x.emp_id, a); } catch (e) {}
-        afterSignIn();
-      }).catch(function (e) { btn.disabled = false; btn.textContent = "Sign in"; $("swd-err").textContent = (e && e.message) || "Could not reach the server."; });
+        return sb.rpc("code_sign_in", { p_emp: id, p_code: a, p_code2: first ? b2 : null }).then(function (r2) {
+          if (r2.error) return fail(r2.error.message);
+          var x = r2.data || {};
+          if (!x.ok) {
+            if (x.why === "no_pin") $("swd-mail").style.display = "";
+            c1.value = ""; if (c2) c2.value = "";
+            return fail(x.why === "wrong" ? "That code is not right." :
+              x.why === "no_pin" ? "Your tracker PIN has not reached the web version yet. Sign in by e-mail once." :
+              x.why === "locked" ? "Too many wrong codes. Try again in 15 minutes, or ask the Pod Lead." :
+              x.why === "set" ? "Pick a 4-digit code and type it twice." : "That did not work.");
+          }
+          try { localStorage.setItem("swd-code-" + x.emp_id, a); } catch (e) {}
+          afterSignIn();
+        });
+      }).catch(function (e) { fail((e && e.message) || "Could not reach the server."); });
     };
     btn.onclick = go;
-    c1.onkeydown = function (e) { if (e.key === "Enter") { if (c2) c2.focus(); else go(); } };
-    if (c2) c2.onkeydown = function (e) { if (e.key === "Enter") go(); };
-    $("swd-back").onclick = function () { askId(); };
-    if ($("swd-mail")) $("swd-mail").onclick = function () { askEmail(); };
+    idI.onkeydown = function (e) { if (e.key === "Enter") c1.focus(); };
+    c1.onkeydown = function (e) { if (e.key === "Enter") { if (first) c2.focus(); else go(); } };
+    c2.onkeydown = function (e) { if (e.key === "Enter") go(); };
   }
 
   /* Way in for the Director / Pod Lead before their tracker PIN has
@@ -353,6 +349,55 @@
     });
   }
 
+  /* ── Mail folder (stage 3) ─────────────────────────────────────────────
+     Reports and reminders still go out through the Power Automate flows,
+     which watch the OneDrive Outbox folder. On the web, a tracker user
+     connects that real folder once; the handle is kept in this browser
+     (IndexedDB) and the virtual Submissions folder hands it out as
+     "Outbox". Only in live mode, so the test copy never sends mail. */
+  function idb() {
+    return new Promise(function (res, rej) {
+      var q = indexedDB.open("swd-everbank", 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("handles"); };
+      q.onsuccess = function () { res(q.result); }; q.onerror = function () { rej(q.error); };
+    });
+  }
+  function hGet(k) { return idb().then(function (db) { return new Promise(function (res) { var t = db.transaction("handles").objectStore("handles").get(k); t.onsuccess = function () { res(t.result || null); }; t.onerror = function () { res(null); }; }); }).catch(function () { return null; }); }
+  function hPut(k, v) { return idb().then(function (db) { return new Promise(function (res) { var t = db.transaction("handles", "readwrite"); t.objectStore("handles").put(v, k); t.oncomplete = function () { res(); }; t.onerror = function () { res(); }; }); }).catch(function () {}); }
+  function mailBar(text, label, act) {
+    var bar = document.getElementById("swd-mailbar");
+    if (!text) { if (bar) bar.remove(); return; }
+    if (!bar) { bar = document.createElement("div"); bar.id = "swd-mailbar"; document.body.appendChild(bar); }
+    bar.innerHTML = '<span></span><button></button><button class="x" title="Later">&times;</button>';
+    bar.children[0].textContent = text; bar.children[1].textContent = label;
+    bar.children[1].onclick = act; bar.children[2].onclick = function () { bar.remove(); };
+  }
+  function useOutbox(h) {
+    po.outboxDir = h;
+    mailBar(null);
+    try { window.dispatchEvent(new Event("swd-outbox")); } catch (e) {}
+  }
+  function pickOutbox() {
+    if (!realDirPicker) { mailBar("This browser cannot reach OneDrive folders. Use Edge or Chrome on the laptop.", "OK", function () { mailBar(null); }); return; }
+    realDirPicker({ id: "swd-outbox", mode: "readwrite" }).then(function (h) {
+      if (h.name !== "Outbox") { mailBar("That folder is \u201c" + h.name + "\u201d. Pick the Outbox folder inside the shared Submissions folder.", "Pick again", pickOutbox); return; }
+      return hPut("outbox", h).then(function () { useOutbox(h); });
+    }, function () {});
+  }
+  function setupOutbox() {
+    if (po.testMode || !po.member || !po.member.tracker) return;
+    hGet("outbox").then(function (h) {
+      if (!h) { mailBar("Mails are off on this laptop until the mail folder is connected.", "Connect mail folder", pickOutbox); return; }
+      h.queryPermission({ mode: "readwrite" }).then(function (p) {
+        if (p === "granted") return useOutbox(h);
+        mailBar("Mail folder needs one click to reconnect.", "Reconnect", function () {
+          h.requestPermission({ mode: "readwrite" }).then(function (p2) { if (p2 === "granted") useOutbox(h); else pickOutbox(); }, pickOutbox);
+        });
+      }, function () { mailBar("Mails are off on this laptop until the mail folder is connected.", "Connect mail folder", pickOutbox); });
+    });
+  }
+  po.connectOutbox = pickOutbox;
+
   /* Starts the app itself (the runtime is loaded only now, so it never
      renders for someone who is not signed in). */
   function start2(metaNow) {
@@ -365,6 +410,7 @@
       tag.title = "The Director switches this live when the team moves over.";
       document.body.appendChild(tag);
     }
+    setupOutbox();
     resolveReady(po);
     var sc = document.createElement("script");
     sc.src = "./support.js" + ((document.currentScript && 0) || (location.search.indexOf("nocache") >= 0 ? "?" + Date.now() : "?v=" + BOOT_V));
@@ -494,7 +540,11 @@
         });
       },
       getDirectoryHandle: function (n) {
-        if (!prefix && n === "Outbox" && po.outboxDir) return Promise.resolve(po.outboxDir);
+        if (!prefix && n === "Outbox") {
+          /* Mail lives in the real OneDrive Outbox only; never in the database. */
+          if (po.outboxDir) return Promise.resolve(po.outboxDir);
+          return Promise.reject(new DOMException("The mail folder is not connected on this laptop", "NotFoundError"));
+        }
         return Promise.resolve(makeDir(prefix + n + "/", n));
       },
       removeEntry: function (n) {
