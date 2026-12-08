@@ -7550,7 +7550,7 @@ class Component extends DCLogic {
     /* A new build republishes the team files once, so the check-in gets the
        fields it reads (sent days, build) without waiting for the next edit. */
     if (!this._pubBoot && this.subsDir && this.state.user) { this._pubBoot = true; setTimeout(() => this.publishTeamFiles(true), 3000); }
-    if (this.subsDir && (this.state.user || (window.__poSupa && window.__poSupa.robot)) && (!this._amAt || Date.now() - this._amAt > 120000)) { this._amAt = Date.now(); this.autoMailTick(); }
+    if (this.subsDir && !(window.__poSupa && window.__poSupa.testMode) && (this.state.user || (window.__poSupa && window.__poSupa.robot)) && (!this._amAt || Date.now() - this._amAt > 120000)) { this._amAt = Date.now(); this.autoMailTick(); }
     this.foldInDuplicates(false);
     if (!force && this.typing()) { this.reread = true; return; }
     try {
