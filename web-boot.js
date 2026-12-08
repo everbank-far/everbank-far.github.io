@@ -213,11 +213,47 @@
     });
   };
 
+  /* The code a check-in carries. Team members: the code they signed in with.
+     Someone who is also a tracker user signs in with the tracker PIN, so their
+     own check-in code is confirmed once here and kept on this device. */
+  po.teamCode = function () {
+    var m = po.member || {};
+    if (!m.tracker) return Promise.resolve(po.code || "");
+    var key = "swd-tcode-" + m.emp_id;
+    var kept = ""; try { kept = localStorage.getItem(key) || ""; } catch (e) {}
+    if (kept) return Promise.resolve(kept);
+    return sb.rpc("has_team_code").then(function (r) {
+      if (!r || r.error || !r.data) return "";
+      return new Promise(function (resolve) {
+        var ask = function (msg) {
+          show('<h1>Your check-in code</h1><p>For your own check-ins, type the 4-digit code you use as a team member. This is not your tracker PIN. You are asked only once on this device.</p>' +
+            '<input id="swd-tc" class="code" type="password" inputmode="numeric" maxlength="6" placeholder="Check-in code">' +
+            '<button id="swd-tc-go">Continue</button><div class="err" id="swd-err">' + esc(msg || "") + '</div>' +
+            '<div class="foot">Forgotten it? Ask the Project Director to reset your check-in code.</div>');
+          var inp = $("swd-tc"), btn = $("swd-tc-go");
+          inp.focus();
+          var go = function () {
+            var c = String(inp.value || "").replace(/\D/g, "");
+            if (c.length < 4) { $("swd-err").textContent = "Type your check-in code."; return; }
+            btn.disabled = true; btn.textContent = "Checking\u2026";
+            sb.rpc("check_team_code", { p_code: c }).then(function (x) {
+              if (x && !x.error && x.data) { try { localStorage.setItem(key, c); } catch (e) {} hide(); resolve(c); }
+              else { ask("That is not your check-in code."); }
+            });
+          };
+          btn.onclick = go;
+          inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
+        };
+        ask("");
+      });
+    }, function () { return ""; });
+  };
+
   function signOut() {
     if (po.signingOut) return po.signingOut;
     /* Drop the stored session at once: the app may reload the page right
        after asking to sign out, before the server calls below finish. */
-    try { localStorage.removeItem("swd-everbank-auth"); } catch (e) {}
+    try { localStorage.removeItem("swd-everbank-auth"); if (po.member) localStorage.removeItem("swd-tcode-" + po.member.emp_id); } catch (e) {}
     try { window.__poSwitch = function () {}; } catch (e) {}
     try {
       ["everbank-po-session-v1", "everbank-checkin-session-v1", "everbank-po-staff-v1", "everbank-po-mode-v1"].forEach(function (k) { localStorage.removeItem(k); });

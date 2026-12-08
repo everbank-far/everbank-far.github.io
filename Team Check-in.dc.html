@@ -2091,14 +2091,16 @@ class Component extends DCLogic {
       ? window.__poSupa.ready.then(po => {
           /* Web version: signed in by ID + code; the system is the database. */
           this.dir = po.subsDir;
+          return po.teamCode().then(tc => {
           const me = String((po.member && po.member.emp_id) || "");
           const codes = Object.assign({}, this.state.codes || {});
-          if (me && po.code) codes[me] = po.code;
+          if (me && tc) codes[me] = tc;
           if (me) {
             this.pendingSession = me;
             try { window.localStorage.setItem(SESSION, JSON.stringify({ empId: me, name: (po.member && po.member.name) || "", at: new Date().toISOString() })); } catch (e) {}
           }
           this.setState({ connected: true, folderName: "the web", codes, myId: me || this.state.myId });
+          });
         })
       : idbGet("dir").then(h => {
           if (h) { this.dir = h; this.setState({ connected: true, folderName: h.name }); }
