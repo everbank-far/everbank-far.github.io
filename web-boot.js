@@ -132,6 +132,7 @@
       (first ? '<input id="swd-code2" class="code" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="Again" style="margin-top:10px">' : '') +
       '<button id="swd-go">Sign in</button><button class="link" id="swd-back">Not you? Use another ID</button>' +
       '<div class="err" id="swd-err">' + esc(msg || "") + '</div>' +
+      (d.tracker && !d.has_code ? '<button class="link" id="swd-mail">No PIN on the web yet? Sign in by e-mail</button>' : '') +
       (first ? '' : '<div class="foot">Forgot it? Ask the Pod Lead to reset your code.</div>'));
     var c1 = $("swd-code"), c2 = $("swd-code2"), btn = $("swd-go");
     c1.focus();
@@ -148,7 +149,7 @@
         var x = r.data || {};
         if (!x.ok) {
           $("swd-err").textContent = x.why === "wrong" ? "That code is not right." :
-            x.why === "no_pin" ? "Your tracker PIN has not reached the web version yet. The Project Director opens the web tracker once to bring it across." :
+            x.why === "no_pin" ? "Your tracker PIN has not reached the web version yet. Use \u201cSign in by e-mail\u201d below this once." :
             x.why === "locked" ? "Too many wrong codes. Try again in 15 minutes, or ask the Pod Lead." :
             x.why === "set" ? "Pick a " + len + "-digit code and type it twice." : "That did not work.";
           if (c1) { c1.value = ""; c1.focus(); }
@@ -162,6 +163,42 @@
     c1.onkeydown = function (e) { if (e.key === "Enter") { if (c2) c2.focus(); else go(); } };
     if (c2) c2.onkeydown = function (e) { if (e.key === "Enter") go(); };
     $("swd-back").onclick = function () { askId(); };
+    if ($("swd-mail")) $("swd-mail").onclick = function () { askEmail(); };
+  }
+
+  /* Way in for the Director / Pod Lead before their tracker PIN has
+     reached the web version (the members table holds their work e-mail). */
+  function askEmail(msg) {
+    show('<h1>Sign in by e-mail</h1><p>Your work e-mail. A sign-in mail comes to it; open its link on this device.</p>' +
+      '<input id="swd-em" type="email" autocomplete="email" placeholder="name@company.com">' +
+      '<button id="swd-send">Send the mail</button><button class="link" id="swd-back">Back to employee ID</button>' +
+      '<div class="err" id="swd-err">' + esc(msg || "") + '</div>');
+    var inp = $("swd-em"), btn = $("swd-send");
+    inp.focus();
+    $("swd-back").onclick = function () { askId(); };
+    var go = function () {
+      var em = String(inp.value || "").trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { $("swd-err").textContent = "Type your work e-mail."; return; }
+      btn.disabled = true; btn.textContent = "Sending…";
+      sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
+        btn.disabled = false; btn.textContent = "Send the mail";
+        if (r.error) { $("swd-err").textContent = /rate/i.test(r.error.message) ? "Too many mails just now. Try again in an hour." : r.error.message; return; }
+        show('<h1>Check your mail</h1><p>A sign-in mail went to ' + esc(em) + '. Open its link in this browser. If the mail shows a code instead, type it here.</p>' +
+          '<input id="swd-otp" class="code" inputmode="numeric" maxlength="8" placeholder="Code from the mail">' +
+          '<button id="swd-vfy">Sign in</button><button class="link" id="swd-back">Back</button><div class="err" id="swd-err"></div>');
+        $("swd-back").onclick = function () { askEmail(); };
+        $("swd-vfy").onclick = function () {
+          var t = String($("swd-otp").value || "").replace(/\D/g, "");
+          if (t.length < 6) { $("swd-err").textContent = "Type the code from the mail."; return; }
+          sb.auth.verifyOtp({ email: em, token: t, type: "email" }).then(function (v) {
+            if (v.error) { $("swd-err").textContent = "That code did not work."; return; }
+            afterSignIn();
+          });
+        };
+      });
+    };
+    btn.onclick = go;
+    inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
   }
 
   function signOut() {
