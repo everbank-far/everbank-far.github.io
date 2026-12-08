@@ -78,16 +78,17 @@ end $$;
 grant execute on function public.mail_ack(text, text, text) to anon, authenticated;
 
 -- Admin only (SQL editor): makes new keys and shows them once.
-create or replace function public.admin_new_mail_keys() returns table (kind text, key text)
+drop function if exists public.admin_new_mail_keys();
+create function public.admin_new_mail_keys() returns table (key_for text, key_value text)
 language plpgsql volatile security definer set search_path = public, extensions as $$
 declare r text; f text;
 begin
   r := encode(gen_random_bytes(24), 'hex');
   f := encode(gen_random_bytes(24), 'hex');
-  insert into public.mail_keys (kind, key_hash) values ('robot', crypt(r, gen_salt('bf')))
-    on conflict (kind) do update set key_hash = excluded.key_hash, created_at = now();
-  insert into public.mail_keys (kind, key_hash) values ('feed', crypt(f, gen_salt('bf')))
-    on conflict (kind) do update set key_hash = excluded.key_hash, created_at = now();
-  return query values ('robot', r), ('feed', f);
+  insert into public.mail_keys as m (kind, key_hash) values ('robot', crypt(r, gen_salt('bf')))
+    on conflict on constraint mail_keys_pkey do update set key_hash = excluded.key_hash, created_at = now();
+  insert into public.mail_keys as m (kind, key_hash) values ('feed', crypt(f, gen_salt('bf')))
+    on conflict on constraint mail_keys_pkey do update set key_hash = excluded.key_hash, created_at = now();
+  return query values ('robot'::text, r), ('feed'::text, f);
 end $$;
 revoke all on function public.admin_new_mail_keys() from public, anon, authenticated;
