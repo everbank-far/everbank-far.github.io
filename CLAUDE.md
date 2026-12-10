@@ -3,8 +3,8 @@
 The tracker is being rebuilt as a hosted web app. Its earlier history and all business rules live in the Claude Design project ("People Ops Tracker Design", artifact 179fcf66-bebb-4013-9819-ca46324c7a5a, `project/CLAUDE.md`). Read that file before changing behaviour.
 
 ## Where things are
-- **Site:** https://everbank-far.github.io/ (GitHub Pages from `main`, root folder).
-- **Repo:** everbank-far/everbank-far.github.io (GitHub organization `everbank-far`, owned by the smartworkdesk account; moved 8 Dec so the team's link carries no personal brand). It is public, so never commit people data, keys other than the publishable key, or snapshots.
+- **Site:** https://shift-checkin.github.io/ (GitHub Pages from `main`, root folder). Renamed from everbank-far on 10 Dec so the link and the GitHub pages carry no client name; GitHub does not redirect the old Pages link.
+- **Repo:** shift-checkin/shift-checkin.github.io (GitHub organization `shift-checkin`, formerly `everbank-far`, owned by the smartworkdesk account; moved 8 Dec so the team's link carries no personal brand). It is public, so never commit people data, keys other than the publishable key, or snapshots.
 - **Backend:** Supabase project `everbank-people-ops`, org "EverBank FAR" (free plan), region ap-south-1 (Mumbai).
   - URL: https://qsawzayfrbimcdmxfqnh.supabase.co
   - Publishable key: `sb_publishable_CCygZAVGepB4G0BFVP9sbg_d2AcfaDv`. This key is meant to be public.

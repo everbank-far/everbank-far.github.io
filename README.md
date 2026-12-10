@@ -1,2 +1,2 @@
-# everbank-people-ops
-EverBank FAR People Ops web app
+# shift-checkin.github.io
+Team check-in web app.

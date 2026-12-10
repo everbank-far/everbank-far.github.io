@@ -3,7 +3,7 @@
 // save, and exits. Prints nothing about people or mails (the log is public).
 import { chromium } from "playwright";
 
-const SITE = process.env.SITE_URL || "https://everbank-far.github.io/";
+const SITE = process.env.SITE_URL || "https://shift-checkin.github.io/";
 const KEY = process.env.ROBOT_KEY || "";
 if (KEY.length < 32) { console.log("ROBOT_KEY secret is not set."); process.exit(1); }
 
