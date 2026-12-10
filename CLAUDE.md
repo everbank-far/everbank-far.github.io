@@ -15,6 +15,8 @@ The tracker is being rebuilt as a hosted web app. Its earlier history and all bu
 
 - **Look (8 Dec):** team check-in look B+ (navy sidebar, teal accent, charts on Today), built by `look_b.py` beside the build script into `Team Check-in Preview.dc.html`; the wrapper shows it when `window.__poLookB` (default on; `?look=a` on a device brings back the previous screen, stored in localStorage `swd-look`). Design canvas: Claude artifact "People Ops — enterprise look". The tracker still has the old look.
 
+- **Door (10 Dec):** before sign-in a stranger sees only a plain "Access code" box: no client or firm name, tab title "Sign in", `noindex` meta and `robots.txt` (Disallow all). The code is never in the repo (only its SHA-256 with the prefix `everbank-door:` in web-boot.js as `DOOR`); a device that passes is remembered (localStorage `swd-door`). It hides the site from casual visitors; the real protection is still the employee sign-in. The robot skips it (robotSignIn).
+
 ## Plan (agreed 8 Dec 2026)
 1. **Foundation.** Schema + RLS, sign-in, migrate the current EverBank-People-Ops-data.json. The tracker reads and writes Supabase. Run it side by side with the file version for a few days.
 2. **Check-ins.** Analysts use the site; the OneDrive Submissions file route is retired.

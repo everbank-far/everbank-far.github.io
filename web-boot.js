@@ -66,7 +66,7 @@
     "#swd-mailbar{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;gap:8px;align-items:center;background:#0B2341;color:#fff;font:600 12.5px 'Segoe UI',Arial,sans-serif;padding:8px 10px 8px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}" +
     "#swd-mailbar button{border:0;border-radius:8px;background:#0072CE;color:#fff;font:700 12.5px 'Segoe UI',Arial,sans-serif;padding:6px 12px;cursor:pointer}" +
     "#swd-mailbar button.x{background:transparent;color:#7FB2E5;padding:6px 6px}" +
-    "@keyframes swdspin{to{transform:rotate(360deg)}}";
+    "#swd-gate input.code::placeholder{letter-spacing:normal;font-size:15px;font-family:'Segoe UI',Arial,sans-serif}" + "#swd-gate.plain{background:#fff}#swd-gate.plain .card{max-width:320px;border:0;box-shadow:none}#swd-gate.plain .spin{margin:6px auto}" + "@keyframes swdspin{to{transform:rotate(360deg)}}";
   var gate, card;
   function mount() {
     if (gate) return;
@@ -77,8 +77,30 @@
     (document.body || document.documentElement).appendChild(gate);
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function show(html) { mount(); card.innerHTML = '<div class="brand"><span>protiviti</span><small>EverBank FAR &middot; <b>People Ops</b></small></div><div class="body">' + html + '</div>'; }
-  function busy(msg) { show('<div class="spin"></div><h1 style="font-size:19px">' + esc(msg) + '</h1>'); }
+  /* Nothing that names the client or the firm is shown until the device has passed the access code (or someone is already signed in). */
+  var DOOR = "c1e7ce57c5b5ce525de6fa6c16f5382f5c50630fe5befdc75f962879a05d6231";
+  function doorOpen() { try { return localStorage.getItem("swd-door") === "1"; } catch (e) { return false; } }
+  po.brandOn = doorOpen();
+  function show(html) { mount(); gate.classList.toggle("plain", !po.brandOn); card.innerHTML = (po.brandOn ? '<div class="brand"><span>protiviti</span><small>EverBank FAR &middot; <b>People Ops</b></small></div>' : '') + '<div class="body">' + html + '</div>'; }
+  function busy(msg) { show('<div class="spin"></div>' + (po.brandOn ? '<h1 style="font-size:19px">' + esc(msg) + '</h1>' : '')); }
+  function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+  function door() {
+    show('<input id="swd-door" class="code" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Access code" aria-label="Access code">' +
+      '<button id="swd-dgo">Continue</button><div class="err" id="swd-err"></div>');
+    var inp = $("swd-door"), btn = $("swd-dgo"); inp.focus();
+    var go = function () {
+      var v = String(inp.value || "").replace(/\s/g, "");
+      if (!v) return;
+      btn.disabled = true;
+      sha("everbank-door:" + v).then(function (x) {
+        btn.disabled = false;
+        if (x !== DOOR) { inp.value = ""; $("swd-err").textContent = "Not recognised."; inp.focus(); return; }
+        try { localStorage.setItem("swd-door", "1"); } catch (e) {}
+        po.brandOn = true; askId();
+      });
+    };
+    btn.onclick = go; inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
+  }
   function hide() {
     if (!gate) return;
     gate.style.opacity = "0";
@@ -336,7 +358,7 @@
     if (/access_token|refresh_token|type=magiclink|type=signup/.test(location.hash)) {
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     }
-    busy("Opening…");
+    po.brandOn = true; busy("Opening…");
     sb.rpc("whoami").then(function (r) {
       var m = r.data;
       if (r.error || !m || !m.emp_id) { po.opening = false; askId(); return; }
@@ -629,7 +651,7 @@
     busy("Opening…");
     sb.auth.getSession().then(function (r) {
       var sess = r.data && r.data.session;
-      if (sess) afterSignIn(); else askId();
+      if (sess) { po.brandOn = true; afterSignIn(); } else if (po.brandOn) askId(); else door();
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
