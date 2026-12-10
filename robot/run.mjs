@@ -7,7 +7,9 @@ const SITE = process.env.SITE_URL || "https://everbank-far.github.io/";
 const KEY = process.env.ROBOT_KEY || "";
 if (KEY.length < 32) { console.log("ROBOT_KEY secret is not set."); process.exit(1); }
 
-const browser = await chromium.launch();
+let browser;
+try { browser = await chromium.launch(); }
+catch (e) { console.log("Bundled Chromium unavailable, using the runner's Chrome:", String(e.message || e).split("\n")[0]); browser = await chromium.launch({ channel: "chrome" }); }
 const page = await browser.newPage();
 const t0 = Date.now();
 const until = async (fn, ms, what) => {

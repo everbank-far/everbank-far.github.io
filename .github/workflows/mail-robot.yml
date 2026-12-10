@@ -22,8 +22,11 @@ jobs:
           cd robot
           npm init -y >/dev/null
           npm install --no-audit --no-fund playwright@1.49.1 >/dev/null
-          npx playwright install --with-deps chromium >/dev/null
+          # The runner already has the system libraries (and Google Chrome); installing
+          # extra font packages through apt has failed on some runner images.
+          npx playwright install chromium >/dev/null || echo "Playwright Chromium not installed; the robot uses the runner's Chrome"
       - name: Run
         env:
           ROBOT_KEY: ${{ secrets.ROBOT_KEY }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/
         run: node robot/run.mjs
